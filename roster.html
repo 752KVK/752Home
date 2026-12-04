@@ -1024,7 +1024,9 @@ select.f-t11{width:auto!important;min-width:150px;max-width:230px}
 .star-pop .sp-title{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text-dim);padding:2px 4px 4px}
 .star-ic{display:inline-block;margin-right:3px}
 .badge.star-b{border-color:var(--sc);color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent)}
-.badge.role-b{font-weight:800;white-space:nowrap}.role-b .rl-short{display:none}
+.badge.role-b{font-weight:800;white-space:nowrap}
+.team-pill{flex:none;display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--tc);color:#fff;font-family:'Share Tech Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;line-height:1.5;vertical-align:middle;box-shadow:0 0 8px color-mix(in srgb,var(--tc) 50%,transparent)}
+.team-plan{text-align:center;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--text-dim);margin:4px 0}.role-b .rl-short{display:none}
 @media(max-width:600px){.role-b .rl-full{display:none}.role-b .rl-short{display:inline}}
 .players-list{container-type:inline-size}
 @container (max-width:560px){.role-b .rl-full{display:none}.role-b .rl-short{display:inline}
@@ -1337,6 +1339,7 @@ body.guest-mode .btn-al-remove,body.guest-mode .a3-add,body.guest-mode .t11-grou
 
       <button type="button" class="a3-add" onclick="addThirdAlliance()"><b>+</b><span data-i18n="al_add">Add 3rd alliance</span></button>
     </div>
+    <div class="team-plan" id="teamPlan" hidden></div>
     <div class="rank-help" data-i18n="rank_help">Order in each alliance: red ★ Turret, then blue ★ Turret Support, then yellow ★ Lead, then the others; inside each group, power = TG level + 1 point per T11 type (equal → higher TG first)</div>
 
     <!-- ACTIONS -->
@@ -1470,7 +1473,7 @@ body.guest-mode .btn-al-remove,body.guest-mode .a3-add,body.guest-mode .t11-grou
 // ══════════════════════════════════════════════════
 const LANGS = {
   en:{
-    c_gold:'Yellow',c_red:'Red',c_orange:'Orange',c_green:'Green',c_blue:'Blue',c_purple:'Purple',star_title:'STAR COLOUR',t11_all:'T11 ALL',t11_ic:'T11 Infantry + Cavalry',t11_ia:'T11 Infantry + Archer',t11_ca:'T11 Cavalry + Archer',t11_i:'T11 Infantry',t11_c:'T11 Cavalry',t11_a:'T11 Archer',star_none:'No star',al_add:'Add 3rd alliance',al_remove:'Remove this alliance',al_remove_q:'Remove {a}? Its {n} player(s) go back to the player list.',al_removed:'{a} removed',al_added:'{a} added back',rank_help:'Order in each alliance: red ★ Turret, then blue ★ Turret Support, then yellow ★ Lead, then the others; inside each group, power = TG level + 1 point per T11 type (equal → higher TG first)',
+    c_gold:'Yellow',c_red:'Red',c_orange:'Orange',c_green:'Green',c_blue:'Blue',c_purple:'Purple',star_title:'STAR COLOUR',t11_all:'T11 ALL',t11_ic:'T11 Infantry + Cavalry',t11_ia:'T11 Infantry + Archer',t11_ca:'T11 Cavalry + Archer',t11_i:'T11 Infantry',t11_c:'T11 Cavalry',t11_a:'T11 Archer',star_none:'No star',al_add:'Add 3rd alliance',al_remove:'Remove this alliance',al_remove_q:'Remove {a}? Its {n} player(s) go back to the player list.',al_removed:'{a} removed',al_added:'{a} added back',team_plan:'Teams from the KvK Plan: {p}',rank_help:'Order in each alliance: red ★ Turret, then blue ★ Turret Support, then yellow ★ Lead, then the others; inside each group, power = TG level + 1 point per T11 type (equal → higher TG first)',
     lock_welcome:'Welcome to',lock_label:'Access Code',lock_btn:'Enter',lock_err:'Incorrect code',
     header_badge:'KVK BATTLE ROSTER',subtitle:'Castle Battle — Alliance Roster Manager',
     stat_pool:'Pool',stat_unassigned:'Unassigned',stat_avail:'Full',stat_rl:'Rally Leads',
@@ -1498,7 +1501,7 @@ const LANGS = {
     assign_ph:'— assign',
   },
   fr:{
-    c_gold:'Jaune',c_red:'Rouge',c_orange:'Orange',c_green:'Vert',c_blue:'Bleu',c_purple:'Violet',star_title:'COULEUR DE L\'ÉTOILE',t11_all:'T11 ALL',t11_ic:'T11 Infanterie + Cavalerie',t11_ia:'T11 Infanterie + Archer',t11_ca:'T11 Cavalerie + Archer',t11_i:'T11 Infanterie',t11_c:'T11 Cavalerie',t11_a:'T11 Archer',star_none:'Pas d\'étoile',al_add:'Ajouter la 3e alliance',al_remove:'Supprimer cette alliance',al_remove_q:'Supprimer {a} ? Ses {n} joueur(s) retournent dans la liste des joueurs.',al_removed:'{a} supprimée',al_added:'{a} ajoutée à nouveau',rank_help:'Ordre dans chaque alliance : ★ rouge Turret, puis ★ bleue Turret Support, puis ★ jaune Lead, puis les autres ; dans chaque groupe, puissance = niveau TG + 1 point par type de T11 (égalité → TG le plus haut d\'abord)',
+    c_gold:'Jaune',c_red:'Rouge',c_orange:'Orange',c_green:'Vert',c_blue:'Bleu',c_purple:'Violet',star_title:'COULEUR DE L\'ÉTOILE',t11_all:'T11 ALL',t11_ic:'T11 Infanterie + Cavalerie',t11_ia:'T11 Infanterie + Archer',t11_ca:'T11 Cavalerie + Archer',t11_i:'T11 Infanterie',t11_c:'T11 Cavalerie',t11_a:'T11 Archer',star_none:'Pas d\'étoile',al_add:'Ajouter la 3e alliance',al_remove:'Supprimer cette alliance',al_remove_q:'Supprimer {a} ? Ses {n} joueur(s) retournent dans la liste des joueurs.',al_removed:'{a} supprimée',al_added:'{a} ajoutée à nouveau',team_plan:'Équipes du plan KvK : {p}',rank_help:'Ordre dans chaque alliance : ★ rouge Turret, puis ★ bleue Turret Support, puis ★ jaune Lead, puis les autres ; dans chaque groupe, puissance = niveau TG + 1 point par type de T11 (égalité → TG le plus haut d\'abord)',
     lock_welcome:'Bienvenue sur',lock_label:'Code d\'accès',lock_btn:'Entrer',lock_err:'Code incorrect',
     header_badge:'ROSTER KVK',subtitle:'Bataille du Château — Gestionnaire de Roster',
     stat_pool:'Total',stat_unassigned:'Non assignés',stat_avail:'Complet',stat_rl:'Rally Leads',
@@ -1553,7 +1556,7 @@ const LANGS = {
     assign_ph:'— zuweisen',
   },
   ko:{
-    c_gold:'노랑',c_red:'빨강',c_orange:'주황',c_green:'초록',c_blue:'파랑',c_purple:'보라',star_title:'별 색상',t11_all:'T11 ALL',t11_ic:'T11 보병 + 기병',t11_ia:'T11 보병 + 궁병',t11_ca:'T11 기병 + 궁병',t11_i:'T11 보병',t11_c:'T11 기병',t11_a:'T11 궁병',star_none:'별 없음',al_add:'세 번째 연맹 추가',al_remove:'이 연맹 삭제',al_remove_q:'{a}을(를) 삭제할까요? {n}명의 플레이어가 목록으로 돌아갑니다.',al_removed:'{a} 삭제됨',al_added:'{a} 다시 추가됨',rank_help:'연맹 내 순서: 빨간 ★ Turret, 파란 ★ Turret Support, 노란 ★ Lead, 그다음 나머지; 각 그룹 안에서는 전투력 = TG 레벨 + T11 종류당 1점 (같으면 TG 높은 순)',
+    c_gold:'노랑',c_red:'빨강',c_orange:'주황',c_green:'초록',c_blue:'파랑',c_purple:'보라',star_title:'별 색상',t11_all:'T11 ALL',t11_ic:'T11 보병 + 기병',t11_ia:'T11 보병 + 궁병',t11_ca:'T11 기병 + 궁병',t11_i:'T11 보병',t11_c:'T11 기병',t11_a:'T11 궁병',star_none:'별 없음',al_add:'세 번째 연맹 추가',al_remove:'이 연맹 삭제',al_remove_q:'{a}을(를) 삭제할까요? {n}명의 플레이어가 목록으로 돌아갑니다.',al_removed:'{a} 삭제됨',al_added:'{a} 다시 추가됨',team_plan:'KvK 플랜 팀: {p}',rank_help:'연맹 내 순서: 빨간 ★ Turret, 파란 ★ Turret Support, 노란 ★ Lead, 그다음 나머지; 각 그룹 안에서는 전투력 = TG 레벨 + T11 종류당 1점 (같으면 TG 높은 순)',
     lock_welcome:'에 오신 것을 환영합니다',lock_label:'접속 코드',lock_btn:'입장',lock_err:'잘못된 코드',
     header_badge:'KVK 배틀 로스터',subtitle:'성 전투 — 동맹 로스터 관리자',
     stat_pool:'전체',stat_unassigned:'미배정',stat_avail:'풀참',stat_rl:'랠리 리드',
@@ -1581,7 +1584,7 @@ const LANGS = {
     assign_ph:'— 배정',
   },
   tr:{
-    c_gold:'Sarı',c_red:'Kırmızı',c_orange:'Turuncu',c_green:'Yeşil',c_blue:'Mavi',c_purple:'Mor',star_title:'YILDIZ RENGİ',t11_all:'T11 ALL',t11_ic:'T11 Piyade + Süvari',t11_ia:'T11 Piyade + Okçu',t11_ca:'T11 Süvari + Okçu',t11_i:'T11 Piyade',t11_c:'T11 Süvari',t11_a:'T11 Okçu',star_none:'Yıldız yok',al_add:'3. ittifakı ekle',al_remove:'Bu ittifakı kaldır',al_remove_q:'{a} kaldırılsın mı? {n} oyuncusu oyuncu listesine döner.',al_removed:'{a} kaldırıldı',al_added:'{a} tekrar eklendi',rank_help:'İttifak içi sıra: kırmızı ★ Turret, sonra mavi ★ Turret Support, sonra sarı ★ Lead, sonra diğerleri; her grupta güç = TG seviyesi + T11 türü başına 1 puan (eşitse yüksek TG önce)',
+    c_gold:'Sarı',c_red:'Kırmızı',c_orange:'Turuncu',c_green:'Yeşil',c_blue:'Mavi',c_purple:'Mor',star_title:'YILDIZ RENGİ',t11_all:'T11 ALL',t11_ic:'T11 Piyade + Süvari',t11_ia:'T11 Piyade + Okçu',t11_ca:'T11 Süvari + Okçu',t11_i:'T11 Piyade',t11_c:'T11 Süvari',t11_a:'T11 Okçu',star_none:'Yıldız yok',al_add:'3. ittifakı ekle',al_remove:'Bu ittifakı kaldır',al_remove_q:'{a} kaldırılsın mı? {n} oyuncusu oyuncu listesine döner.',al_removed:'{a} kaldırıldı',al_added:'{a} tekrar eklendi',team_plan:'KvK Planı takımları: {p}',rank_help:'İttifak içi sıra: kırmızı ★ Turret, sonra mavi ★ Turret Support, sonra sarı ★ Lead, sonra diğerleri; her grupta güç = TG seviyesi + T11 türü başına 1 puan (eşitse yüksek TG önce)',
     lock_welcome:'\'e hoş geldiniz',lock_label:'Erişim Kodu',lock_btn:'Giriş',lock_err:'Yanlış kod',
     header_badge:'KVK SAVAŞ KADROSU',subtitle:'Kale Savaşı — İttifak Kadro Yöneticisi',
     stat_pool:'Toplam',stat_unassigned:'Atanmamış',stat_avail:'Tam',stat_rl:'Rally Liderleri',
@@ -1626,7 +1629,7 @@ function applyTranslations(){
   render();
 }
 
-function setLang(lang, el){
+function setLang(lang, el){ setTimeout(()=>{ try{ paintTeamPlan(); }catch(e){} }, 0);
   currentLang = lang;
   document.getElementById('cur-lang').textContent = lang.toUpperCase();
   document.querySelectorAll('.lang-item').forEach(i=>i.classList.remove('active'));
@@ -2114,7 +2117,7 @@ function renderPool(){
   c.innerHTML = players.map(p=>`
     <div class="pool-card ${p.avail?'avail-full':'avail-partial'} ${p.alliance?'assigned':''}${starClass(p)}"${starStyle(p)} draggable="true" ondragstart="onDragStart(event,${p.id})" ondragend="onDragEnd(event)">
       <div class="avail-dot" title="${p.avail?T('lbl_full'):'Partial'}"></div>
-      <span class="pool-pseudo" title="${escHtml(p.pseudo)}">${starIcon(p)}${escHtml(p.pseudo)}</span>
+      <span class="pool-pseudo" title="${escHtml(p.pseudo)}">${starIcon(p)}${escHtml(p.pseudo)}</span>${teamPill(p)}
       <div class="pool-badges">
         ${t11Badge(p)}
         ${p.tg?`<span class="badge ${p.tg.toLowerCase()}">${p.tg}</span>`:''}
@@ -2145,7 +2148,7 @@ function renderAlliances(){
       <div class="player-card ${p.avail?'avail-full':'avail-partial'}${starClass(p)}"${starStyle(p)} draggable="true" ondragstart="onDragStart(event,${p.id})" ondragend="onDragEnd(event)">
         <div class="avail-stripe"></div>
         <span class="p-rank">${i+1}</span>
-        <span class="player-pseudo">${starIcon(p)}${escHtml(p.pseudo)}</span>
+        <span class="player-pseudo">${starIcon(p)}${escHtml(p.pseudo)}</span>${teamPill(p)}
         <div class="p-badges">
           ${roleBadge(p)}
           ${t11Badge(p)}
@@ -2209,7 +2212,7 @@ function renderTable(){
   tbody.innerHTML=rows.map((r,i)=>`
     <tr style="${starInfo(r)?'background:color-mix(in srgb,'+starInfo(r)[1]+' 5%,transparent)':''}">
       <td style="color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-size:11px">${String(i+1).padStart(2,'0')}</td>
-      <td style="font-weight:700;${starInfo(r)?'color:'+starInfo(r)[1]:''}">${starIcon(r)}${escHtml(r.pseudo)}</td>
+      <td style="font-weight:700;${starInfo(r)?'color:'+starInfo(r)[1]:''}">${starIcon(r)}${escHtml(r.pseudo)} ${teamPill(r)}</td>
       <td class="${r.alliance?'a-'+r.alliance:'a-none'}">${r.alliance?allianceNames[r.alliance]:'—'}</td>
       <td style="color:var(--text-muted);font-size:12px">${r.alliance?T(ROLES[r.alliance]):'—'}</td>
       <td style="font-size:12px">${halfLabel(r.half)}</td>
@@ -2725,6 +2728,29 @@ if(rosterRef) rosterRef.on('value',snapshot=>{
 });
 
 // Listener Firebase pour les noms d'alliances (partagé sur tous les appareils)
+// ---- teams from the KvK Plan (read only): same pill colour for players of the same team
+var TEAMC = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00897b", "#d81b60", "#6d4c41", "#3949ab", "#7cb342"];
+var TEAMS = {}, TEAMPLAN = '', teamSub = '';
+var nkT = s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase();
+function teamOf(p){ return TEAMS[nkT(p.pseudo)] || ''; }
+function teamPill(p){ const m = teamOf(p); return m && TEAMC[m-1] ? `<span class="team-pill" style="--tc:${TEAMC[m-1]}" title="Team ${m}">T${m}</span>` : ''; }
+function paintTeamPlan(){ const el = document.getElementById('teamPlan'); if(!el) return; el.hidden = !TEAMPLAN; el.textContent = TEAMPLAN ? T('team_plan').replace('{p}', TEAMPLAN) : ''; }
+if(db) db.ref('a/' + ADMK + '/kvk/index').on('value', sn=>{
+  const idx = sn.val() || {}, ids = Object.keys(idx).filter(i=>idx[i] && idx[i].name);
+  ids.sort((a,b)=>((idx[b].updated||idx[b].created||0) - (idx[a].updated||idx[a].created||0)));
+  const id = ids[0] || ''; TEAMPLAN = id ? String(idx[id].name) : '';
+  if(id !== teamSub){
+    if(teamSub) try{ db.ref('a/' + ADMK + '/kvk/plans/' + teamSub + '/tiles').off(); }catch(e){}
+    teamSub = id; TEAMS = {};
+    if(id) db.ref('a/' + ADMK + '/kvk/plans/' + id + '/tiles').on('value', s2=>{
+      const tl = s2.val() || {}, t = {};
+      for(const k in tl){ const x = tl[k] || {}; if(x.n && x.m && /^\d+$/.test(String(x.m))) t[nkT(x.n)] = String(x.m); }
+      TEAMS = t; render();
+    }, ()=>{});
+  }
+  paintTeamPlan(); render();
+}, ()=>{});
+
 if(db) db.ref(BR_BASE+'/names').on('value', snapshot => {
   const data = snapshot.val();
   if(data){
