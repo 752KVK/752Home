@@ -1670,7 +1670,7 @@ board.addEventListener("dblclick", e=>{
   const tn = e.target.closest(".tname[data-act=rename]");
   if(tn){ const tm = S.teams.find(x=>x.id===tn.closest("[data-tid]").dataset.tid); ask(t("renamePrompt"), tn.textContent).then(v=>{ if(v!=null) mutate(()=>{ tm.name = v.trim(); }); }); return; }
   const pn = e.target.closest(".pname");
-  if(pn){ const f = findPlayer(pn.closest("li").dataset.pid); const pid = f.list[f.i].id; ask(t("renamePrompt"), f.list[f.i].name).then(v=>{ const g = findPlayer(pid); if(g && v && v.trim()) mutate(()=>{ g.list[g.i].name = v.trim(); }); }); }
+  if(pn){ const f = findPlayer(pn.closest("li").dataset.pid); const pid = f.list[f.i].id; ask(t("renamePrompt"), f.list[f.i].name).then(v=>{ const g = findPlayer(pid); if(g && v && v.trim()) mutate(()=>{ g.list[g.i].name = v.trim(); if(g.list[g.i].src) g.list[g.i].ed = 1; }); }); }
 });
 board.addEventListener("keydown", e=>{
   if(e.key==="Enter" && e.target.dataset.add){ e.preventDefault(); addPlayers(e.target.dataset.add, e.target); }
@@ -1695,7 +1695,7 @@ board.addEventListener("focusout", e=>{
   if(el.dataset.cancel){ delete el.dataset.cancel; el.value = fmt(f.list[f.i].march); return; }
   const v = parseTime(el.value);
   if(v==null){ el.classList.add("bad"); toast(t("badTime")); el.value = fmt(f.list[f.i].march); setTimeout(()=>el.classList.remove("bad"),1200); return; }
-  if(v!==f.list[f.i].march) mutate(()=>{ f.list[f.i].march = v; });
+  if(v!==f.list[f.i].march) mutate(()=>{ f.list[f.i].march = v; if(f.list[f.i].src) f.list[f.i].ed = 1; });
 });
 
 /* move menu (tap-friendly) */
@@ -1703,7 +1703,7 @@ let menuEl = null;
 function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl=null; } }
 function renamePlayer(pid){
   const f = findPlayer(pid); if(!f) return;
-  ask(t("renamePrompt"), f.list[f.i].name).then(v=>{ const g = findPlayer(pid); if(g && v && v.trim()) mutate(()=>{ g.list[g.i].name = v.trim(); }); });
+  ask(t("renamePrompt"), f.list[f.i].name).then(v=>{ const g = findPlayer(pid); if(g && v && v.trim()) mutate(()=>{ g.list[g.i].name = v.trim(); if(g.list[g.i].src) g.list[g.i].ed = 1; }); });
 }
 function renameTeam(tm, cur){ ask(t("renamePrompt"), cur).then(v=>{ if(v!=null) mutate(()=>{ tm.name = v.trim(); }); }); }
 function openMoveMenu(pid, anchor){
@@ -1899,17 +1899,81 @@ function syncRoster(){
   for(const k in synced) if(!(k in p)){ upd[k] = null; delete synced[k]; }
   if(Object.keys(upd).length) STORE.write(SESSION.id, upd);
 }
-const normPlayer = p => ({ id:String(p.id), name:String(p.name || ""), march:+p.march || 0 });
+const normPlayer = p => { const o = { id:String(p.id), name:String(p.name || ""), march:+p.march || 0 }; if(p.src) o.src = String(p.src); if(p.ed) o.ed = 1; return o; };
 function normTeam(x, id){
   const tm = { id, name:String(x.name || ""), rally:+x.rally || 300, start:x.start || null, players: vals(x.players).filter(Boolean).map(normPlayer) };
   if(x.alliance) tm.alliance = String(x.alliance);
   if(x.color) tm.color = String(x.color);
+  if(x.src) tm.src = String(x.src);
   return tm;
 }
 function isBusy(){
   const ae = document.activeElement;
   return !!((drag && drag.on) || (cdrag && cdrag.on) || rdrag || menuEl ||
     (ae && board.contains(ae) && ae.tagName === "INPUT" && !ae.dataset.add));
+}
+/* ---- session "Castle": the teams of the KvK Plan come in by themselves (one way: plan -> RallySync, never back) */
+let castleUnsub = [], castleTiles = null, castleReady = false, castlePlan = "";
+const isCastle = ()=>!!SESSION && String(SESSION.name || "").trim().toLowerCase() === "castle";
+const nkC = s=>String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+const hashC = s=>{ let h = 5381; for(const ch of s) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return h.toString(36); };
+const marchC = v=>{ const x = parseTime(v); if(x != null) return x; const m = String(v || "").match(/\d+/); return m ? +m[0] : 0; };
+function castleStop(){ castleUnsub.forEach(f=>{ try{ f(); }catch(e){} }); castleUnsub = []; castleTiles = null; castleReady = false; castlePlan = ""; }
+function castleStart(){
+  const ready = castleReady; castleStop(); castleReady = ready;   // the session data may already be there
+  if(!isCastle() || !ROOT || !STORE || !STORE.raw) return;
+  const K = ROOT.replace(/\/rs$/, "/kvk"); let tilesOff = null;
+  castleUnsub.push(STORE.raw.on(K + "/index", idx=>{
+    idx = idx || {};
+    const ids = Object.keys(idx).filter(i=>idx[i] && idx[i].name).sort((a, b)=>((idx[b].updated || idx[b].created || 0) - (idx[a].updated || idx[a].created || 0)));
+    const id = ids[0] || "";
+    if(id === castlePlan) return;
+    castlePlan = id; if(tilesOff){ try{ tilesOff(); }catch(e){} tilesOff = null; }
+    if(!id){ castleTiles = {}; castleMerge(); return; }
+    tilesOff = STORE.raw.on(K + "/plans/" + id + "/tiles", tl=>{ castleTiles = tl || {}; castleMerge(); }, ()=>{});
+  }, ()=>{}));
+  castleUnsub.push(()=>{ if(tilesOff) tilesOff(); });
+}
+function castleMerge(){
+  if(!isCastle() || !castleReady || !castleTiles) return;
+  if(isBusy()){ clearTimeout(castleMerge.t); castleMerge.t = setTimeout(castleMerge, 1200); return; }
+  // teams wanted by the plan: number -> [{src, name, march}] (tile order)
+  const want = {};
+  Object.keys(castleTiles).sort((a, b)=>{ const [ra, ca] = a.split("_").map(Number), [rb, cb] = b.split("_").map(Number); return ra - rb || ca - cb; }).forEach(k=>{
+    const x = castleTiles[k] || {}, m = String(x.m || ""), nm = String(x.n || "").trim();
+    if(!/^\d+$/.test(m) || !nm) return;
+    (want[m] = want[m] || []).push({src:"plan:" + nkC(nm), name:nm, march:marchC(x.t)});
+  });
+  const before = JSON.stringify({bench:S.bench, teams:S.teams});
+  const planTeam = n=>S.teams.find(x=>x.src === "plan:" + n);
+  // where each linked player currently is
+  const where = new Map();
+  S.teams.forEach(tm=>tm.players.forEach((p, i)=>{ if(p.src) where.set(p.src, tm); }));
+  S.bench.forEach(p=>{ if(p.src) where.set(p.src, "bench"); });
+  for(const n of Object.keys(want).sort((a, b)=>a - b)){
+    let tm = planTeam(n);
+    if(!tm){ tm = {id:"tplan" + n, name:"Team " + n, rally:300, start:null, players:[], src:"plan:" + n}; S.teams.push(tm); }
+    if(tm.start) continue;   // a running countdown is never touched
+    for(const w of want[n]){
+      const at = where.get(w.src);
+      if(at === "bench" || (at && !at.src)) continue;   // moved by hand to the bench or a hand-made team: left there
+      if(at && at !== tm){ if(at.start) continue; const i = at.players.findIndex(p=>p.src === w.src); const [pl] = at.players.splice(i, 1); tm.players.push(pl); where.set(w.src, tm); }
+      const pl = tm.players.find(p=>p.src === w.src);
+      if(!pl){ tm.players.push({id:"pp" + hashC(w.src), name:w.name, march:w.march, src:w.src}); where.set(w.src, tm); continue; }
+      if(!pl.ed){ if(pl.march !== w.march) pl.march = w.march; if(pl.name !== w.name) pl.name = w.name; }
+    }
+  }
+  // players taken out of a team on the plan are taken out here too; empty plan teams go away
+  S.teams.forEach(tm=>{
+    if(!tm.src || tm.start) return;
+    const keep = new Set((want[tm.src.slice(5)] || []).map(w=>w.src));
+    tm.players = tm.players.filter(p=>!p.src || keep.has(p.src));
+  });
+  S.teams = S.teams.filter(tm=>!(tm.src && !tm.start && !tm.players.length));
+  // plan teams in number order, at their own places (hand-made teams keep theirs)
+  const slots = S.teams.map((tm, i)=>tm.src ? i : -1).filter(i=>i >= 0), pts = slots.map(i=>S.teams[i]).sort((a, b)=>a.src.slice(5) - b.src.slice(5));
+  slots.forEach((i, j)=>{ S.teams[i] = pts[j]; });
+  if(JSON.stringify({bench:S.bench, teams:S.teams}) !== before){ save(); render(); }
 }
 function applyRemote(d){
   const order = vals(d.order).filter(Boolean), map = d.teams || {};
@@ -1921,6 +1985,7 @@ function applyRemote(d){
   S.bench = next.bench; S.teams = next.teams; S.allyColors = next.allyColors;
   markSynced();
   if(!same) render();
+  if(isCastle()){ if(!castleReady){ castleReady = true; } castleMerge(); }
 }
 
 /* ---------- store on this device (no setup needed; also the fallback) ---------- */
@@ -2115,6 +2180,7 @@ function updateSessUI(){
 }
 function setHash(id){ try{ history.replaceState(null, "", id ? "#s=" + id : location.pathname + location.search); }catch(e){} }
 function leaveSession(){
+  castleStop();
   if(unsubData){ unsubData(); unsubData = null; }
   if(leavePresence){ leavePresence(); leavePresence = null; }
   SESSION = null; pendingRemote = null; synced = {}; undoStack.length = 0;
@@ -2141,6 +2207,7 @@ async function openSession(id){
     first = false; applyRemote(d);
   });
   leavePresence = STORE.join(id);
+  castleStart();
   setHash(id);
   html.classList.remove("picking", "hub");
   updateSessUI(); render();
