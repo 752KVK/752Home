@@ -1046,14 +1046,30 @@ body.no-a3 .a3-add{display:flex}
 .btn-al-remove{background:none;border:1px solid var(--border);color:var(--text-dim);cursor:pointer;font-size:13px;padding:3px 7px;flex-shrink:0}
 .btn-al-remove:hover{border-color:var(--war);color:var(--war)}
 body.guest-mode .btn-al-remove,body.guest-mode .a3-add,body.guest-mode .t11-group{pointer-events:none;opacity:.4}
+/* ===== every card keeps the same size, whatever the number of badges ===== */
+.pool-card{height:62px;box-sizing:border-box;overflow:hidden;padding-top:5px;padding-bottom:5px}
+.pool-card .pool-badges{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex:0 0 auto;max-width:60%;overflow:hidden}
+.pool-card .pool-pseudo{min-width:48px!important;flex:1 1 0!important}
+.pool-card .pool-badges .bl{display:flex;gap:3px;flex-wrap:nowrap;max-width:100%;overflow:hidden}
+.pool-card .pool-badges .bl:empty{display:none}
+.pool-card .badge{font-size:9.5px;padding:0 4px;letter-spacing:.5px;line-height:14px}
+.pool-card .team-pill{margin-left:0;font-size:10px;padding:0 6px;line-height:14px}
+.pool-card .assign-select{max-width:80px;flex:0 1 80px;min-width:58px}
+.player-card{height:54px;box-sizing:border-box}
+.player-card .p-badges{max-height:38px;overflow:hidden;align-content:center}
 /* ===== player list: the name keeps its room, badges wrap if needed ===== */
 .pool-card .pool-pseudo{min-width:72px;flex:1 1 72px}
-.pool-card .pool-badges{flex-shrink:1;flex-wrap:wrap;min-width:0;justify-content:flex-end}
+
 /* ===== phone ===== */
 @media(max-width:600px){
   .player-card{flex-wrap:wrap;row-gap:6px}
   .player-card .player-pseudo{flex:1 1 0;min-width:0}
-  .player-card .p-badges{order:5;flex-basis:100%;padding-left:26px}
+  .player-card .p-badges{order:5;flex-basis:100%;padding-left:26px;max-height:19px;flex-wrap:nowrap}
+  .player-card{height:84px;align-content:center}
+  .pool-card{height:70px;flex-wrap:wrap;align-content:center;row-gap:5px}
+  .pool-card .pool-pseudo{flex:1 1 0!important}
+  .pool-card .pool-badges{order:5;flex-basis:100%;max-width:100%;flex-direction:row;justify-content:flex-start;align-items:center;gap:3px;padding-left:14px;flex-wrap:nowrap}
+  .pool-card .pool-badges .bl{flex:none}
   .btn-rl,.player-card .btn-icon{min-width:36px;min-height:34px}
   .t11-group button{padding:7px 10px;min-height:36px}
   .rank-help{margin-top:-26px}
@@ -2117,13 +2133,11 @@ function renderPool(){
   c.innerHTML = players.map(p=>`
     <div class="pool-card ${p.avail?'avail-full':'avail-partial'} ${p.alliance?'assigned':''}${starClass(p)}"${starStyle(p)} draggable="true" ondragstart="onDragStart(event,${p.id})" ondragend="onDragEnd(event)">
       <div class="avail-dot" title="${p.avail?T('lbl_full'):'Partial'}"></div>
-      <span class="pool-pseudo" title="${escHtml(p.pseudo)}">${starIcon(p)}${escHtml(p.pseudo)}</span>${teamPill(p)}
-      <div class="pool-badges">
-        ${t11Badge(p)}
-        ${p.tg?`<span class="badge ${p.tg.toLowerCase()}">${p.tg}</span>`:''}
-        ${roleBadge(p, true)}
-        ${p.avail?`<span class="badge avail">FULL</span>`:p.half?halfBadge(p.half):''}
-        ${p.alliance?`<span class="badge assigned-${p.alliance}">${allianceNames[p.alliance]}</span>`:''}
+      <span class="pool-pseudo" title="${escHtml(cardTip(p))}">${starIcon(p)}${escHtml(p.pseudo)}</span>
+      <div class="pool-badges" title="${escHtml(cardTip(p))}">
+        <div class="bl">${t11Badge(p)}${p.tg?`<span class="badge ${p.tg.toLowerCase()}">${p.tg}</span>`:''}</div>
+        <div class="bl">${p.avail?`<span class="badge avail">FULL</span>`:p.half?halfBadge(p.half):''}${teamPill(p)}</div>
+        <div class="bl">${roleBadge(p, true)}</div>
       </div>
       <select class="assign-select" onchange="assignPlayer(${p.id},this.value)">
         <option value="" ${!p.alliance?'selected':''}>${T('assign_ph')}</option>
@@ -2145,7 +2159,7 @@ function renderAlliances(){
     if(!raw.length){ list.innerHTML=`<div class="empty-state">${T('no_players')}</div>`; return; }
     const sorted=sortPlayers(raw);
     list.innerHTML=sorted.map((p,i)=>`
-      <div class="player-card ${p.avail?'avail-full':'avail-partial'}${starClass(p)}"${starStyle(p)} draggable="true" ondragstart="onDragStart(event,${p.id})" ondragend="onDragEnd(event)">
+      <div class="player-card ${p.avail?'avail-full':'avail-partial'}${starClass(p)}"${starStyle(p)} title="${escHtml(cardTip(p))}" draggable="true" ondragstart="onDragStart(event,${p.id})" ondragend="onDragEnd(event)">
         <div class="avail-stripe"></div>
         <span class="p-rank">${i+1}</span>
         <span class="player-pseudo">${starIcon(p)}${escHtml(p.pseudo)}</span>${teamPill(p)}
@@ -2733,6 +2747,10 @@ var TEAMC = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00897b", "
 var TEAMS = {}, TEAMPLAN = '', teamSub = '';
 var nkT = s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase();
 function teamOf(p){ return TEAMS[nkT(p.pseudo)] || ''; }
+function cardTip(p){   // every piece of information, for the tooltip of a fixed-size card
+  const m = teamOf(p);
+  return [p.pseudo, p.tg || '', t11Text(p) || '', p.avail ? 'Full Battle' : p.half ? halfLabel(p.half) : '', starRole(p) ? '★ ' + starRole(p) : '', m ? 'Team ' + m : '', p.alliance ? allianceNames[p.alliance] : ''].filter(Boolean).join(' · ');
+}
 function teamPill(p){ const m = teamOf(p); return m && TEAMC[m-1] ? `<span class="team-pill" style="--tc:${TEAMC[m-1]}" title="Team ${m}">T${m}</span>` : ''; }
 function paintTeamPlan(){ const el = document.getElementById('teamPlan'); if(!el) return; el.hidden = !TEAMPLAN; el.textContent = TEAMPLAN ? T('team_plan').replace('{p}', TEAMPLAN) : ''; }
 if(db) db.ref('a/' + ADMK + '/kvk/index').on('value', sn=>{
