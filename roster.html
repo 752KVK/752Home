@@ -1024,6 +1024,12 @@ select.f-t11{width:auto!important;min-width:150px;max-width:230px}
 .star-pop .sp-title{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text-dim);padding:2px 4px 4px}
 .star-ic{display:inline-block;margin-right:3px}
 .badge.star-b{border-color:var(--sc);color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent)}
+.badge.role-b{font-weight:800;white-space:nowrap}.role-b .rl-short{display:none}
+@media(max-width:600px){.role-b .rl-full{display:none}.role-b .rl-short{display:inline}}
+.players-list{container-type:inline-size}
+@container (max-width:560px){.role-b .rl-full{display:none}.role-b .rl-short{display:inline}
+  .player-card .player-pseudo{min-width:64px;flex:1 1 64px}
+  .player-card .p-badges{flex-wrap:wrap;flex-shrink:1;min-width:0;justify-content:flex-end;row-gap:3px}}
 /* ===== ranking number in alliances ===== */
 .p-rank{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);min-width:18px;text-align:right;flex-shrink:0}
 .rank-help{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--text-dim);text-align:center;margin:-22px 0 14px;padding:0 10px}
@@ -1331,7 +1337,7 @@ body.guest-mode .btn-al-remove,body.guest-mode .a3-add,body.guest-mode .t11-grou
 
       <button type="button" class="a3-add" onclick="addThirdAlliance()"><b>+</b><span data-i18n="al_add">Add 3rd alliance</span></button>
     </div>
-    <div class="rank-help" data-i18n="rank_help">Order in each alliance: yellow ★, then red ★, then blue ★, then the others; inside each group, power = TG level + 1 point per T11 type (equal → higher TG first)</div>
+    <div class="rank-help" data-i18n="rank_help">Order in each alliance: red ★ Turret, then blue ★ Turret Support, then yellow ★ Lead, then the others; inside each group, power = TG level + 1 point per T11 type (equal → higher TG first)</div>
 
     <!-- ACTIONS -->
     <div class="actions-bar">
@@ -1376,7 +1382,7 @@ body.guest-mode .btn-al-remove,body.guest-mode .a3-add,body.guest-mode .t11-grou
               <th data-i18n="th_half">Half</th>
               <th>TG</th>
               <th>T11</th>
-              <th data-i18n="th_rl">Rally Lead</th>
+              <th data-i18n="th_rl">★ Position</th>
               <th data-i18n="th_avail">Availability</th>
             </tr>
           </thead>
@@ -1464,7 +1470,7 @@ body.guest-mode .btn-al-remove,body.guest-mode .a3-add,body.guest-mode .t11-grou
 // ══════════════════════════════════════════════════
 const LANGS = {
   en:{
-    c_gold:'Yellow',c_red:'Red',c_orange:'Orange',c_green:'Green',c_blue:'Blue',c_purple:'Purple',star_title:'STAR COLOUR',t11_all:'T11 ALL',t11_ic:'T11 Infantry + Cavalry',t11_ia:'T11 Infantry + Archer',t11_ca:'T11 Cavalry + Archer',t11_i:'T11 Infantry',t11_c:'T11 Cavalry',t11_a:'T11 Archer',star_none:'No star',al_add:'Add 3rd alliance',al_remove:'Remove this alliance',al_remove_q:'Remove {a}? Its {n} player(s) go back to the player list.',al_removed:'{a} removed',al_added:'{a} added back',rank_help:'Order in each alliance: yellow ★, then red ★, then blue ★, then the others; inside each group, power = TG level + 1 point per T11 type (equal → higher TG first)',
+    c_gold:'Yellow',c_red:'Red',c_orange:'Orange',c_green:'Green',c_blue:'Blue',c_purple:'Purple',star_title:'STAR COLOUR',t11_all:'T11 ALL',t11_ic:'T11 Infantry + Cavalry',t11_ia:'T11 Infantry + Archer',t11_ca:'T11 Cavalry + Archer',t11_i:'T11 Infantry',t11_c:'T11 Cavalry',t11_a:'T11 Archer',star_none:'No star',al_add:'Add 3rd alliance',al_remove:'Remove this alliance',al_remove_q:'Remove {a}? Its {n} player(s) go back to the player list.',al_removed:'{a} removed',al_added:'{a} added back',rank_help:'Order in each alliance: red ★ Turret, then blue ★ Turret Support, then yellow ★ Lead, then the others; inside each group, power = TG level + 1 point per T11 type (equal → higher TG first)',
     lock_welcome:'Welcome to',lock_label:'Access Code',lock_btn:'Enter',lock_err:'Incorrect code',
     header_badge:'KVK BATTLE ROSTER',subtitle:'Castle Battle — Alliance Roster Manager',
     stat_pool:'Pool',stat_unassigned:'Unassigned',stat_avail:'Full',stat_rl:'Rally Leads',
@@ -1478,7 +1484,7 @@ const LANGS = {
     f_all:'All',f_unassigned:'Unassigned',f_avail:'Full Avail',
     table_title:'FULL ROSTER OVERVIEW',
     th_pseudo:'Pseudo',th_alliance:'Alliance',th_role:'Role',th_half:'Half',
-    th_rl:'Rally Lead',th_avail:'Availability',
+    th_rl:'★ Position',th_avail:'Availability',
     edit_title:'EDIT PLAYER',btn_save:'Save',btn_cancel:'Cancel',
     no_players_reg:'NO PLAYERS REGISTERED',
     light_mode:'Light',dark_mode:'Dark',
@@ -1492,7 +1498,7 @@ const LANGS = {
     assign_ph:'— assign',
   },
   fr:{
-    c_gold:'Jaune',c_red:'Rouge',c_orange:'Orange',c_green:'Vert',c_blue:'Bleu',c_purple:'Violet',star_title:'COULEUR DE L\'ÉTOILE',t11_all:'T11 ALL',t11_ic:'T11 Infanterie + Cavalerie',t11_ia:'T11 Infanterie + Archer',t11_ca:'T11 Cavalerie + Archer',t11_i:'T11 Infanterie',t11_c:'T11 Cavalerie',t11_a:'T11 Archer',star_none:'Pas d\'étoile',al_add:'Ajouter la 3e alliance',al_remove:'Supprimer cette alliance',al_remove_q:'Supprimer {a} ? Ses {n} joueur(s) retournent dans la liste des joueurs.',al_removed:'{a} supprimée',al_added:'{a} ajoutée à nouveau',rank_help:'Ordre dans chaque alliance : ★ jaune, puis ★ rouge, puis ★ bleue, puis les autres ; dans chaque groupe, puissance = niveau TG + 1 point par type de T11 (égalité → TG le plus haut d\'abord)',
+    c_gold:'Jaune',c_red:'Rouge',c_orange:'Orange',c_green:'Vert',c_blue:'Bleu',c_purple:'Violet',star_title:'COULEUR DE L\'ÉTOILE',t11_all:'T11 ALL',t11_ic:'T11 Infanterie + Cavalerie',t11_ia:'T11 Infanterie + Archer',t11_ca:'T11 Cavalerie + Archer',t11_i:'T11 Infanterie',t11_c:'T11 Cavalerie',t11_a:'T11 Archer',star_none:'Pas d\'étoile',al_add:'Ajouter la 3e alliance',al_remove:'Supprimer cette alliance',al_remove_q:'Supprimer {a} ? Ses {n} joueur(s) retournent dans la liste des joueurs.',al_removed:'{a} supprimée',al_added:'{a} ajoutée à nouveau',rank_help:'Ordre dans chaque alliance : ★ rouge Turret, puis ★ bleue Turret Support, puis ★ jaune Lead, puis les autres ; dans chaque groupe, puissance = niveau TG + 1 point par type de T11 (égalité → TG le plus haut d\'abord)',
     lock_welcome:'Bienvenue sur',lock_label:'Code d\'accès',lock_btn:'Entrer',lock_err:'Code incorrect',
     header_badge:'ROSTER KVK',subtitle:'Bataille du Château — Gestionnaire de Roster',
     stat_pool:'Total',stat_unassigned:'Non assignés',stat_avail:'Complet',stat_rl:'Rally Leads',
@@ -1506,7 +1512,7 @@ const LANGS = {
     f_all:'Tous',f_unassigned:'Non assignés',f_avail:'Disponibles',
     table_title:'APERÇU COMPLET DU ROSTER',
     th_pseudo:'Pseudo',th_alliance:'Alliance',th_role:'Rôle',th_half:'Mi-temps',
-    th_rl:'Rally Lead',th_avail:'Disponibilité',
+    th_rl:'★ Poste',th_avail:'Disponibilité',
     edit_title:'MODIFIER JOUEUR',btn_save:'Sauvegarder',btn_cancel:'Annuler',
     no_players_reg:'AUCUN JOUEUR ENREGISTRÉ',
     light_mode:'Clair',dark_mode:'Sombre',
@@ -1533,7 +1539,7 @@ const LANGS = {
     f_all:'Alle',f_unassigned:'Nicht zugewiesen',f_avail:'Verfügbar',
     table_title:'VOLLSTÄNDIGE ROSTER-ÜBERSICHT',
     th_pseudo:'Pseudo',th_alliance:'Allianz',th_role:'Rolle',th_half:'Halbzeit',
-    th_rl:'Rally Lead',th_avail:'Verfügbarkeit',
+    th_rl:'★ Position',th_avail:'Verfügbarkeit',
     edit_title:'SPIELER BEARBEITEN',btn_save:'Speichern',btn_cancel:'Abbrechen',
     no_players_reg:'KEINE SPIELER REGISTRIERT',
     light_mode:'Hell',dark_mode:'Dunkel',
@@ -1547,7 +1553,7 @@ const LANGS = {
     assign_ph:'— zuweisen',
   },
   ko:{
-    c_gold:'노랑',c_red:'빨강',c_orange:'주황',c_green:'초록',c_blue:'파랑',c_purple:'보라',star_title:'별 색상',t11_all:'T11 ALL',t11_ic:'T11 보병 + 기병',t11_ia:'T11 보병 + 궁병',t11_ca:'T11 기병 + 궁병',t11_i:'T11 보병',t11_c:'T11 기병',t11_a:'T11 궁병',star_none:'별 없음',al_add:'세 번째 연맹 추가',al_remove:'이 연맹 삭제',al_remove_q:'{a}을(를) 삭제할까요? {n}명의 플레이어가 목록으로 돌아갑니다.',al_removed:'{a} 삭제됨',al_added:'{a} 다시 추가됨',rank_help:'연맹 내 순서: 노란 ★, 빨간 ★, 파란 ★, 그다음 나머지; 각 그룹 안에서는 전투력 = TG 레벨 + T11 종류당 1점 (같으면 TG 높은 순)',
+    c_gold:'노랑',c_red:'빨강',c_orange:'주황',c_green:'초록',c_blue:'파랑',c_purple:'보라',star_title:'별 색상',t11_all:'T11 ALL',t11_ic:'T11 보병 + 기병',t11_ia:'T11 보병 + 궁병',t11_ca:'T11 기병 + 궁병',t11_i:'T11 보병',t11_c:'T11 기병',t11_a:'T11 궁병',star_none:'별 없음',al_add:'세 번째 연맹 추가',al_remove:'이 연맹 삭제',al_remove_q:'{a}을(를) 삭제할까요? {n}명의 플레이어가 목록으로 돌아갑니다.',al_removed:'{a} 삭제됨',al_added:'{a} 다시 추가됨',rank_help:'연맹 내 순서: 빨간 ★ Turret, 파란 ★ Turret Support, 노란 ★ Lead, 그다음 나머지; 각 그룹 안에서는 전투력 = TG 레벨 + T11 종류당 1점 (같으면 TG 높은 순)',
     lock_welcome:'에 오신 것을 환영합니다',lock_label:'접속 코드',lock_btn:'입장',lock_err:'잘못된 코드',
     header_badge:'KVK 배틀 로스터',subtitle:'성 전투 — 동맹 로스터 관리자',
     stat_pool:'전체',stat_unassigned:'미배정',stat_avail:'풀참',stat_rl:'랠리 리드',
@@ -1561,7 +1567,7 @@ const LANGS = {
     f_all:'전체',f_unassigned:'미배정',f_avail:'풀 참여',
     table_title:'전체 로스터 현황',
     th_pseudo:'닉네임',th_alliance:'동맹',th_role:'역할',th_half:'하프',
-    th_rl:'랠리 리드',th_avail:'참가 가능',
+    th_rl:'★ 포지션',th_avail:'참가 가능',
     edit_title:'플레이어 편집',btn_save:'저장',btn_cancel:'취소',
     no_players_reg:'등록된 플레이어 없음',
     light_mode:'라이트',dark_mode:'다크',
@@ -1575,7 +1581,7 @@ const LANGS = {
     assign_ph:'— 배정',
   },
   tr:{
-    c_gold:'Sarı',c_red:'Kırmızı',c_orange:'Turuncu',c_green:'Yeşil',c_blue:'Mavi',c_purple:'Mor',star_title:'YILDIZ RENGİ',t11_all:'T11 ALL',t11_ic:'T11 Piyade + Süvari',t11_ia:'T11 Piyade + Okçu',t11_ca:'T11 Süvari + Okçu',t11_i:'T11 Piyade',t11_c:'T11 Süvari',t11_a:'T11 Okçu',star_none:'Yıldız yok',al_add:'3. ittifakı ekle',al_remove:'Bu ittifakı kaldır',al_remove_q:'{a} kaldırılsın mı? {n} oyuncusu oyuncu listesine döner.',al_removed:'{a} kaldırıldı',al_added:'{a} tekrar eklendi',rank_help:'İttifak içi sıra: sarı ★, sonra kırmızı ★, sonra mavi ★, sonra diğerleri; her grupta güç = TG seviyesi + T11 türü başına 1 puan (eşitse yüksek TG önce)',
+    c_gold:'Sarı',c_red:'Kırmızı',c_orange:'Turuncu',c_green:'Yeşil',c_blue:'Mavi',c_purple:'Mor',star_title:'YILDIZ RENGİ',t11_all:'T11 ALL',t11_ic:'T11 Piyade + Süvari',t11_ia:'T11 Piyade + Okçu',t11_ca:'T11 Süvari + Okçu',t11_i:'T11 Piyade',t11_c:'T11 Süvari',t11_a:'T11 Okçu',star_none:'Yıldız yok',al_add:'3. ittifakı ekle',al_remove:'Bu ittifakı kaldır',al_remove_q:'{a} kaldırılsın mı? {n} oyuncusu oyuncu listesine döner.',al_removed:'{a} kaldırıldı',al_added:'{a} tekrar eklendi',rank_help:'İttifak içi sıra: kırmızı ★ Turret, sonra mavi ★ Turret Support, sonra sarı ★ Lead, sonra diğerleri; her grupta güç = TG seviyesi + T11 türü başına 1 puan (eşitse yüksek TG önce)',
     lock_welcome:'\'e hoş geldiniz',lock_label:'Erişim Kodu',lock_btn:'Giriş',lock_err:'Yanlış kod',
     header_badge:'KVK SAVAŞ KADROSU',subtitle:'Kale Savaşı — İttifak Kadro Yöneticisi',
     stat_pool:'Toplam',stat_unassigned:'Atanmamış',stat_avail:'Tam',stat_rl:'Rally Liderleri',
@@ -1589,7 +1595,7 @@ const LANGS = {
     f_all:'Tümü',f_unassigned:'Atanmamış',f_avail:'Tam Müsait',
     table_title:'TAM KADRO GÖRÜNÜMÜ',
     th_pseudo:'Takma Ad',th_alliance:'İttifak',th_role:'Rol',th_half:'Devre',
-    th_rl:'Rally Lideri',th_avail:'Müsaitlik',
+    th_rl:'★ Görev',th_avail:'Müsaitlik',
     edit_title:'OYUNCUYU DÜZENLE',btn_save:'Kaydet',btn_cancel:'İptal',
     no_players_reg:'KAYITLI OYUNCU YOK',
     light_mode:'Açık',dark_mode:'Koyu',
@@ -1744,11 +1750,13 @@ function setT11(gid, str){
 }
 
 // ---- stars: several colours, in order of importance
-const STARS = [['gold','#ffd700','c_gold'],['red','#ff4d5e','c_red'],['blue','#3fa9ff','c_blue']];
+const STARS = [['red','#ff4d5e','c_red','TURRET','TURRET'],['blue','#3fa9ff','c_blue','TURRET SUPPORT','TURRET SUP.'],['gold','#ffd700','c_gold','LEAD','LEAD']];   // display order: red, blue, yellow
 function starOf(p){ if(p.star && STARS.some(s=>s[0]===p.star)) return p.star; return p.rallyLead ? 'gold' : ''; }
 function starInfo(p){ return STARS.find(s=>s[0]===starOf(p)) || null; }
-function starRank(p){ const k=starOf(p); const i=STARS.findIndex(x=>x[0]===k); return i<0 ? STARS.length : i; }   // yellow, then red, then blue, then no star
+function starRank(p){ const k=starOf(p); const i=STARS.findIndex(x=>x[0]===k); return i<0 ? STARS.length : i; }   // red, then blue, then yellow, then no star
 function starName(p){ const s=starInfo(p); return s ? T(s[2]) : ''; }
+function starRole(p){ const s=starInfo(p); return s ? s[3] : ''; }
+function roleBadge(p, short){ const s=starInfo(p); if(!s) return ''; return short ? `<span class="badge star-b role-b"${starStyle(p)}>★ ${s[4]}</span>` : `<span class="badge star-b role-b"${starStyle(p)}><span class="rl-full">${s[3]}</span><span class="rl-short">${s[4]}</span></span>`; }
 function starIcon(p){ const s=starInfo(p); return s ? `<span class="star-ic" style="color:${s[1]}">★</span>` : ''; }
 function starStyle(p){ const s=starInfo(p); return s ? ` style="--sc:${s[1]}"` : ''; }
 function starClass(p){ const s=starInfo(p); return s ? ' rally-lead star-'+s[0] : ''; }
@@ -1767,7 +1775,7 @@ function openStarPicker(id, btn){
   const cur=starOf(p);
   const el=document.createElement('div'); el.className='star-pop';
   el.innerHTML = `<div class="sp-title">${T('star_title')}</div>` +
-    STARS.map(s=>`<button type="button" data-s="${s[0]}" class="${cur===s[0]?'on':''}"><b style="color:${s[1]}">★</b>${T(s[2])}</button>`).join('') +
+    STARS.map(s=>`<button type="button" data-s="${s[0]}" class="${cur===s[0]?'on':''}"><b style="color:${s[1]}">★</b>${T(s[2])} – ${s[3].replace(/\b(\w)(\w*)/g,(m,a,b)=>a+b.toLowerCase())}</button>`).join('') +
     `<button type="button" data-s="" class="${!cur?'on':''}"><b style="color:var(--text-dim)">☆</b>${T('star_none')}</button>`;
   document.body.appendChild(el); starPop = el; starPopY = scrollY;
   const r=btn.getBoundingClientRect();
@@ -1788,7 +1796,7 @@ function setStar(id, key){
 }
 
 // ---- ranking inside an alliance (also used for the table and the exports)
-// 1) yellow stars, then red, then blue, then players without a star
+// 1) red stars (Turret), then blue (Turret Support), then yellow (Lead), then players without a star
 // 2) power = TG level (0-8) + 1 point per T11 type (0-3)   e.g. TG8 + T11 ALL = 11, TG8 + 2 types = 10, TG7 + ALL = 10
 // 3) equal power: higher TG first, then full battle before half, then name
 function powerScore(p){ return (TG_RANK[p.tg||'']||0) + t11Count(p); }
@@ -2110,7 +2118,7 @@ function renderPool(){
       <div class="pool-badges">
         ${t11Badge(p)}
         ${p.tg?`<span class="badge ${p.tg.toLowerCase()}">${p.tg}</span>`:''}
-        ${starInfo(p)?`<span class="badge star-b"${starStyle(p)}>★</span>`:''}
+        ${roleBadge(p, true)}
         ${p.avail?`<span class="badge avail">FULL</span>`:p.half?halfBadge(p.half):''}
         ${p.alliance?`<span class="badge assigned-${p.alliance}">${allianceNames[p.alliance]}</span>`:''}
       </div>
@@ -2139,6 +2147,7 @@ function renderAlliances(){
         <span class="p-rank">${i+1}</span>
         <span class="player-pseudo">${starIcon(p)}${escHtml(p.pseudo)}</span>
         <div class="p-badges">
+          ${roleBadge(p)}
           ${t11Badge(p)}
           ${p.tg?`<span class="badge ${p.tg.toLowerCase()}">${p.tg}</span>`:''}
           ${p.avail?`<span class="badge avail">FULL</span>`:p.half?halfBadge(p.half):`<span class="badge partial-b">PART</span>`}
@@ -2206,7 +2215,7 @@ function renderTable(){
       <td style="font-size:12px">${halfLabel(r.half)}</td>
       <td>${r.tg?`<span class="badge ${r.tg.toLowerCase()}">${r.tg}</span>`:'<span style="color:var(--text-dim)">—</span>'}</td>
       <td>${t11Badge(r)||'<span style="color:var(--text-dim)">—</span>'}</td>
-      <td>${starInfo(r)?`<span class="badge star-b"${starStyle(r)}>★ ${starName(r)}</span>`:'<span style="color:var(--text-dim)">—</span>'}</td>
+      <td>${starInfo(r)?`<span class="badge star-b"${starStyle(r)}>★ ${starRole(r)}</span>`:'<span style="color:var(--text-dim)">—</span>'}</td>
       <td>${r.avail?`<span class="badge avail">${T('lbl_full')}</span>`:r.half?halfBadge(r.half):'<span style="color:var(--text-dim)">—</span>'}</td>
     </tr>`).join('');
 }
@@ -2452,7 +2461,7 @@ function exportPDF(fields){
   if(fields.tg)    { cols.push({key:'tg',label:'TG',x:cx}); cx+=16; }
   if(fields.t11)   { cols.push({key:'t11',label:'T11',x:cx}); cx+=16; }
   if(fields.half)  { cols.push({key:'half',label:'HALF',x:cx}); cx+=14; }
-  if(fields.rl)    { cols.push({key:'rl',label:'RL',x:cx}); cx+=14; }
+  if(fields.rl)    { cols.push({key:'rl',label:'ROLE',x:cx}); cx+=26; }
   if(fields.avail) { cols.push({key:'avail',label:'AVAILABILITY',x:cx}); cx+=24; }
   const pseudoMaxChars = cols.length>2 ? 26 : 50;
 
@@ -2502,7 +2511,7 @@ function exportPDF(fields){
         if(c.key==='tg'    && p.tg)  badge(c.x,cy,p.tg,tgC[p.tg]||C.muted);
         if(c.key==='t11'   && p.t11) badge(c.x,cy,t11Short(p),C.t11);
         if(c.key==='half'  && p.half) badge(c.x,cy,p.half==='h1'?'1st':'2nd',[90,154,255]);
-        if(c.key==='rl'    && isRL)  badge(c.x,cy,'RL',sRGB);
+        if(c.key==='rl'    && isRL)  badge(c.x,cy,starInfo(p)[4],sRGB);
         if(c.key==='avail') badge(c.x,cy,p.avail?'FULL':'PART',p.avail?C.avail:C.partial);
       });
       y+=rowH;
@@ -2523,7 +2532,7 @@ function exportPDF(fields){
 function exportCSV(){
   if(!pool.length){ showNotif('No players',true); return; }
   const header='Pseudo,Alliance,Role,Half,TG,T11,Rally Lead,Availability\n';
-  const rows=pool.map(p=>`"${p.pseudo}","${p.alliance?allianceNames[p.alliance]:''}","${p.alliance?T(ROLES[p.alliance]):''}","${halfLabel(p.half)}","${p.tg||''}","${t11Text(p)||'No'}","${starInfo(p)?'Yes ('+starName(p)+')':'No'}","${p.avail?'Full Battle':'Partial'}"`).join('\n');
+  const rows=pool.map(p=>`"${p.pseudo}","${p.alliance?allianceNames[p.alliance]:''}","${p.alliance?T(ROLES[p.alliance]):''}","${halfLabel(p.half)}","${p.tg||''}","${t11Text(p)||'No'}","${starInfo(p)?starRole(p)+' ('+starName(p)+')':'No'}","${p.avail?'Full Battle':'Partial'}"`).join('\n');
   const blob=new Blob([header+rows],{type:'text/csv'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
   a.download='752_kvk_roster.csv'; a.click();
@@ -2540,7 +2549,7 @@ function copyRoster(){
     const players=sortPlayers(pool.filter(p=>p.alliance===a)); if(!players.length) return;
     text+=`[ ${allianceNames[a]} — ${T(ROLES[a])} ] (${players.length})\n`;
     players.forEach(p=>{
-      text+= `  ${starInfo(p)?'★ ':'  '}${p.pseudo}`;
+      text+= `  ${starInfo(p)?'★ ':'  '}${p.pseudo}${starInfo(p)?' ['+starRole(p)+']':''}`;
       if(p.tg) text+=` [${p.tg}]`;
       if(p.t11) text+=` [${t11Text(p)}]`;
       if(p.half) text+=` [${halfLabel(p.half)}]`;
