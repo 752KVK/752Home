@@ -491,7 +491,7 @@ html.planning .toast{z-index:480}
 .pt[data-drop]{outline:.2em dashed #1a73e8;outline-offset:.1em;z-index:4}
 .kp-board.cc .pt[data-clan]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.4em;background:var(--cc);pointer-events:none}
 .kp-board.cc .pt.dim::after{opacity:.25}
-.kp-red{position:absolute;inset:7.65625em;border:.125em solid #ff0000;pointer-events:none;z-index:1}
+.kp-red{position:absolute;inset:.40625em;border:.125em solid #ff0000;pointer-events:none;z-index:1}
 .kp-castle{position:relative;grid-row:5/11;grid-column:5/11;background:#fff;border:.125em solid #bf9000;z-index:2}
 .kp-tur{position:absolute;width:6.25em;height:6.25em;box-sizing:border-box;background:#ffd966;border:.125em solid #bf9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;margin:-.125em}
 .kp-tur.n{left:0;top:0}.kp-tur.e{right:0;top:0}.kp-tur.w{left:0;bottom:0}.kp-tur.s{right:0;bottom:0}
@@ -3188,7 +3188,7 @@ const KP = (function(){
         ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(lbl, px + pw / 2, py + ph / 2 + E(.02)); ctx.restore(); }
     }
     // red frame
-    ctx.strokeStyle = "#ff0000"; ctx.lineWidth = E(.125); ctx.strokeRect(E(7.65625), E(7.65625), E(BH - 2 * 7.65625), E(BH - 2 * 7.65625));
+    ctx.strokeStyle = "#ff0000"; ctx.lineWidth = E(.125); ctx.strokeRect(E(.46875), E(.46875), E(BH - 2 * .46875), E(BH - 2 * .46875));
     // castle
     const cx = E(.9375 + 4 * step), cs = E(6 * 6.25 + 5 * .9375), ts = E(6.25);
     ctx.fillStyle = "#fff"; ctx.fillRect(cx, cx, cs, cs); ctx.strokeStyle = "#bf9000"; ctx.strokeRect(cx, cx, cs, cs);
