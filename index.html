@@ -219,7 +219,6 @@ html.locked #hub{visibility:hidden}
 .hb-plan{background:linear-gradient(180deg,#ffe58a,#e0ac2b 50%,#a8780e);color:#2a1a00}
 .hb-plan .hb-txt b{text-shadow:none}
 .hb-roster{background:linear-gradient(180deg,#ff6b78,#c42737 55%,#86101d)}
-.hb-min{background:linear-gradient(180deg,#b9a2ff,#6d4fd8 55%,#3d2690)}
 .hb-fdt{background:linear-gradient(180deg,#ffb35a,#e8501a 55%,#8a1c06)}
 .hb-fun{background:linear-gradient(180deg,#b06bff,#6a2bd1 55%,#3d1388)}
 
@@ -399,74 +398,6 @@ html.locked #gate{display:flex}
 @keyframes gout{to{opacity:0;transform:scale(1.06)}}
 @media (max-width:480px){ .g-sign small{letter-spacing:2px;font-size:12px} .g-reels{--ch:66px} .g-lever{height:160px} .g-lever .rod{height:120px} .g-lever.pulled .ball{transform:translateY(92px)} }
 @media (prefers-reduced-motion:reduce){ .g-sign h1,.g-lights i{animation:none} }
-
-/* ================= Minister Appointments ================= */
-#mins{display:none}
-html.ministers{overflow:hidden}
-html.ministers body>*:not(#gate):not(#mins):not(.toast):not(dialog):not(.langmenu){visibility:hidden}
-html.locked #mins{visibility:hidden}
-html.ministers #mins{display:flex}
-html.ministers .toast{z-index:480}
-#mins{position:fixed;inset:0;z-index:440;flex-direction:column;background:var(--bg);color:var(--text)}
-#mins button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel2,#1d2533);color:var(--text);padding:6px 11px;font-weight:700}
-#mins button:hover{filter:brightness(1.15)}
-.mn-mode{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-#mins .mn-mode button{border:0;border-radius:0;background:transparent;opacity:.65}
-#mins .mn-mode button.on{background:#f2c94c;color:#2a1a00;opacity:1}
-.mn-tabs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
-#mins .mn-tab{white-space:nowrap}
-#mins .mn-tab.on{background:linear-gradient(180deg,#fff1a8,#f2c94c 45%,#c9971c);color:#2a1a00;border-color:#c9971c}
-.mn-tab small{opacity:.7;font-weight:600}
-.mn-scroll{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
-.mn-grid{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:12px;align-items:start}
-.mn-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
-.mn-card h3{margin:0 0 6px;font-size:16px}
-.mn-mut{opacity:.7;font-size:13px;margin:2px 0 8px}
-.mn-help{margin-top:8px}
-.mn-cmp{margin:0;font-weight:700;color:#f2c94c;min-height:1em}
-.mn-local{margin:0;padding:8px 10px;border-radius:10px;background:#5a1a1a;color:#ffd6d6}
-.mn-tw{overflow:auto;max-width:100%}
-.mn-plan .mn-tw{max-height:62vh}
-.mn-pt,.mn-tbl{border-collapse:collapse;width:100%;font-size:13px}
-.mn-pt td{padding:2px 4px;border-bottom:1px solid var(--line)}
-.mn-pt td.mn-t{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;width:48px}
-.mn-pt select{width:100%;min-width:150px;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:3px}
-.mn-pt tr.mn-empty td{opacity:.55}
-.mn-pt tr.mn-lk select{border-color:#f2c94c}
-.mn-pt td.n,.mn-tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mn-tbl th{position:sticky;top:0;background:var(--panel);text-align:left;padding:4px;font-size:12px;white-space:nowrap;border-bottom:1px solid var(--line)}
-.mn-tbl td{padding:2px 3px;border-bottom:1px solid var(--line)}
-.mn-tbl input:not([type=checkbox]),.mn-cfgt input{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 5px}
-.mn-w5{width:56px}.mn-w7{width:84px}.mn-w9{width:96px}.mn-wn{width:170px}
-.mn-num{text-align:right}
-.mn-tbl tr.mn-dup td{background:#5a3a0044}
-.mn-tbl tr.mn-dup input[data-k=n]{border-color:#ff9f1c}
-.mn-st{text-align:center;width:22px}
-#mins .mn-del{padding:2px 7px;background:transparent;border-color:transparent;opacity:.6}
-#mins .mn-del:hover{opacity:1;color:var(--danger)}
-.mn-left{display:flex;flex-wrap:wrap;gap:6px}
-.mn-chip{padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px}
-.mn-chip small{opacity:.65}
-.mn-badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:var(--danger);color:#fff;font-size:12px;text-align:center}
-.mn-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-#mins .mn-danger{border-color:var(--danger);color:var(--danger);background:transparent}
-#mins .mn-go{background:#f2c94c;color:#2a1a00;border-color:#c9971c}
-.mn-cfg{margin:6px 0 10px;padding:10px;border:1px dashed var(--line);border-radius:10px}
-.mn-cfgt{border-collapse:collapse;margin-top:6px;font-size:13px}
-.mn-cfgt td,.mn-cfgt th{padding:3px 5px;text-align:left}
-.mn-ro{display:inline-block;padding:3px 2px}
-.mn-dlg{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5;padding:12px}
-.mn-dlg[hidden]{display:none}
-.mn-dlgb{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(720px,100%)}
-.mn-dlgb h3{margin:0 0 6px}
-.mn-cols{font-size:12px;font-weight:700;background:var(--bg);padding:6px 8px;border-radius:8px}
-#mnPasteTa{width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
-@media (max-width:760px){
-  .mn-grid{grid-template-columns:1fr}
-  .mn-plan .mn-tw{max-height:none}
-  .mn-bar .kp-title{font-size:14px}
-  #mins .mn-mode button{padding:6px 8px}
-}
 
 /* ================= Flamedragon Tyrant ================= */
 #fdt{display:none}
@@ -1133,7 +1064,6 @@ html.kp-resizing,html.kp-resizing *{cursor:ew-resize!important;user-select:none!
     <button type="button" class="hub-btn hb-rally" id="hubRally"><span class="hb-ic">⚔️</span><span class="hb-txt"><b>RALLYSYNC</b><small data-i="hubRallySub"></small></span><span class="hb-lock" id="hlRally">🔒</span></button>
     <button type="button" class="hub-btn hb-plan" id="hubPlan"><span class="hb-ic">🗺️</span><span class="hb-txt"><b data-i="kpTitle"></b><small data-i="hubPlanSub"></small></span><span class="hb-lock" id="hlPlan">🔒</span></button>
     <button type="button" class="hub-btn hb-roster" id="hubRoster"><span class="hb-ic">🛡️</span><span class="hb-txt"><b>BATTLE ROSTER</b><small data-i="hubRosterSub"></small></span><span class="hb-lock" id="hlRoster">🔒</span></button>
-    <button type="button" class="hub-btn hb-min" id="hubMin"><span class="hb-ic">🏛️</span><span class="hb-txt"><b>MINISTER APPOINTMENTS</b><small data-i="hubMinSub"></small></span><span class="hb-lock" id="hlMin">🔒</span></button>
     <button type="button" class="hub-btn hb-fdt" id="hubFdt"><span class="hb-ic">🔥</span><span class="hb-txt"><b>FLAMEDRAGON TYRANT</b><small data-i="hubFdtSub"></small></span><span class="hb-lock" id="hlFdt">🔒</span></button>
       <button type="button" class="hub-bk" id="hubBk">💾 <span data-i="bkBtn"></span></button>
       <p class="hub-note" data-i="hubAdminNote"></p>
@@ -1187,58 +1117,6 @@ html.kp-resizing,html.kp-resizing *{cursor:ew-resize!important;user-select:none!
     </aside>
   </div>
   <div class="fd-ghost" id="fdGhost" hidden></div>
-</div>
-<div id="mins" aria-label="Minister Appointments">
-  <div class="kp-bar mn-bar">
-    <button type="button" id="mnBack">⇦ <span data-i="hubMenu"></span></button>
-    <b class="kp-title">🏛️ <span data-i="mnTitle"></span></b>
-    <span class="cdot2" id="mnDot"></span>
-    <span style="flex:1"></span>
-    <span class="mn-mode" role="group"><button type="button" id="mnModeOpt">⚡ <span data-i="mnModeOpt"></span></button><button type="button" id="mnModeSheet">📄 <span data-i="mnModeSheet"></span></button></span>
-    <button type="button" id="mnLock" title="🔒">🔒</button>
-  </div>
-  <div class="mn-tabs" id="mnTabs" role="tablist"></div>
-  <div class="mn-scroll">
-    <p class="mn-local" id="mnLocal" hidden data-i="mnLocal"></p>
-    <p class="mn-cmp"><span id="mnCmp"></span></p>
-    <div class="mn-grid">
-      <section class="mn-card mn-plan">
-        <h3>🕒 <span data-i="mnPlanT"></span> <small>(UTC)</small></h3>
-        <p class="mn-mut" id="mnPlanSum"></p>
-        <div class="mn-tw"><table class="mn-pt"><tbody id="mnPlan"></tbody></table></div>
-        <div class="mn-acts"><button type="button" id="mnCopy">📋 <span data-i="mnCopy"></span></button><button type="button" id="mnCsv">⬇ CSV</button></div>
-        <p class="mn-mut mn-help" data-i="mnLockHelp"></p>
-      </section>
-      <section class="mn-card mn-side">
-        <h3>❌ <span data-i="mnLeftT"></span> <span class="mn-badge" id="mnLeftN"></span></h3>
-        <p class="mn-mut" id="mnLeftNote"></p>
-        <div class="mn-left" id="mnLeft"></div>
-      </section>
-    </div>
-    <section class="mn-card">
-      <h3>👥 <span data-i="mnPlayersT"></span></h3>
-      <p class="mn-mut" id="mnPlayersNote"></p>
-      <div class="mn-acts">
-        <button type="button" id="mnAdd">＋ <span data-i="mnAdd"></span></button>
-        <button type="button" id="mnPaste">📥 <span data-i="mnPaste"></span></button>
-        <button type="button" id="mnCfgBtn">⚙️ <span data-i="mnCfgBtn"></span></button>
-        <span style="flex:1"></span>
-        <button type="button" id="mnClear" class="mn-danger">🗑 <span data-i="mnClear"></span></button>
-      </div>
-      <div class="mn-cfg" id="mnCfg" hidden></div>
-      <div class="mn-tw"><table class="mn-tbl"><thead id="mnHead"></thead><tbody id="mnBody"></tbody></table></div>
-      <p class="mn-mut mn-help" data-i="mnTimeHelp"></p>
-    </section>
-  </div>
-  <div class="mn-dlg" id="mnPasteDlg" hidden>
-    <div class="mn-dlgb">
-      <h3>📥 <span data-i="mnPasteT"></span></h3>
-      <p class="mn-mut" data-i="mnPasteHelp"></p>
-      <p class="mn-cols" id="mnPasteCols"></p>
-      <textarea id="mnPasteTa" rows="10" spellcheck="false"></textarea>
-      <div class="mn-acts"><span style="flex:1"></span><button type="button" id="mnPasteX" data-i="kpBrCancel"></button><button type="button" id="mnPasteGo" class="mn-go" data-i="mnPasteGo"></button></div>
-    </div>
-  </div>
 </div>
 <div id="plan" aria-label="KvK plan">
   <div class="kp-bar">
@@ -1417,10 +1295,6 @@ Object.assign(I18N.fr, {"sessLockOnT": "La nouvelle session sera protégée par 
 Object.assign(I18N.en, {"sessLockOnT": "The new session will be protected by a code", "sessLockOffT": "Protect the new session with a code", "sessCodeNew": "Session code (at least 4 characters). Only people who know it can open it.", "sessCodeAgain": "Type the code again", "sessCodeShort": "Code too short (4 characters minimum)", "sessCodeMismatch": "The two codes are different", "sessCodeAsk": "This session is protected. Type its code:", "sessCodeWrong": "Wrong code", "sessLocked": "Protected", "sessLock": "Protect with a code", "sessUnlock": "Remove the code", "sessUnlockQ": "Remove the code of this session? Every leader will be able to open it.", "sessLockedOk": "Session protected", "sessUnlockedOk": "Code removed", "superOn": "Super admin","bkBtn": "Backups", "bkTitle": "Backups", "bkIntro": "To put the data back if it is erased or damaged by mistake (RallySync sessions, KvK PLAN maps, Battle Roster players).", "bkNowT": "In the database now", "bkDl": "Download a backup", "bkFileT": "Restore a backup", "bkUp": "Choose a backup file", "bkAutoT": "Automatic copies on this device", "bkAutoP": "One copy per day is kept in this browser (last 7 days), each time a leader opens 752 ADMIN.", "bkUse": "Restore", "bkRestT": "Restore this backup", "bkRestP": "The ticked parts will replace what is there now. To be safe, the current state is downloaded first.", "bkGo": "Restore", "bkRestored": "Backup restored", "bkDone": "Backup downloaded", "bkBad": "This file is not a 752 HOME backup", "bkEmptyNow": "The database is empty", "bkSess": "sessions", "bkMaps": "maps", "bkPlayers": "players","admCode": "Code for the 752 leaders (asked once, then remembered 30 days on this device).", "admWrong": "Wrong code", "hubAdmLock": "Lock", "hubAdmUntil": "Unlocked on this device until {d}", "admMoved": "Data moved to the new secure place","hubAdminSub": "Rally timing, KvK plan and roster", "hubAdminTag": "752 leaders", "hubFunTag": "Whole server", "hubBack": "Back", "hubLast": "Last used", "hubAdminNote": "Each tool keeps its own code.", "hubUnlocked": "Already unlocked on this device","kpBrLvl": "Level", "kpBrAvail": "Avail.", "kpBrAvailL": "Availability", "kpBrClr": "Clear filters", "kpBrGrip": "Drag to widen · double-click = default size",kpOnMap:"On the map",kpBrLoading:"Connecting to Battle Roster…",kpBrErr:"Battle Roster can't be reached right now",kpBrEmpty:"No players here",kpBrPool:"No alliance",kpBrAll:"All",kpBrFree:"Not placed",kpBrAllTg:"All",kpBrArm:"Tap a city to place {n}",kpBrDrag:"Drag a player onto the map, or tap them then tap a city. ✓ = on the map · ☑ = ticked by hand.",kpBrMove:"{n} is already placed ({k}). Move here?",kpBrReplace:"This city already holds {n}. Replace?",kpBrRemove:"Remove from the map",kpBrDone:"On the map",kpBrManual:"Tick / untick by hand",kpBrEdit:"Edit player",kpBrSaved:"Saved in Battle Roster",kpBrSum:"Summary",kpBrStarFree:"Starred players not placed yet",kpBrByTg:"Placed by level",kpBrMiss:"On the map but not in Battle Roster (deleted or different name)",kpBrWrong:"City clan differs from the Battle Roster alliance",kpBrOpen:"Open Battle Roster",kpBrNone:"None",kpBrPseudo:"Name",kpBrAlly:"Alliance",kpBrStar:"Star",kpBrGold:"Yellow",kpBrRed:"Red",kpBrBlue:"Blue",kpBrCity:"City",kpBrRow:"Row",kpBrCol:"Col.",kpBrGone:"This player was just changed or deleted in Battle Roster, try again",kpBrCancel:"Cancel",kpBrSaveBtn:"Save"});
 Object.assign(I18N.ko, {"sessLockOnT": "새 세션은 코드로 보호됩니다", "sessLockOffT": "새 세션을 코드로 보호", "sessCodeNew": "세션 코드 (4자 이상). 코드를 아는 사람만 열 수 있습니다.", "sessCodeAgain": "코드를 한 번 더 입력하세요", "sessCodeShort": "코드가 너무 짧습니다 (최소 4자)", "sessCodeMismatch": "두 코드가 다릅니다", "sessCodeAsk": "보호된 세션입니다. 코드를 입력하세요:", "sessCodeWrong": "코드가 틀렸습니다", "sessLocked": "보호됨", "sessLock": "코드로 보호", "sessUnlock": "코드 제거", "sessUnlockQ": "이 세션의 코드를 제거할까요? 모든 리더가 열 수 있게 됩니다.", "sessLockedOk": "세션이 보호되었습니다", "sessUnlockedOk": "코드가 제거되었습니다", "superOn": "슈퍼 관리자","bkBtn": "백업", "bkTitle": "백업", "bkIntro": "데이터가 실수로 지워지거나 손상되었을 때 되돌리기 위한 기능입니다 (RallySync 세션, KvK PLAN 지도, 배틀 로스터 플레이어).", "bkNowT": "현재 데이터베이스", "bkDl": "백업 다운로드", "bkFileT": "백업 복원", "bkUp": "백업 파일 선택", "bkAutoT": "이 기기의 자동 사본", "bkAutoP": "리더가 752 ADMIN을 열 때마다 하루에 한 개의 사본이 이 브라우저에 보관됩니다 (최근 7일).", "bkUse": "복원", "bkRestT": "이 백업 복원", "bkRestP": "선택한 부분이 현재 내용을 대체합니다. 안전을 위해 현재 상태를 먼저 다운로드합니다.", "bkGo": "복원", "bkRestored": "백업이 복원되었습니다", "bkDone": "백업이 다운로드되었습니다", "bkBad": "752 HOME 백업 파일이 아닙니다", "bkEmptyNow": "데이터베이스가 비어 있습니다", "bkSess": "세션", "bkMaps": "지도", "bkPlayers": "플레이어","admCode": "752 리더 코드 (한 번 입력하면 이 기기에서 30일 동안 기억됩니다).", "admWrong": "코드가 틀렸습니다", "hubAdmLock": "잠그기", "hubAdmUntil": "이 기기에서 {d}까지 잠금 해제됨", "admMoved": "데이터를 새 보안 공간으로 옮겼습니다","hubAdminSub": "집결 타이밍, KvK 계획, 로스터", "hubAdminTag": "752 리더 전용", "hubFunTag": "서버 전체", "hubBack": "뒤로", "hubLast": "최근 사용", "hubAdminNote": "각 도구는 자체 코드가 있습니다.", "hubUnlocked": "이 기기에서 이미 잠금 해제됨","kpBrLvl": "레벨", "kpBrAvail": "참여", "kpBrAvailL": "참여 시간", "kpBrClr": "필터 지우기", "kpBrGrip": "끌어서 넓히기 · 더블클릭 = 기본 크기",kpOnMap:"맵 위",kpBrLoading:"배틀 로스터 연결 중…",kpBrErr:"지금은 배틀 로스터에 연결할 수 없습니다",kpBrEmpty:"플레이어 없음",kpBrPool:"연맹 없음",kpBrAll:"전체",kpBrFree:"미배치",kpBrAllTg:"전체",kpBrArm:"{n}을(를) 놓을 칸을 누르세요",kpBrDrag:"플레이어를 맵으로 끌어다 놓거나, 누른 뒤 칸을 누르세요. ✓ = 맵 위 · ☑ = 직접 체크.",kpBrMove:"{n}은(는) 이미 배치됨 ({k}). 여기로 옮길까요?",kpBrReplace:"이 칸에 이미 {n}이(가) 있습니다. 바꿀까요?",kpBrRemove:"맵에서 빼기",kpBrDone:"맵 위",kpBrManual:"직접 체크 / 해제",kpBrEdit:"플레이어 수정",kpBrSaved:"배틀 로스터에 저장됨",kpBrSum:"요약",kpBrStarFree:"아직 배치되지 않은 별표 플레이어",kpBrByTg:"레벨별 배치",kpBrMiss:"맵에는 있지만 배틀 로스터에 없음 (삭제 또는 다른 이름)",kpBrWrong:"칸의 클랜이 배틀 로스터 연맹과 다름",kpBrOpen:"배틀 로스터 열기",kpBrNone:"없음",kpBrPseudo:"닉네임",kpBrAlly:"연맹",kpBrStar:"별",kpBrGold:"노랑",kpBrRed:"빨강",kpBrBlue:"파랑",kpBrCity:"칸",kpBrRow:"행",kpBrCol:"열",kpBrGone:"이 플레이어가 배틀 로스터에서 방금 수정 또는 삭제되었습니다. 다시 시도하세요",kpBrCancel:"취소",kpBrSaveBtn:"저장"});
 Object.assign(I18N.tr, {"sessLockOnT": "Yeni oturum bir kodla korunacak", "sessLockOffT": "Yeni oturumu bir kodla koru", "sessCodeNew": "Oturum kodu (en az 4 karakter). Sadece kodu bilenler açabilir.", "sessCodeAgain": "Kodu bir kez daha yaz", "sessCodeShort": "Kod çok kısa (en az 4 karakter)", "sessCodeMismatch": "İki kod farklı", "sessCodeAsk": "Bu oturum korumalı. Kodunu yaz:", "sessCodeWrong": "Yanlış kod", "sessLocked": "Korumalı", "sessLock": "Kodla koru", "sessUnlock": "Kodu kaldır", "sessUnlockQ": "Bu oturumun kodu kaldırılsın mı? Tüm liderler açabilecek.", "sessLockedOk": "Oturum korundu", "sessUnlockedOk": "Kod kaldırıldı", "superOn": "Süper yönetici","bkBtn": "Yedekler", "bkTitle": "Yedekler", "bkIntro": "Veriler yanlışlıkla silinir veya bozulursa geri koymak için (RallySync oturumları, KvK PLAN haritaları, Battle Roster oyuncuları).", "bkNowT": "Şu an veritabanında", "bkDl": "Yedek indir", "bkFileT": "Yedeği geri yükle", "bkUp": "Yedek dosyası seç", "bkAutoT": "Bu cihazdaki otomatik kopyalar", "bkAutoP": "Bir lider 752 ADMIN'i her açtığında bu tarayıcıda günde bir kopya tutulur (son 7 gün).", "bkUse": "Geri yükle", "bkRestT": "Bu yedeği geri yükle", "bkRestP": "İşaretli kısımlar şu ankilerin yerine geçer. Güvenlik için önce mevcut durum indirilir.", "bkGo": "Geri yükle", "bkRestored": "Yedek geri yüklendi", "bkDone": "Yedek indirildi", "bkBad": "Bu dosya bir 752 HOME yedeği değil", "bkEmptyNow": "Veritabanı boş", "bkSess": "oturum", "bkMaps": "harita", "bkPlayers": "oyuncu","admCode": "752 liderleri kodu (bir kez sorulur, sonra bu cihazda 30 gün hatırlanır).", "admWrong": "Yanlış kod", "hubAdmLock": "Kilitle", "hubAdmUntil": "Bu cihazda {d} tarihine kadar açık", "admMoved": "Veriler yeni güvenli alana taşındı","hubAdminSub": "Ralli zamanlaması, KvK planı ve kadro", "hubAdminTag": "752 liderleri", "hubFunTag": "Tüm sunucu", "hubBack": "Geri", "hubLast": "Son kullanılan", "hubAdminNote": "Her aracın kendi kodu vardır.", "hubUnlocked": "Bu cihazda zaten açık","kpBrLvl": "Seviye", "kpBrAvail": "Katılım", "kpBrAvailL": "Katılım", "kpBrClr": "Filtreleri temizle", "kpBrGrip": "Genişletmek için sürükle · çift tık = varsayılan boyut",kpOnMap:"Haritada",kpBrLoading:"Battle Roster'a bağlanılıyor…",kpBrErr:"Battle Roster'a şu an ulaşılamıyor",kpBrEmpty:"Burada oyuncu yok",kpBrPool:"İttifaksız",kpBrAll:"Tümü",kpBrFree:"Yerleşmemiş",kpBrAllTg:"Tümü",kpBrArm:"{n} için bir şehre dokun",kpBrDrag:"Bir oyuncuyu haritaya sürükle ya da ona dokunup bir şehre dokun. ✓ = haritada · ☑ = elle işaretli.",kpBrMove:"{n} zaten yerleşik ({k}). Buraya taşınsın mı?",kpBrReplace:"Bu şehirde zaten {n} var. Değiştirilsin mi?",kpBrRemove:"Haritadan kaldır",kpBrDone:"Haritada",kpBrManual:"Elle işaretle / kaldır",kpBrEdit:"Oyuncuyu düzenle",kpBrSaved:"Battle Roster'a kaydedildi",kpBrSum:"Özet",kpBrStarFree:"Henüz yerleşmemiş yıldızlı oyuncular",kpBrByTg:"Seviyeye göre yerleşenler",kpBrMiss:"Haritada ama Battle Roster'da yok (silinmiş veya farklı ad)",kpBrWrong:"Şehrin klanı Battle Roster ittifakından farklı",kpBrOpen:"Battle Roster'ı aç",kpBrNone:"Yok",kpBrPseudo:"Ad",kpBrAlly:"İttifak",kpBrStar:"Yıldız",kpBrGold:"Sarı",kpBrRed:"Kırmızı",kpBrBlue:"Mavi",kpBrCity:"Şehir",kpBrRow:"Satır",kpBrCol:"Süt.",kpBrGone:"Bu oyuncu Battle Roster'da az önce değişti veya silindi, tekrar dene",kpBrCancel:"İptal",kpBrSaveBtn:"Kaydet"});
-Object.assign(I18N.fr, {"hubMinSub": "Nominations des ministres", "mnTitle": "Minister Appointments", "mnModeOpt": "Optimisé", "mnModeSheet": "Identique au tableur", "mnModeOptT": "Place le plus de joueurs possible, puis le plus de points (gère aussi les dispos qui passent minuit)", "mnModeSheetT": "Exactement le même calcul que le tableur Google Sheets", "mnD_mon": "Lundi CM", "mnD_tue": "Mardi CM", "mnD_thu": "Jeudi Noble Advisor", "mnD_cm": "Jeudi Chief Minister", "mnD_fri": "Vendredi CM", "mnCmp": "Le mode Optimisé fait {p} joueur(s) placé(s) et {s} points de plus que le tableur sur cet onglet", "mnCmpSame": "Les deux calculs donnent le même résultat sur cet onglet", "mnPlanT": "Planning", "mnPlanSum": "{a}/48 créneaux remplis ; {b} points", "mnFreeSlot": "créneau vide", "mnAutoBack": "⚙ automatique (retirer le 📌)", "mnDays": "j", "mnLeftT": "Joueurs non placés", "mnAllPlaced": "Tout le monde est placé", "mnToCM": "ces joueurs passent automatiquement dans l'onglet Jeudi Chief Minister", "mnPlayersT": "Joueurs", "mnFromNA": "Ces joueurs viennent automatiquement du Noble Advisor (ceux qui n'ont pas eu de place). Pour les modifier, va dans l'onglet Jeudi Noble Advisor.", "mnNoLeftNA": "Aucun joueur restant : le Noble Advisor a placé tout le monde", "mnNone": "Aucun joueur pour l'instant", "mnAdd": "Ajouter un joueur", "mnPaste": "Coller depuis Google Sheets", "mnCfgBtn": "Réglages", "mnClear": "Vider cet onglet", "mnClearSure": "Sûr ? Clique encore", "mnCleared": "Onglet vidé", "mnCopy": "Copier pour Discord", "mnCopied": "Planning copié", "mnDel": "Supprimer ce joueur", "mnDup": "Ce pseudo ou cet ID apparaît deux fois", "mnNew": "Nouveau joueur", "mnNameNeeded": "Le pseudo ne peut pas être vide", "mnBadTime": "Heure invalide : écris par ex. 8, 8:30 ou 20:00", "mnBadNum": "Nombre invalide", "mnErr": "Enregistrement impossible, réessaie", "mnSeeded": "Joueurs du tableur importés", "mnLocal": "Partage en ligne indisponible : les changements restent sur cet appareil.", "mnLockHelp": "⚙ = choisi automatiquement. Choisis un nom dans la liste d'un créneau pour l'épingler (📌) : il ne bougera plus, le reste se recalcule.", "mnTimeHelp": "Heures en UTC. 24:00 = minuit en fin de journée. Les points se calculent tout seuls. Chaque changement est partagé en direct avec les autres leaders.", "mnCfgT": "Réglages du calcul (secondes et points par troupe)", "mnSecTroop": "Secondes par troupe", "mnPtsTroop": "Points par troupe", "mnPasteT": "Coller des lignes de Google Sheets", "mnPasteHelp": "Dans le tableur, sélectionne les lignes des joueurs (sans les titres) dans cet ordre de colonnes, copie (Ctrl+C) puis colle ici (Ctrl+V). Les pseudos déjà présents sont ignorés.", "mnPasteGo": "Ajouter", "mnPasteNone": "Aucune ligne valide trouvée", "mnPasted": "{n} joueur(s) ajouté(s)", "mnId": "ID joueur", "mnName": "Pseudo", "mnS1": "Début 1", "mnE1": "Fin 1", "mnS2": "Début 2", "mnE2": "Fin 2", "mnDur": "Durée", "mnSp": "Accél. (j)", "mnTg": "True Gold", "mnTtg": "TTG", "mnPri": "Prio", "mnDust": "Poussière", "mnT11": "T11", "mnT9": "Promo T9", "mnT10": "Promo T10", "mnPts": "Points"});
-Object.assign(I18N.en, {"hubMinSub": "Minister appointments", "mnTitle": "Minister Appointments", "mnModeOpt": "Optimised", "mnModeSheet": "Same as spreadsheet", "mnModeOptT": "Places as many players as possible, then the most points (also handles windows over midnight)", "mnModeSheetT": "Exactly the same calculation as the Google Sheets file", "mnD_mon": "Monday CM", "mnD_tue": "Tuesday CM", "mnD_thu": "Thursday Noble Advisor", "mnD_cm": "Thursday Chief Minister", "mnD_fri": "Friday CM", "mnCmp": "Optimised mode places {p} player(s) and {s} points more than the spreadsheet on this tab", "mnCmpSame": "Both calculations give the same result on this tab", "mnPlanT": "Schedule", "mnPlanSum": "{a}/48 slots filled ; {b} points", "mnFreeSlot": "empty slot", "mnAutoBack": "⚙ automatic (remove the 📌)", "mnDays": "d", "mnLeftT": "Players not placed", "mnAllPlaced": "Everyone is placed", "mnToCM": "these players go automatically to the Thursday Chief Minister tab", "mnPlayersT": "Players", "mnFromNA": "These players come automatically from the Noble Advisor (those without a slot). To change them, go to the Thursday Noble Advisor tab.", "mnNoLeftNA": "No player left: the Noble Advisor placed everyone", "mnNone": "No player yet", "mnAdd": "Add a player", "mnPaste": "Paste from Google Sheets", "mnCfgBtn": "Settings", "mnClear": "Clear this tab", "mnClearSure": "Sure? Click again", "mnCleared": "Tab cleared", "mnCopy": "Copy for Discord", "mnCopied": "Schedule copied", "mnDel": "Delete this player", "mnDup": "This name or ID appears twice", "mnNew": "New player", "mnNameNeeded": "The name can't be empty", "mnBadTime": "Invalid time: write e.g. 8, 8:30 or 20:00", "mnBadNum": "Invalid number", "mnErr": "Could not save, try again", "mnSeeded": "Spreadsheet players imported", "mnLocal": "Online sharing unavailable: changes stay on this device.", "mnLockHelp": "⚙ = chosen automatically. Pick a name in a slot's list to pin it (📌): it won't move, the rest is recalculated.", "mnTimeHelp": "Times in UTC. 24:00 = midnight at the end of the day. Points are calculated automatically. Every change is shared live with the other leaders.", "mnCfgT": "Calculation settings (seconds and points per troop)", "mnSecTroop": "Seconds per troop", "mnPtsTroop": "Points per troop", "mnPasteT": "Paste lines from Google Sheets", "mnPasteHelp": "In the spreadsheet, select the players' rows (without the titles) in this column order, copy (Ctrl+C) and paste here (Ctrl+V). Names already there are skipped.", "mnPasteGo": "Add", "mnPasteNone": "No valid line found", "mnPasted": "{n} player(s) added", "mnId": "Player ID", "mnName": "Name", "mnS1": "Start 1", "mnE1": "End 1", "mnS2": "Start 2", "mnE2": "End 2", "mnDur": "Length", "mnSp": "Speedups (d)", "mnTg": "True Gold", "mnTtg": "TTG", "mnPri": "Prio", "mnDust": "Dust", "mnT11": "T11", "mnT9": "T9 promo", "mnT10": "T10 promo", "mnPts": "Points"});
-Object.assign(I18N.ko, {"hubMinSub": "장관 임명", "mnTitle": "Minister Appointments", "mnModeOpt": "최적화", "mnModeSheet": "스프레드시트와 동일", "mnModeOptT": "가능한 한 많은 플레이어를 배치한 뒤 점수를 최대화합니다 (자정을 넘는 시간도 처리)", "mnModeSheetT": "Google Sheets 파일과 정확히 같은 계산", "mnD_mon": "월요일 CM", "mnD_tue": "화요일 CM", "mnD_thu": "목요일 Noble Advisor", "mnD_cm": "목요일 Chief Minister", "mnD_fri": "금요일 CM", "mnCmp": "이 탭에서 최적화 모드가 스프레드시트보다 플레이어 {p}명, 점수 {s} 더 많습니다", "mnCmpSame": "이 탭에서는 두 계산 결과가 같습니다", "mnPlanT": "일정", "mnPlanSum": "{a}/48 슬롯 채움 ; {b} 점", "mnFreeSlot": "빈 슬롯", "mnAutoBack": "⚙ 자동 (📌 해제)", "mnDays": "일", "mnLeftT": "배치되지 않은 플레이어", "mnAllPlaced": "모두 배치됨", "mnToCM": "이 플레이어들은 자동으로 목요일 Chief Minister 탭으로 갑니다", "mnPlayersT": "플레이어", "mnFromNA": "이 플레이어들은 Noble Advisor에서 자리를 받지 못한 사람들입니다. 수정하려면 목요일 Noble Advisor 탭으로 가세요.", "mnNoLeftNA": "남은 플레이어 없음: Noble Advisor가 모두 배치했습니다", "mnNone": "아직 플레이어 없음", "mnAdd": "플레이어 추가", "mnPaste": "Google Sheets에서 붙여넣기", "mnCfgBtn": "설정", "mnClear": "이 탭 비우기", "mnClearSure": "확실한가요? 다시 누르세요", "mnCleared": "탭을 비웠습니다", "mnCopy": "Discord용 복사", "mnCopied": "일정 복사됨", "mnDel": "이 플레이어 삭제", "mnDup": "이 이름 또는 ID가 두 번 나옵니다", "mnNew": "새 플레이어", "mnNameNeeded": "이름은 비워 둘 수 없습니다", "mnBadTime": "잘못된 시간: 예) 8, 8:30, 20:00", "mnBadNum": "잘못된 숫자", "mnErr": "저장 실패, 다시 시도하세요", "mnSeeded": "스프레드시트 플레이어를 가져왔습니다", "mnLocal": "온라인 공유를 사용할 수 없음: 변경 사항은 이 기기에만 남습니다.", "mnLockHelp": "⚙ = 자동 선택. 슬롯 목록에서 이름을 고르면 고정(📌)되고 나머지는 다시 계산됩니다.", "mnTimeHelp": "시간은 UTC. 24:00 = 하루 끝의 자정. 점수는 자동 계산됩니다. 모든 변경은 다른 리더와 실시간 공유됩니다.", "mnCfgT": "계산 설정 (병력당 초와 점수)", "mnSecTroop": "병력당 초", "mnPtsTroop": "병력당 점수", "mnPasteT": "Google Sheets에서 줄 붙여넣기", "mnPasteHelp": "스프레드시트에서 제목 없이 플레이어 줄을 이 열 순서로 선택해 복사(Ctrl+C)하고 여기에 붙여넣으세요(Ctrl+V). 이미 있는 이름은 건너뜁니다.", "mnPasteGo": "추가", "mnPasteNone": "유효한 줄이 없습니다", "mnPasted": "플레이어 {n}명 추가됨", "mnId": "플레이어 ID", "mnName": "닉네임", "mnS1": "시작 1", "mnE1": "끝 1", "mnS2": "시작 2", "mnE2": "끝 2", "mnDur": "길이", "mnSp": "가속 (일)", "mnTg": "True Gold", "mnTtg": "TTG", "mnPri": "우선", "mnDust": "가루", "mnT11": "T11", "mnT9": "T9 승급", "mnT10": "T10 승급", "mnPts": "점수"});
-Object.assign(I18N.tr, {"hubMinSub": "Bakan atamaları", "mnTitle": "Minister Appointments", "mnModeOpt": "Optimize", "mnModeSheet": "Tabloyla aynı", "mnModeOptT": "Mümkün olduğunca çok oyuncu yerleştirir, sonra en çok puanı (gece yarısını geçen saatleri de işler)", "mnModeSheetT": "Google Sheets dosyasıyla tamamen aynı hesap", "mnD_mon": "Pazartesi CM", "mnD_tue": "Salı CM", "mnD_thu": "Perşembe Noble Advisor", "mnD_cm": "Perşembe Chief Minister", "mnD_fri": "Cuma CM", "mnCmp": "Bu sekmede Optimize mod tablodan {p} oyuncu ve {s} puan fazla yerleştiriyor", "mnCmpSame": "Bu sekmede iki hesap aynı sonucu veriyor", "mnPlanT": "Program", "mnPlanSum": "{a}/48 dilim dolu ; {b} puan", "mnFreeSlot": "boş dilim", "mnAutoBack": "⚙ otomatik (📌 kaldır)", "mnDays": "g", "mnLeftT": "Yerleşmeyen oyuncular", "mnAllPlaced": "Herkes yerleşti", "mnToCM": "bu oyuncular otomatik olarak Perşembe Chief Minister sekmesine geçer", "mnPlayersT": "Oyuncular", "mnFromNA": "Bu oyuncular Noble Advisor'dan otomatik gelir (yer bulamayanlar). Değiştirmek için Perşembe Noble Advisor sekmesine git.", "mnNoLeftNA": "Kalan oyuncu yok: Noble Advisor herkesi yerleştirdi", "mnNone": "Henüz oyuncu yok", "mnAdd": "Oyuncu ekle", "mnPaste": "Google Sheets'ten yapıştır", "mnCfgBtn": "Ayarlar", "mnClear": "Bu sekmeyi temizle", "mnClearSure": "Emin misin? Tekrar tıkla", "mnCleared": "Sekme temizlendi", "mnCopy": "Discord için kopyala", "mnCopied": "Program kopyalandı", "mnDel": "Bu oyuncuyu sil", "mnDup": "Bu ad veya ID iki kez geçiyor", "mnNew": "Yeni oyuncu", "mnNameNeeded": "Ad boş olamaz", "mnBadTime": "Geçersiz saat: ör. 8, 8:30 veya 20:00 yaz", "mnBadNum": "Geçersiz sayı", "mnErr": "Kaydedilemedi, tekrar dene", "mnSeeded": "Tablodaki oyuncular içe aktarıldı", "mnLocal": "Çevrimiçi paylaşım yok: değişiklikler bu cihazda kalır.", "mnLockHelp": "⚙ = otomatik seçildi. Bir dilimin listesinden ad seçersen sabitlenir (📌): yerinden oynamaz, gerisi yeniden hesaplanır.", "mnTimeHelp": "Saatler UTC. 24:00 = gün sonu gece yarısı. Puanlar otomatik hesaplanır. Her değişiklik diğer liderlerle canlı paylaşılır.", "mnCfgT": "Hesap ayarları (asker başına saniye ve puan)", "mnSecTroop": "Asker başına saniye", "mnPtsTroop": "Asker başına puan", "mnPasteT": "Google Sheets'ten satır yapıştır", "mnPasteHelp": "Tabloda oyuncu satırlarını (başlıksız) bu sütun sırasıyla seç, kopyala (Ctrl+C) ve buraya yapıştır (Ctrl+V). Zaten olan adlar atlanır.", "mnPasteGo": "Ekle", "mnPasteNone": "Geçerli satır bulunamadı", "mnPasted": "{n} oyuncu eklendi", "mnId": "Oyuncu ID", "mnName": "Ad", "mnS1": "Başlangıç 1", "mnE1": "Bitiş 1", "mnS2": "Başlangıç 2", "mnE2": "Bitiş 2", "mnDur": "Süre", "mnSp": "Hızlandırma (g)", "mnTg": "True Gold", "mnTtg": "TTG", "mnPri": "Öncelik", "mnDust": "Toz", "mnT11": "T11", "mnT9": "T9 terfi", "mnT10": "T10 terfi", "mnPts": "Puan"});
 Object.assign(I18N.fr, {"hubFdtSub": "Équipes des 5 bâtiments", "fdErr": "Enregistrement impossible, réessaie", "fdNoUndo": "Rien à annuler", "fdUndone": "Annulé", "fdGone": "Ce joueur a été supprimé ou renommé dans le Battle Roster", "fdOut": "Ce joueur n'est plus dans l'alliance 752", "fdLeadT": "Leader (autant que tu veux)", "fdSubT": "Remplaçant", "fdRmT": "Retirer de l'équipe", "fdC_pal": "(OR)", "fdC_def": "(BLEU)", "fdC_atk": "(VIOLET)", "fdC_let": "(ROUGE)", "fdC_hea": "(VERT)", "fdC_cry": "(ORANGE)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Nombre de joueurs dans l'équipe", "fdLeads": "Leads", "fdNoLead": "Pas encore de leader (👑)", "fdEmpty": "Glisse des joueurs ici", "fdEmptyRo": "Personne", "fdNewT": "Nouveau plan", "fdLockT": "Verrouiller ce plan (plus personne ne peut le modifier)", "fdUnlockT": "Déverrouiller ce plan", "fdPlaced": "placés", "fdFree": "non placés", "fdS_red": "Rouge", "fdS_blue": "Bleue", "fdS_gold": "Jaune", "fdAv_full": "Full", "fdAv_h1": "1re moitié", "fdAv_h2": "2e moitié", "fdOnlyFree": "Non placés", "fdClr": "Effacer", "fdNoBr": "Battle Roster indisponible sans partage en ligne.", "fdLoading": "Connexion au Battle Roster…", "fdNoAlly": "Aucune alliance « 752 » trouvée dans le Battle Roster : choisis-la juste au-dessus.", "fdNoMatch": "Aucun joueur avec ces filtres", "fdNoPlayers": "Aucun joueur dans l'alliance 752 du Battle Roster", "fdArmed": "{n} sélectionné : touche une équipe ou un bâtiment (Échap = annuler)", "fdHint": "Glisse un joueur dans une équipe ou sur un bâtiment ; ou touche-le, puis touche l'équipe. Sur téléphone : appui long pour glisser.", "fdRoHint": "Ce plan est verrouillé", "fdRoBar": "🔒 Ce plan est verrouillé : clique sur 🔒 en haut pour le déverrouiller.", "fdNoteBtn": "Note", "fdNoteT": "Ajouter un bloc-notes sur la carte", "fdNoteCol": "Changer la couleur", "fdNoteDel": "Supprimer la note", "fdNotePh": "Écris ici…", "fdNoteGone": "Note supprimée (↶ pour annuler)", "fdPlanName": "Nom du plan :", "fdRen": "Renommer", "fdDup": "Dupliquer", "fdDel": "Supprimer", "fdDelQ": "Supprimer ce plan pour tout le monde ?", "fdSub": "Remplaçant", "fdCopy": "Discord", "fdCopyT": "Copier les équipes pour Discord", "fdCopied": "Équipes copiées, prêtes à coller", "fdCopyFail": "Copie bloquée : sélectionne le texte et copie-le", "fdDl": "Fichier téléchargé", "fdSearch": "Chercher un joueur", "fdUndoT": "Annuler la dernière action", "fdPanel": "Joueurs", "fdPanelT": "Afficher / cacher la liste des joueurs", "fdLocal": "Partage en ligne indisponible : les changements restent sur cet appareil.", "fdAllyL": "Alliance 752 :", "fdSortStar": "Tri : étoile", "fdSortPow": "Tri : puissance"});
 Object.assign(I18N.en, {"hubFdtSub": "Teams for the 5 buildings", "fdErr": "Could not save, try again", "fdNoUndo": "Nothing to undo", "fdUndone": "Undone", "fdGone": "This player was deleted or renamed in Battle Roster", "fdOut": "This player is no longer in alliance 752", "fdLeadT": "Leader (as many as you want)", "fdSubT": "Substitute", "fdRmT": "Remove from the team", "fdC_pal": "(GOLD)", "fdC_def": "(BLUE)", "fdC_atk": "(PURPLE)", "fdC_let": "(RED)", "fdC_hea": "(GREEN)", "fdC_cry": "(ORANGE)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Number of players in the team", "fdLeads": "Leads", "fdNoLead": "No leader yet (👑)", "fdEmpty": "Drag players here", "fdEmptyRo": "Nobody", "fdNewT": "New plan", "fdLockT": "Lock this plan (nobody can change it)", "fdUnlockT": "Unlock this plan", "fdPlaced": "placed", "fdFree": "not placed", "fdS_red": "Red", "fdS_blue": "Blue", "fdS_gold": "Yellow", "fdAv_full": "Full", "fdAv_h1": "1st half", "fdAv_h2": "2nd half", "fdOnlyFree": "Not placed", "fdClr": "Clear", "fdNoBr": "Battle Roster needs online sharing.", "fdLoading": "Connecting to Battle Roster…", "fdNoAlly": "No “752” alliance found in Battle Roster: pick it just above.", "fdNoMatch": "No player with these filters", "fdNoPlayers": "No player in alliance 752 of Battle Roster", "fdArmed": "{n} selected: tap a team or a building (Esc = cancel)", "fdHint": "Drag a player into a team or onto a building; or tap them, then tap the team. On phone: long press to drag.", "fdRoHint": "This plan is locked", "fdRoBar": "🔒 This plan is locked: click 🔒 at the top to unlock it.", "fdNoteBtn": "Note", "fdNoteT": "Add a note on the map", "fdNoteCol": "Change the colour", "fdNoteDel": "Delete the note", "fdNotePh": "Write here…", "fdNoteGone": "Note deleted (↶ to undo)", "fdPlanName": "Plan name:", "fdRen": "Rename", "fdDup": "Duplicate", "fdDel": "Delete", "fdDelQ": "Delete this plan for everyone?", "fdSub": "Substitute", "fdCopy": "Discord", "fdCopyT": "Copy the teams for Discord", "fdCopied": "Teams copied, ready to paste", "fdCopyFail": "Copy blocked: select the text and copy it", "fdDl": "File downloaded", "fdSearch": "Find a player", "fdUndoT": "Undo the last action", "fdPanel": "Players", "fdPanelT": "Show / hide the player list", "fdLocal": "Online sharing unavailable: changes stay on this device.", "fdAllyL": "Alliance 752:", "fdSortStar": "Sort: star", "fdSortPow": "Sort: power"});
 Object.assign(I18N.ko, {"hubFdtSub": "5개 건물 팀 구성", "fdErr": "저장 실패, 다시 시도하세요", "fdNoUndo": "되돌릴 것이 없습니다", "fdUndone": "되돌림", "fdGone": "이 플레이어는 배틀 로스터에서 삭제되었거나 이름이 바뀌었습니다", "fdOut": "이 플레이어는 더 이상 752 연맹에 없습니다", "fdLeadT": "리더 (원하는 만큼)", "fdSubT": "교체 선수", "fdRmT": "팀에서 빼기", "fdC_pal": "(금색)", "fdC_def": "(파랑)", "fdC_atk": "(보라)", "fdC_let": "(빨강)", "fdC_hea": "(초록)", "fdC_cry": "(주황)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "팀 인원 수", "fdLeads": "리더", "fdNoLead": "아직 리더 없음 (👑)", "fdEmpty": "여기로 플레이어를 끌어오세요", "fdEmptyRo": "없음", "fdNewT": "새 계획", "fdLockT": "이 계획 잠그기 (아무도 수정 불가)", "fdUnlockT": "이 계획 잠금 해제", "fdPlaced": "배치됨", "fdFree": "미배치", "fdS_red": "빨강", "fdS_blue": "파랑", "fdS_gold": "노랑", "fdAv_full": "전체", "fdAv_h1": "전반", "fdAv_h2": "후반", "fdOnlyFree": "미배치", "fdClr": "지우기", "fdNoBr": "배틀 로스터는 온라인 공유가 필요합니다.", "fdLoading": "배틀 로스터 연결 중…", "fdNoAlly": "배틀 로스터에서 “752” 연맹을 찾지 못했습니다: 위에서 선택하세요.", "fdNoMatch": "이 필터에 맞는 플레이어 없음", "fdNoPlayers": "배틀 로스터 752 연맹에 플레이어 없음", "fdArmed": "{n} 선택됨: 팀이나 건물을 누르세요 (Esc = 취소)", "fdHint": "플레이어를 팀이나 건물로 끌어오거나, 누른 뒤 팀을 누르세요. 휴대폰: 길게 눌러 끌기.", "fdRoHint": "이 계획은 잠겨 있습니다", "fdRoBar": "🔒 이 계획은 잠겨 있습니다: 위의 🔒를 눌러 해제하세요.", "fdNoteBtn": "메모", "fdNoteT": "지도에 메모 추가", "fdNoteCol": "색 바꾸기", "fdNoteDel": "메모 삭제", "fdNotePh": "여기에 쓰세요…", "fdNoteGone": "메모 삭제됨 (↶ 되돌리기)", "fdPlanName": "계획 이름:", "fdRen": "이름 바꾸기", "fdDup": "복제", "fdDel": "삭제", "fdDelQ": "모두에게서 이 계획을 삭제할까요?", "fdSub": "교체", "fdCopy": "Discord", "fdCopyT": "Discord용 팀 복사", "fdCopied": "팀 복사됨, 붙여넣기 준비 완료", "fdCopyFail": "복사 차단됨: 텍스트를 선택해 복사하세요", "fdDl": "파일 다운로드됨", "fdSearch": "플레이어 찾기", "fdUndoT": "마지막 작업 되돌리기", "fdPanel": "플레이어", "fdPanelT": "플레이어 목록 보이기 / 숨기기", "fdLocal": "온라인 공유를 사용할 수 없음: 변경 사항은 이 기기에만 남습니다.", "fdAllyL": "752 연맹:", "fdSortStar": "정렬: 별", "fdSortPow": "정렬: 전투력"});
@@ -2641,11 +2515,11 @@ let admStarted = "", admStarting = null;
    - a file can be downloaded at any time and loaded back later;
    - every leader's device also keeps one automatic copy per day (last 7 days) in its own browser,
      so even if all the data is erased from the database, any leader can put it back. */
-const BK_KEY = "rallysync.bk", BK_DAYS = 7, BK_PARTS = ["rs", "kvk", "br", "min", "fdt"];
-const bkName = k=>({rs:"RallySync", kvk:"KvK PLAN", br:"Battle Roster", min:"Minister Appointments", fdt:"Flamedragon Tyrant"}[k]);
+const BK_KEY = "rallysync.bk", BK_DAYS = 7, BK_PARTS = ["rs", "kvk", "br", "fdt"];
+const bkName = k=>({rs:"RallySync", kvk:"KvK PLAN", br:"Battle Roster", fdt:"Flamedragon Tyrant"}[k]);
 function bkCount(d){   // what a backup holds, in words
   d = d || {}; const n = o=>o && typeof o === "object" ? Object.keys(o).length : 0;
-  return [`⚔️ ${n((d.rs || {}).meta)} ${t("bkSess")}`, `🗺️ ${n((d.kvk || {}).index)} ${t("bkMaps")}`, `🛡️ ${n((d.br || {}).pool)} ${t("bkPlayers")}`, `🏛️ ${["mon", "tue", "thu", "fri"].reduce((a, k)=>a + n((((d.min || {}).d || {})[k] || {}).p), 0)} ${t("bkPlayers")}`, `🔥 ${n((d.fdt || {}).index)} ${t("bkMaps")}`].join(" · ");
+  return [`⚔️ ${n((d.rs || {}).meta)} ${t("bkSess")}`, `🗺️ ${n((d.kvk || {}).index)} ${t("bkMaps")}`, `🛡️ ${n((d.br || {}).pool)} ${t("bkPlayers")}`, `🔥 ${n((d.fdt || {}).index)} ${t("bkMaps")}`].join(" · ");
 }
 const bkEmpty = d=>!d || BK_PARTS.every(k=>!d[k]);
 async function bkRead(key){
@@ -2757,14 +2631,13 @@ function hubView(v){
     document.querySelector("#hubAdminBox .hub-note").textContent = "🔓 " + t("hubAdmUntil").replace("{d}", new Date(a.until).toLocaleDateString(S.lang)) + (supOn() ? " · 👑 " + t("superOn") : "");
     const last = sGet(localStorage, LAST_KEY);
     document.querySelectorAll("#hubAdminBox .hb-last").forEach(e=>e.remove());
-    const lb = last && document.getElementById({rally:"hubRally", plan:"hubPlan", roster:"hubRoster", min:"hubMin", fdt:"hubFdt"}[last]);
+    const lb = last && document.getElementById({rally:"hubRally", plan:"hubPlan", roster:"hubRoster", fdt:"hubFdt"}[last]);
     if(lb) lb.insertAdjacentHTML("beforeend", `<span class="hb-last">★ ${esc(t("hubLast"))}</span>`);
   }
   try{ dispatchEvent(new Event("resize")); }catch(e){}
 }
 function showHub(){
   if(KP.isActive()) KP.close();
-  try{ if(MIN.isActive()) MIN.close(); }catch(e){}
   try{ if(FDT.isActive()) FDT.close(); }catch(e){}
   leaveSession(); closeMenu(); closeLangMenu();
   html.classList.add("picking", "hub");
@@ -2817,9 +2690,8 @@ document.getElementById("ssHub").addEventListener("click", showHub);
 /* called when the password door opens (and on load if it is already open) */
 function afterUnlock(){
   if(KP.isActive()) return;
-  try{ if(MIN.isActive() || FDT.isActive()) return; }catch(e){}
+  try{ if(FDT.isActive()) return; }catch(e){}
   if(/^#fdt/.test(location.hash)){ showHub(); FDT.enter(); return; }
-  if(/^#min/.test(location.hash)){ showHub(); MIN.enter(); return; }
   if(SESSION){ html.classList.remove("picking", "hub"); return; }
   if(/^#plan/.test(location.hash)){ showHub(); KP.enter(); return; }
   const id = (location.hash.match(/s=([\w-]+)/) || [])[1];
@@ -4227,329 +4099,6 @@ const KP = (function(){
   const _render = render; render = function(){ _render.apply(this, arguments); texts(); };
   return { enter, leave, lock, close:()=>leave(true), isActive:()=>active };
 })();
-
-/* ================= Minister Appointments: the calculation =================
-   48 slots of 30 min (UTC). A player fits a slot when one of his 2 windows covers the whole half hour
-   (a window with no end = only its start slot, as in the spreadsheet).
-   mode "sheet": slot after slot, the best free player (same sorting as the spreadsheet formulas).
-   mode "opt"  : as many players as possible, then the most points (Hungarian method); windows over midnight work. */
-const MINE = (()=>{
-  const SL = 48, has = v=>v !== null && v !== undefined && v !== "";
-  const g = (p, k)=>+p[k] || 0;
-  function fitsSheet(p, s){
-    for(const [a, b] of [["s1", "e1"], ["s2", "e2"]]){
-      const st = p[a], en = p[b]; if(!has(st)) continue;
-      if(!has(en)){ if(+st === s) return true; }
-      else if(+st <= s && +en >= s + 30) return true;
-    }
-    return false;
-  }
-  function fitsOpt(p, s){
-    for(const [a, b] of [["s1", "e1"], ["s2", "e2"]]){
-      const st = p[a]; let en = p[b]; if(!has(st)) continue;
-      if(!has(en)){ if(+st === s) return true; continue; }
-      en = +en; const a0 = +st;
-      if(en <= a0) en += 1440;   // over midnight (or 00:00 = end of the day)
-      if((a0 <= s && en >= s + 30) || (a0 <= s + 1440 && en >= s + 1470)) return true;
-    }
-    return false;
-  }
-  const dur = p=>(g(p, "e1") - g(p, "s1")) + (g(p, "e2") - g(p, "s2"));
-  // ---- points of each day (same formulas as the sheet)
-  function thuPts(p, c){
-    const d = c.sec.map(x=>(+x || 0) / 86400); if(c.d0) d[0] = +c.d0; const P = c.pts.map(x=>+x || 0);
-    const I = g(p, "sp"), J = g(p, "t9"), K = g(p, "t10");
-    const div = (a, b)=>b ? a / b : 0;
-    const M = J * d[0], N = div(I, d[0]) > J ? J : div(I, d[0]), O = N * P[0];
-    const Q = Math.max(0, I - M), R = div(Q, d[1]), S = R * P[1];
-    const U = J * d[2], V = div(I, d[2]) > J ? J : div(I, d[2]), W = V * P[2];
-    const Y = Math.max(0, I - U), Z = K * d[3], AA = div(Z, d[3]) > K ? K : div(Z, d[3]), AB = AA * P[3];
-    const AD = Y - Z, AE = div(AD, d[4]), AF = AE * P[4];
-    return p.t11 ? W + AB + AF : O + S;
-  }
-  function cmPts(p, c){
-    const d = c.sec.map(x=>(+x || 0) / 86400), P = c.pts.map(x=>+x || 0), I = g(p, "sp"), J = g(p, "t9");
-    const div = (a, b)=>b ? a / b : 0;
-    const K = J * d[0], L = div(I, d[0]) > J ? J : div(I, d[0]), M = L * P[0], N = Math.max(0, I - K), O = div(N, d[1]), PP = O * P[1];
-    return PP + M;
-  }
-  const DAYS = {
-    mon:{pts:p=>g(p, "tg") * 2000 + g(p, "ttg") * 30000, key:(p, s, pts)=>[dur(p) === 30 ? 1 : 2, -pts]},
-    tue:{pts:p=>g(p, "dust") * 1000, key:(p, s, pts)=>[p.pri && has(p.s1) && +p.s1 === s ? 0 : 1, dur(p) === 30 ? 1 : 2, -g(p, "sp"), -pts], bonus:(p, s)=>p.pri && has(p.s1) && +p.s1 === s},
-    thu:{pts:(p, cfg)=>thuPts(p, cfg.thu), key:(p, s, pts)=>[-pts]},
-    cm:{pts:(p, cfg)=>cmPts(p, cfg.cm), key:(p, s, pts)=>[-pts]},
-    fri:{pts:p=>g(p, "tg") * 2000, key:(p, s, pts)=>[dur(p) === 30 ? 1 : 2, -pts]}
-  };
-  // ---- Hungarian method (minimum cost, square matrix)
-  function hungarian(cost){
-    const n = cost.length, INF = 1e18, u = new Array(n + 1).fill(0), v = new Array(n + 1).fill(0), p = new Array(n + 1).fill(0), way = new Array(n + 1).fill(0);
-    for(let i = 1; i <= n; i++){
-      p[0] = i; let j0 = 0; const minv = new Array(n + 1).fill(INF), used = new Array(n + 1).fill(false);
-      do{
-        used[j0] = true; const i0 = p[j0]; let delta = INF, j1 = 0;
-        for(let j = 1; j <= n; j++) if(!used[j]){
-          const cur = cost[i0 - 1][j - 1] - u[i0] - v[j];
-          if(cur < minv[j]){ minv[j] = cur; way[j] = j0; }
-          if(minv[j] < delta){ delta = minv[j]; j1 = j; }
-        }
-        for(let j = 0; j <= n; j++){ if(used[j]){ u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta; }
-        j0 = j1;
-      } while(p[j0] !== 0);
-      do{ const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while(j0);
-    }
-    const res = new Array(n).fill(-1); for(let j = 1; j <= n; j++) if(p[j]) res[p[j] - 1] = j - 1;
-    return res;   // row -> column
-  }
-  /* players: [{id, o, n, ...}] ; locks: {slot: playerId} ; returns {slot:[48 ids or ""], left:[ids], pts:{id:points}} */
-  function run(day, players, cfg, mode, locks){
-    const D = DAYS[day], list = [...players].sort((a, b)=>(a.o ?? 0) - (b.o ?? 0) || String(a.id).localeCompare(String(b.id)));
-    const pts = {}; list.forEach(p=>{ pts[p.id] = D.pts(p, cfg); });
-    const slot = new Array(SL).fill(""), used = new Set(), names = new Set(), nk = p=>String(p.n || "").trim().toLowerCase();
-    const take = (i, p)=>{ slot[i] = p.id; used.add(p.id); names.add(nk(p)); };
-    const busy = p=>used.has(p.id) || names.has(nk(p));   // the same name twice = the same player (as in the spreadsheet)
-    for(const s in (locks || {})){ const id = locks[s], i = +s, p = list.find(x=>x.id === id); if(i >= 0 && i < SL && p && !busy(p)) take(i, p); }
-    if(mode === "sheet"){
-      for(let i = 0; i < SL; i++){
-        if(slot[i]) continue; const s = i * 30;
-        const cand = list.map((p, k)=>({p, k})).filter(x=>!busy(x.p) && fitsSheet(x.p, s));
-        if(!cand.length) continue;
-        cand.sort((a, b)=>{ const ka = D.key(a.p, s, pts[a.p.id]), kb = D.key(b.p, s, pts[b.p.id]); for(let q = 0; q < ka.length; q++){ if(ka[q] !== kb[q]) return ka[q] - kb[q]; } return a.k - b.k; });
-        take(i, cand[0].p);
-      }
-    } else {
-      const best = new Map(); list.forEach(p=>{ if(busy(p)) return; const k = nk(p), b = best.get(k); if(!b || pts[p.id] > pts[b.id]) best.set(k, p); });
-      const free = [...best.values()], cols = []; for(let i = 0; i < SL; i++) if(!slot[i]) cols.push(i);
-      if(free.length && cols.length){
-        const n = Math.max(free.length, cols.length), BIG = 1e12;
-        const vals = free.map(p=>pts[p.id]), lo = Math.min(0, ...vals);
-        const cost = [];
-        for(let r = 0; r < n; r++){ const row = new Array(n).fill(0);
-          if(r < free.length){ const p = free[r];
-            for(let c = 0; c < cols.length; c++){ const s = cols[c] * 30;
-              if(fitsOpt(p, s)){ let w = BIG + (pts[p.id] - lo) + (D.bonus && D.bonus(p, s) ? BIG / 10 : 0) + (day === "tue" ? g(p, "sp") * 1e-3 : 0) - r * 1e-6 - c * 1e-9; row[c] = -w; } } }
-          cost.push(row); }
-        const a = hungarian(cost);
-        free.forEach((p, r)=>{ const c = a[r]; if(c >= 0 && c < cols.length && cost[r][c] < 0) take(cols[c], p); });
-      }
-    }
-    return {slot, left:list.filter(p=>!busy(p)).map(p=>p.id), pts};
-  }
-  return {run, fitsSheet, fitsOpt, dur, thuPts, cmPts, DAYS, SL};
-})();
-if(typeof module !== "undefined") module.exports = MINE;
-
-const MIN_SEED = {"mon":[{"o":0,"n":"PAN - Ban","pid":"101663072","s1":1080,"e1":1170,"sp":30,"tg":1188,"ttg":115},{"o":1,"n":"PAN - sims","pid":"110406740","s1":420,"e1":660,"tg":3800,"ttg":190},{"o":2,"n":"PAN - sims PAN Farmer","pid":"185622810","s1":420,"e1":660,"tg":2500,"ttg":75},{"o":3,"n":"PAN - Eowiel","pid":"123466797","s1":330,"e1":480,"sp":60,"tg":1631,"ttg":78},{"o":4,"n":"PAN - Cay Kovski","pid":"112144049","s1":480,"e1":1380,"sp":40,"tg":2900,"ttg":80},{"o":5,"n":"STR - KenwardSwift","s1":180,"e1":420,"s2":1320,"e2":1350,"sp":50,"tg":7800,"ttg":350},{"o":6,"n":"STR - Chiken","pid":"65094069","s1":180,"e1":240,"sp":80,"tg":3024,"ttg":336},{"o":7,"n":"STR - Wyaxe","s1":0,"e1":840,"sp":10,"tg":900,"ttg":108},{"o":8,"n":"STR - RoS","s1":960,"e1":1320,"sp":49,"tg":4000,"ttg":31},{"o":9,"n":"KDS - Elphaba","s1":540,"e1":1080,"sp":45,"tg":1600,"ttg":110},{"o":10,"n":"STR - Athena Moon","s1":30,"e1":210,"sp":90,"tg":4350,"ttg":414},{"o":11,"n":"STR - Princess Zuzia","s1":0,"e1":1410,"sp":5,"tg":200,"ttg":10},{"o":12,"n":"[KDS]JANNIE","pid":"108120389","s1":600,"e1":840,"sp":60,"tg":6500,"ttg":90},{"o":13,"n":"[KDS]一Ŧ一","pid":"95480123","s1":360,"e1":600,"sp":51,"tg":3200,"ttg":280},{"o":14,"n":"[KDS]Un4givErᵌᵒᵒ","pid":"68823365","s1":1020,"e1":1260,"tg":7000,"ttg":260},{"o":15,"n":"[KDS]Ꮮᴇɪᴀ ʕ·͡ᴥ፝֟·ʔ ও","pid":"83863205","s1":660,"e1":900,"sp":60,"tg":1500,"ttg":120},{"o":16,"n":"PAN - USKing12","pid":"107655247","s1":0,"e1":360,"s2":1020,"e2":1410,"sp":26,"tg":3027,"ttg":84},{"o":17,"n":"PAN - Vegeta","pid":"106721113","s1":840,"e1":1410,"sp":30,"tg":1900,"ttg":120},{"o":18,"n":"PAN - mrnobody","pid":"109735018","s1":990,"e1":1380,"sp":35,"tg":3000,"ttg":300},{"o":19,"n":"PAN - NINACE","pid":"111848661","s1":0,"e1":1380,"sp":60,"tg":2400,"ttg":300},{"o":20,"n":"PAN - ImNotLying","pid":"99085063","s1":0,"e1":300,"s2":1200,"e2":1380,"sp":21,"tg":1700,"ttg":160},{"o":21,"n":"[LOR]Mizi","pid":"109702436","s1":480,"e1":780,"sp":50,"tg":1200,"ttg":90},{"o":22,"n":"[LOR]ŃěVɽINE","pid":"114338362","s1":0,"e1":180,"sp":40,"tg":2400,"ttg":167},{"o":23,"n":"[LOR]ʙŁΛᄃҠﾌΛᄃҠ","pid":"173228778","s1":0,"e1":120,"s2":780,"e2":900},{"o":24,"n":"[LOR]Adem","pid":"110784843","s1":1170,"e1":1200,"sp":120,"tg":4000},{"o":25,"n":"[LOR]The Cobra","pid":"105148484","sp":40,"tg":3000},{"o":26,"n":"[LOR]Lylith 릴리스࿐","pid":"131804732","s1":1320,"e1":1410,"sp":40,"tg":1500,"ttg":174},{"o":27,"n":"[LOR]Maverickᵂᴼᵂ","pid":"112181600","s1":1020,"e1":1200,"sp":20,"tg":1576,"ttg":62},{"o":28,"n":"[LOR]Knight King","pid":"109948093","s1":960,"e1":1200,"sp":15,"tg":466,"ttg":28},{"o":29,"n":"[LOR]Nevada","pid":"82107468","s1":0,"e1":240,"sp":55,"tg":4300},{"o":30,"n":"[LOR]KyoMys","pid":"113241245","s1":1200,"e1":1410,"sp":15,"tg":1300,"ttg":80},{"o":31,"n":"[LOR]fatiahvazi","pid":"109948562","s1":960,"e1":1200},{"o":32,"n":"PAN - mrsnobody","s1":0,"e1":1380,"sp":60,"tg":2000,"ttg":70},{"o":33,"n":"STR Rainstorm","s1":420,"e1":780,"sp":52,"tg":810,"ttg":70},{"o":34,"n":"Eowshade","pid":"144526909","s1":330,"e1":480,"sp":60,"tg":1850,"ttg":100},{"o":35,"n":"[KDS]༻ ᎪᴀʏᴜᏚʜ007 ༺","pid":"81028275","s1":420,"e1":1140,"sp":150,"tg":1200,"ttg":100},{"o":36,"n":"LOR - Stevo","pid":"82647963","s1":1320,"e1":1380,"sp":20}],"tue":[{"o":0,"n":"PAN - Ban","pid":"101663072","s1":1080,"e1":1170,"sp":50,"dust":1000},{"o":1,"n":"PAN - sims","pid":"110406740","s1":420,"e1":660,"dust":8000,"pri":1},{"o":2,"n":"PAN - sims PAN Farmer","pid":"185622810","s1":420,"e1":660,"dust":850},{"o":3,"n":"PAN - NEON PINK","pid":"105660599","s1":1080,"e1":1260,"sp":90,"dust":15000},{"o":4,"n":"PAN - Eowiel","pid":"123466797","s1":330,"e1":480,"sp":105,"dust":4400,"pri":1},{"o":5,"n":"PAN - Cay Kovski","pid":"112144049","s1":480,"e1":1380,"sp":35,"dust":2850,"pri":1},{"o":6,"n":"STR - Fatman","pid":"83912323","s1":0,"e1":120,"sp":91,"dust":2200,"pri":1},{"o":7,"n":"[KDS]JANNIE","pid":"108120389","s1":0,"e1":120,"s2":780,"e2":840,"sp":170,"dust":16700},{"o":8,"n":"[KDS]一Ŧ一","pid":"95480123","s1":360,"e1":600,"sp":61,"dust":3000},{"o":9,"n":"[KDS]King T: 킹티","pid":"110538080","s1":1140,"e1":1320,"sp":85,"dust":5600},{"o":10,"n":"[KDS]Un4givErᵌᵒᵒ","pid":"68823365","s1":1020,"e1":1260,"sp":220,"dust":8500},{"o":11,"n":"[KDS]VVen","pid":"94906062","s1":540,"e1":660,"sp":500,"dust":15000},{"o":12,"n":"[KDS]Ꮮᴇɪᴀ ʕ·͡ᴥ፝֟·ʔ ও","pid":"83863205","s1":660,"e1":900,"sp":60,"dust":4347},{"o":13,"n":"[KDS]Beru 베르","pid":"104029396","s1":60,"e1":360,"sp":40,"dust":1500},{"o":14,"n":"Renovatio","pid":"109211252","s1":810,"e1":1200,"sp":200,"dust":15000},{"o":15,"n":"[KDS]Khan","pid":"142446827","s1":360,"e1":600,"sp":117,"dust":1200},{"o":16,"n":"PAN - USKing12","pid":"107655247","s1":0,"e1":360,"s2":1020,"e2":1410,"sp":60,"dust":2523},{"o":17,"n":"[KDS]SONNY","pid":"112001230","s1":0,"e1":180,"sp":400,"dust":1100},{"o":18,"n":"STR - Ganjafarmer420fu","s1":1080,"e1":1260,"sp":54,"dust":5000,"pri":1},{"o":19,"n":"PAN - mrnobody","pid":"109735018","s1":990,"e1":1380,"sp":120,"dust":10000,"pri":1},{"o":20,"n":"PAN - SGTDUDE","pid":"105333005","s1":1080,"e1":1410,"sp":50,"dust":2000},{"o":21,"n":"PAN - NINACE","pid":"111848661","s1":360,"e1":840,"sp":70,"dust":2300},{"o":22,"n":"PAN - ImNotLying","pid":"99085063","s1":0,"e1":300,"s2":1200,"e2":1380,"sp":23,"dust":2500},{"o":23,"n":"[LOR]Mizi","pid":"109702436","s1":480,"e1":780,"sp":70,"dust":3000},{"o":24,"n":"[LOR]乂◈ ᶻˢʳ r4ppi ◈","pid":"111931091","s1":1140,"e1":1290,"sp":70,"dust":10000,"pri":1},{"o":25,"n":"[LOR]◈MærαメMirrꂦ","pid":"83493678","s1":1260,"sp":200,"dust":12811},{"o":26,"n":"[LOR]ʙŁΛᄃҠﾌΛᄃҠ","pid":"173228778","s1":0,"e1":120,"s2":780,"e2":900,"sp":66},{"o":27,"n":"[LOR]The Cobra","pid":"105148484","s1":960,"e1":1080,"s2":1230,"sp":40,"dust":3000},{"o":28,"n":"[LOR]Lylith 릴리스࿐","pid":"131804732","s1":900,"e1":1080,"sp":42,"dust":3150},{"o":29,"n":"[LOR]Maverickᵂᴼᵂ","pid":"112181600","s1":1020,"sp":20,"dust":1069},{"o":30,"n":"[LOR]Meliodas","pid":"105839029","s1":720,"e1":1200,"sp":90,"dust":3600},{"o":31,"n":"[LOR]Robin Hood","pid":"110195293","s1":1080,"e1":1320,"sp":300,"dust":40000},{"o":32,"n":"[LOR]Montorix","pid":"164506922","s1":1020,"e1":1170,"sp":200,"dust":14000,"pri":1},{"o":33,"n":"[LOR]Nevada","pid":"82107468","s1":0,"e1":240,"sp":55,"dust":2300},{"o":34,"n":"[KDS]zzZZ","pid":"108638691","s1":0,"e1":240,"sp":300,"dust":25000},{"o":35,"n":"[STR] The Gov","pid":"111996669","s1":0,"e1":240,"s2":1320,"e2":1440,"sp":180,"dust":11000},{"o":36,"n":"[STR] Chiken","pid":"65094069","s1":60,"e1":240,"sp":124,"dust":12000,"pri":1},{"o":37,"n":"PAN - Neoit","pid":"101957342","s1":300,"e1":390,"s2":960,"e2":1260,"sp":60,"dust":3600,"pri":1},{"o":38,"n":"PAN - Bad Bunny","pid":"71189994","s1":0,"e1":420,"s2":900,"e2":1410,"sp":100,"dust":4000},{"o":39,"n":"[LOR]KyoMys","pid":"113241245","s1":1200,"e1":1410,"sp":45,"dust":2400},{"o":40,"n":"Trisha","s1":1410,"e1":1440},{"o":41,"n":"PAN - Almighty","pid":"103314001","s1":0,"e1":240,"s2":840,"e2":1260,"sp":98,"dust":1000},{"o":42,"n":"LOR - SLAY","pid":"65259697","s1":60,"e1":180,"sp":300,"dust":15000,"pri":1},{"o":43,"n":"LOR - Stevo","pid":"82647963","s1":1200,"e1":1380,"sp":56,"dust":1000},{"o":44,"n":"[KDS]༻ ᎪᴀʏᴜᏚʜ007 ༺","pid":"81028275","s1":420,"e1":1140,"sp":150,"dust":2500},{"o":45,"n":"[LOR]TheLord123 ᴺᴸ","pid":"112733271","s1":990,"e1":1320,"sp":45,"dust":2230},{"o":46,"n":"[STR] Athena Moon","s1":30,"e1":240,"sp":100,"dust":4394,"pri":1},{"o":47,"n":"[STR] Bun","pid":"86091768","s1":1080,"e1":0,"sp":52,"dust":2500,"pri":1},{"o":48,"n":"[STR] Mountain Man","pid":"112619018","s1":1020,"e1":1410,"sp":90,"dust":8000,"pri":1},{"o":49,"n":"[STR] KenwardSwift","pid":"110145262","s1":150,"e1":420,"s2":1320,"e2":0,"sp":60,"dust":5200},{"o":50,"n":"[STR] This New Guy","pid":"119066779","s1":480,"e1":840,"sp":300,"dust":30000},{"o":51,"n":"[STR] Krispy","pid":"124684971","s1":0,"e1":840,"sp":52,"dust":2200,"pri":1},{"o":52,"n":"[STR] Eris","pid":"112110966","s2":1410,"e2":1440,"sp":105,"dust":3000,"pri":1},{"o":53,"n":"[STR]RainStorm","pid":"111389759","s1":600,"e1":840,"sp":60,"dust":2250,"pri":1},{"o":54,"n":"[STR] Wyaxe","pid":"105988169","s1":0,"e1":840,"sp":52,"dust":2236,"pri":1},{"o":55,"n":"[STR] Chi Bear","pid":"107643864","s1":1200,"e1":1410,"sp":109,"dust":3534},{"o":56,"n":"[STR] Lord Bertimator","pid":"87091019","s1":480,"e1":1200,"sp":38,"dust":4038},{"o":57,"n":"[STR] HAMMERS","pid":"108294167","s1":660,"e1":1080,"sp":70,"dust":6000},{"o":58,"n":"[STR] Gingersnap","pid":"87418573","s1":90,"e1":300,"sp":53,"dust":2300,"pri":1},{"o":59,"n":"[STR] DD","s1":720,"e1":1380,"sp":200,"dust":14000},{"o":60,"n":"Zikkino","pid":"131164373","s1":840,"e1":1080,"sp":50,"dust":2200},{"o":61,"n":"[KDS]PusseeSlayer","pid":"92563791","s1":960,"e1":1200,"sp":400,"dust":10000}],"thu":[{"o":0,"n":"PAN - Ban","pid":"101663072","s1":1080,"e1":1170,"sp":50,"t9":150000},{"o":1,"n":"PAN - sims","pid":"110406740","s1":420,"e1":660,"sp":58},{"o":2,"n":"PAN - sims PAN Farmer","pid":"185622810","s1":420,"e1":660,"sp":35},{"o":3,"n":"PAN - NEON PINK","pid":"105660599","s1":1080,"e1":1260,"sp":100,"t10":150000,"t11":1},{"o":4,"n":"PAN - Eowiel","pid":"123466797","s1":330,"e1":480,"s2":690,"e2":780,"sp":80,"t9":275000,"t10":285000,"t11":1},{"o":5,"n":"PAN - Cay Kovski","pid":"112144049","s1":480,"e1":1380,"sp":45,"t10":650000,"t11":1},{"o":6,"n":"PAN - Lord Brandt","pid":"109374714","s1":1110,"e1":1320,"sp":70,"t10":220000},{"o":7,"n":"[KDS]VVen","pid":"94906062","s1":420,"e1":660,"sp":500,"t10":950000},{"o":8,"n":"PAN - mrnobody","pid":"109735018","s1":990,"e1":1380,"sp":150,"t9":350000,"t10":300000,"t11":1},{"o":9,"n":"[LOR]ʙŁΛᄃҠﾌΛᄃҠ","pid":"173228778","s1":0,"e1":120,"s2":780,"e2":900,"sp":30,"t9":600000},{"o":10,"n":"PAN - Neoit","pid":"101957342","s1":300,"e1":390,"s2":960,"e2":1260,"sp":40,"t10":80000,"t11":1},{"o":11,"n":"PAN - USKing12","pid":"107655247","s1":0,"e1":360,"s2":1020,"e2":1410,"sp":60,"t9":150000},{"o":12,"n":"PAN - Bad Bunny","pid":"71189994","s1":270,"e1":420,"s2":900,"e2":1410,"sp":50},{"o":13,"n":"PAN - NEON BLUE","pid":"108921010","s1":1140,"e1":1320,"sp":100,"t10":950000},{"o":14,"n":"STR - GanjaFarmer420Fu","pid":"84797161","s1":1020,"e1":1260,"sp":100,"t10":600000,"t11":1},{"o":15,"n":"STR - Krampus Moon","pid":"86681655","s1":0,"e1":240,"sp":150,"t10":600000,"t11":1},{"o":16,"n":"STR - Wyaxe","pid":"105988169","s1":0,"e1":840,"sp":150,"t10":1000000,"t11":1},{"o":17,"n":"[KDS]Jarda","pid":"92890961","s1":600,"e1":1020,"sp":30},{"o":18,"n":"[KDS]Beru 베르","pid":"104029396","s1":30,"e1":240,"s2":390,"e2":480,"sp":79,"t9":65000,"t10":130000},{"o":19,"n":"[KDS]미카엘 킴ᴷᴼᴱ","pid":"112651363","s1":1200,"e1":1230,"sp":12,"t10":1500000},{"o":20,"n":"[KDS]Ꮮᴇɪᴀ ʕ·͡ᴥ፝֟·ʔ ও","pid":"83863205","s1":720,"e1":900,"sp":100,"t10":650000,"t11":1},{"o":21,"n":"[KDS]Sim﹒﹒﹒","pid":"91661356","s1":1260,"e1":1380,"sp":100,"t10":470000,"t11":1},{"o":22,"n":"[KDS]JANNIE","pid":"108120389","s1":0,"e1":180,"sp":130,"t10":1000000,"t11":1},{"o":23,"n":"[KDS]༻ ᎪᴀʏᴜᏚʜ007 ༺","pid":"81028275","s1":420,"e1":1140,"sp":150,"t10":500000,"t11":1},{"o":24,"n":"[LOR]The Cobra","pid":"105148484","s1":1020,"e1":1200,"sp":30,"t10":210000},{"o":25,"n":"[LOR]Robin Hood","pid":"110195293","s1":1140,"e1":1410,"sp":30,"t10":100000},{"o":26,"n":"[LOR]Stevo","pid":"82647963","s1":1080,"e1":1410,"sp":20},{"o":27,"n":"[LOR]ʙŁΛᄃҠﾌΛᄃҠ","pid":"173228778","s1":0,"e1":120,"s2":780,"e2":900,"sp":50,"t9":600000},{"o":28,"n":"[LOR]༒Shaggy ༒","pid":"106000334","s1":0,"e1":120,"s2":1320,"e2":1410,"sp":30,"t10":200000},{"o":29,"n":"[LOR]乂◈ SLEIGH ◈乂","pid":"65259697","s1":60,"e1":180,"sp":30,"t10":300000},{"o":30,"n":"[LOR]TheLord123 ᴺᴸ","pid":"112733271","s1":570,"e1":660,"s2":810,"e2":960,"sp":80,"t9":74000,"t10":1140000},{"o":31,"n":"[LOR]༒ Snipez ༒","pid":"110111962","s1":960,"e1":1140,"sp":60,"t10":1100000},{"o":32,"n":"[LOR]Maverickᵂᴼᵂ","pid":"112181600","s1":1020,"sp":20},{"o":33,"n":"STR - Krampus Reign","pid":"11389759","s1":390,"e1":480,"s2":660,"e2":870,"sp":80,"t9":117000,"t10":800000,"t11":1},{"o":34,"n":"STR - Chikrampus","pid":"65094069","s1":120,"e1":210,"sp":60,"t10":800000,"t11":1},{"o":35,"n":"STR - Fafakrampus","pid":"11554281","s1":840,"e1":900,"sp":60,"t9":225000},{"o":36,"n":"STR - krampuSNAP","pid":"87418573","s1":90,"e1":240,"sp":50},{"o":37,"n":"STR- bigbenny","pid":"85092079","s1":240,"sp":70,"t10":650000,"t11":1},{"o":38,"n":"STR - Lord Krampus","pid":"87091019","s1":480,"e1":1200,"sp":62,"t10":635000,"t11":1},{"o":39,"n":"STR - ThisNewKrampus","pid":"119066779","s1":480,"e1":1260,"sp":200},{"o":40,"n":"STR - SassyKrampus","pid":"112028809","s1":90,"e1":300,"sp":50,"t9":240000},{"o":41,"n":"STR - Chi Krampsus","pid":"107643864","s1":1200,"e1":1410,"sp":31},{"o":42,"n":"STR - Eris","pid":"112110966","e1":120,"s2":150,"e2":360,"sp":70,"t10":700000,"t11":1},{"o":43,"n":"STR - Mountain Man","pid":"112619018","s1":360,"e1":1260,"sp":120,"t10":800000,"t11":1},{"o":44,"n":"[KDS]King T: 킹티","pid":"110538080","s1":1080,"e1":1260,"sp":349,"t10":650000,"t11":1},{"o":45,"n":"Renovatio","pid":"109211252","s1":810,"e1":1200,"sp":150,"t10":160000},{"o":46,"n":"[KDS]lemon","pid":"113159822","s1":840,"e1":900,"sp":150},{"o":47,"n":"[KDS]The Therapist","pid":"238773349","s1":330,"e1":1260,"sp":100,"t10":1200000,"t11":1},{"o":48,"n":"LOR Lylith","pid":"131804732","s1":1020,"e1":1140,"sp":100,"t9":200000},{"o":49,"n":"LOR Vapor","pid":"110718111","s1":1200,"e1":1410,"sp":70,"t10":1100000},{"o":50,"n":"Meliodas","pid":"105839029","s1":720,"e1":1200,"sp":80,"t10":150000},{"o":51,"n":"PAN - Vegeta","pid":"106721113","s1":840,"e1":1410,"sp":63,"t9":80000},{"o":52,"n":"PAN - Trusty","pid":"111422797","s1":510,"e1":630,"s2":840,"e2":1020,"sp":75,"t9":150000},{"o":53,"n":"[KDS]Un4giver","pid":"68823365","s1":930,"e1":1260,"sp":140,"t10":1200000},{"o":54,"n":"STR - KenwardSwift","pid":"110145262","s1":120,"e1":420,"sp":60,"t9":130000},{"o":55,"n":"STR - Mattman","pid":"85567382","s1":60,"e1":180,"sp":30,"t9":180000},{"o":56,"n":"STR - BEANSOUP","pid":"71338819","s1":120,"e1":480,"s2":1140,"sp":40,"t9":151680},{"o":57,"n":"[KDS]PusseeSlayer","pid":"92563791","s1":960,"e1":1260,"sp":365},{"o":58,"n":"[KDS]Papi Krampus","pid":"82896689","s1":240,"e1":1410,"sp":160},{"o":59,"n":"LOR - NEVRINE","s1":1410}],"fri":[],"cfg":{"thu":{"sec":[5.0,35.0,12.0,6.0,44.0],"pts":[15.0,60.0,30.0,15.0,75.0],"d0":5.79e-05},"cm":{"sec":[6.0,35.0],"pts":[15.0,60.0]}}};
-/* ================= Minister Appointments (752 ADMIN) =================
-   Same tabs as the "Minister Appointments" spreadsheet: Monday CM, Tuesday CM, Thursday Noble Advisor,
-   Thursday Chief Minister (= players left over by the Noble Advisor), Friday CM.
-   Shared data: a/<admin key>/min  { cfg:{mode, thu:{sec,pts,d0}, cm:{sec,pts}}, d:{<day>:{p:{id:player}, lk:{slot:id}}} } */
-const MIN = (()=>{
-  const $ = id=>document.getElementById(id), root = $("mins");
-  const DAYS = ["mon", "tue", "thu", "cm", "fri"];
-  const FIELDS = {   // columns of each tab, after name + windows + speedups
-    mon:[["tg", "mnTg"], ["ttg", "mnTtg"]], tue:[["pri", "mnPri", "chk"], ["dust", "mnDust"]],
-    thu:[["t11", "mnT11", "chk"], ["t9", "mnT9"], ["t10", "mnT10"]], cm:[["t9", "mnT9"]], fri:[["tg", "mnTg"], ["dust", "mnDust"]]
-  };
-  let RAW = null, base = "", unsub = null, active = false, M = null, day = "mon", pend = false, pasteDay = "";
-  const local = (()=>{   // when the online database is not there: this device only
-    const K = "rallysync.min.local", subs = new Set(), read = ()=>{ try{ return JSON.parse(localStorage.getItem(K) || "{}"); }catch(e){ return {}; } };
-    const get = (o, path)=>path.split("/").filter(Boolean).reduce((a, k)=>a == null ? null : a[k], o);
-    return { on(path, cb){ const f = ()=>cb(get(read(), path) ?? null); subs.add(f); setTimeout(f, 0); return ()=>subs.delete(f); },
-      update(map){ const d = read(); for(const [p, v] of Object.entries(map)){ const ks = p.split("/").filter(Boolean); let o = d; ks.slice(0, -1).forEach(k=>{ o = o[k] = (o[k] && typeof o[k] === "object") ? o[k] : {}; }); if(v === null) delete o[ks.at(-1)]; else o[ks.at(-1)] = v; }
-        try{ localStorage.setItem(K, JSON.stringify(d)); }catch(e){} subs.forEach(f=>f()); return Promise.resolve(); } };
-  })();
-  const nk = s=>String(s || "").trim().toLowerCase();
-  const hhmm = m=>m == null || m === "" ? "" : String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
-  function parseHM(v){   // "8", "8:30", "08h30", "0830", "24:00" -> minutes ; "" -> null ; bad -> undefined
-    v = String(v || "").trim().toLowerCase(); if(!v) return null;
-    let m = v.match(/^(\d{1,2})(?:\s*[:h.]\s*(\d{1,2}))?$/) || v.match(/^(\d{2})(\d{2})$/);
-    if(!m) return undefined; const h = +m[1], mi = +(m[2] || 0);
-    if(h > 24 || mi > 59 || (h === 24 && mi)) return undefined; return h * 60 + mi;
-  }
-  const fmtN = n=>{ n = Math.round(+n || 0); return Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 2 : 0).replace(/\.?0+$/, "") + " M" : n.toLocaleString(S.lang); };
-  const cfg = ()=>Object.assign({mode:"opt", thu:{sec:[5, 35, 12, 6, 44], pts:[15, 60, 30, 15, 75], d0:5.79e-05}, cm:{sec:[6, 35], pts:[15, 60]}}, (M && M.cfg) || {});
-  const playersOf = d=>{ const p = (((M || {}).d || {})[d] || {}).p || {}; return Object.entries(p).map(([id, x])=>Object.assign({id}, x)); };
-  const locksOf = d=>(((M || {}).d || {})[d] || {}).lk || {};
-  // results of every tab (Thursday CM = the players the Noble Advisor left over)
-  function compute(mode){
-    const c = cfg(), out = {};
-    for(const d of ["mon", "tue", "thu", "fri"]) out[d] = MINE.run(d, playersOf(d), c, mode, locksOf(d));
-    const thu = playersOf("thu"), left = new Set(out.thu.left), cmList = thu.filter(p=>left.has(p.id));
-    out.cm = MINE.run("cm", cmList, c, mode, locksOf("cm")); out.cm.list = cmList;
-    return out;
-  }
-  const listOf = d=>d === "cm" ? (compute(cfg().mode).cm.list) : playersOf(d);
-  const write = map=>{ if(!RAW) return; const u = {}; for(const k in map) u[base + "/" + k] = map[k]; RAW.update(u).catch(e=>{ console.warn(e); toast(t("mnErr")); }); };
-  // ---------- open / close
-  async function enter(){
-    if(!await adminUnlock()) return false;
-    const key = admKey(); if(!key) return false;
-    await storeReady; if(typeof leaveSession === "function") leaveSession();
-    RAW = (STORE && STORE.mode === "online" && STORE.raw) ? STORE.raw : local; base = "a/" + key + "/min";
-    try{ day = localStorage.getItem("rallysync.min.day") || "mon"; }catch(e){}
-    if(!DAYS.includes(day)) day = "mon";
-    active = true; html.classList.remove("picking", "hub"); html.classList.add("ministers"); M = null;
-    try{ history.replaceState(null, "", "#min"); }catch(e){}
-    if(unsub) unsub();
-    unsub = RAW.on(base, v=>{
-      M = v || {};
-      if(!v || !v.cfg){ seed(); return; }
-      if(root.contains(document.activeElement) && document.activeElement.matches("input,select,textarea")){ pend = true; return; }
-      paint();
-    }, e=>{ console.warn(e); M = {}; paint(); });
-    paint();
-    return true;
-  }
-  function leave(silent){
-    if(!active) return; active = false; if(unsub){ unsub(); unsub = null; }
-    html.classList.remove("ministers"); $("mnPasteDlg").hidden = true;
-    try{ if(location.hash === "#min") history.replaceState(null, "", location.pathname + location.search); }catch(e){}
-    if(silent !== true) showHub();
-  }
-  function seed(){   // first opening: the players of the spreadsheet come in
-    const u = {"cfg":Object.assign(JSON.parse(JSON.stringify(MIN_SEED.cfg)), {mode:"opt"})};
-    for(const d of ["mon", "tue", "thu", "fri"]) MIN_SEED[d].forEach(p=>{ u[`d/${d}/p/${d}${p.o}`] = p; });
-    write(u); toast("✔ " + t("mnSeeded"));
-  }
-  root.addEventListener("focusout", ()=>setTimeout(()=>{ if(pend && !(root.contains(document.activeElement) && document.activeElement.matches("input,select,textarea"))){ pend = false; paint(); } }, 0));
-  // ---------- drawing
-  function paint(){
-    if(!active) return;
-    const c = cfg(), R = compute(c.mode), O = compute(c.mode === "opt" ? "sheet" : "opt"), r = R[day];
-    const list = day === "cm" ? R.cm.list : playersOf(day), byId = Object.fromEntries(list.map(p=>[p.id, p]));
-    $("mnTabs").innerHTML = DAYS.map(d=>`<button type="button" class="mn-tab${d === day ? " on" : ""}" data-day="${d}">${esc(t("mnD_" + d))} <small>${(d === "cm" ? R.cm.list : playersOf(d)).length}</small></button>`).join("");
-    $("mnModeOpt").classList.toggle("on", c.mode === "opt"); $("mnModeOpt").title = t("mnModeOptT"); $("mnModeSheet").title = t("mnModeSheetT"); $("mnModeSheet").classList.toggle("on", c.mode === "sheet");
-    // comparison of the 2 ways of calculating, for this tab
-    const placed = x=>x.slot.filter(Boolean).length, sum = x=>x.slot.filter(Boolean).reduce((a, id)=>a + (x.pts[id] || 0), 0);
-    const o = c.mode === "opt" ? r : O[day], s = c.mode === "opt" ? O[day] : r;
-    const dp = placed(o) - placed(s), dpts = sum(o) - sum(s);
-    $("mnCmp").textContent = !list.length ? "" : (dp || Math.round(dpts)) ? t("mnCmp").replace("{p}", (dp >= 0 ? "+" : "") + dp).replace("{s}", (dpts >= 0 ? "+" : "−") + fmtN(Math.abs(dpts))) : t("mnCmpSame");
-    // planning
-    const locks = locksOf(day), fit = c.mode === "opt" ? MINE.fitsOpt : MINE.fitsSheet;
-    let ph = "";
-    for(let i = 0; i < MINE.SL; i++){
-      const id = r.slot[i], p = byId[id], s = i * 30, lk = locks[i] && byId[locks[i]] ? locks[i] : "";
-      const opts = list.filter(x=>fit(x, s) || x.id === id).sort((a, b)=>(r.pts[b.id] || 0) - (r.pts[a.id] || 0));
-      ph += `<tr class="${id ? "" : "mn-empty"}${lk ? " mn-lk" : ""}"><td class="mn-t">${hhmm(s)}</td><td><select data-slot="${i}" aria-label="${hhmm(s)}">
-        <option value="">${esc(lk ? t("mnAutoBack") : (p ? "⚙ " + p.n : "— " + t("mnFreeSlot") + " —"))}</option>
-        ${opts.map(x=>`<option value="${esc(x.id)}"${x.id === lk ? " selected" : ""}>📌 ${esc(x.n)}</option>`).join("")}</select></td>
-        <td class="n">${p && p.sp != null && p.sp !== "" ? esc(p.sp) + " " + esc(t("mnDays")) : ""}</td><td class="n">${p ? fmtN(r.pts[id]) : ""}</td><td>${lk ? "📌" : ""}</td></tr>`;
-    }
-    $("mnPlan").innerHTML = ph;
-    $("mnPlanSum").textContent = t("mnPlanSum").replace("{a}", placed(r)).replace("{b}", fmtN(sum(r)));
-    // players left over
-    const left = r.left.map(id=>byId[id]).filter(Boolean);
-    $("mnLeft").innerHTML = left.length ? left.map(p=>`<span class="mn-chip">❌ ${esc(p.n)}${p.sp ? ` <small>${esc(p.sp)} ${esc(t("mnDays"))}</small>` : ""}</span>`).join("") : `<span class="mn-mut">✔ ${esc(t("mnAllPlaced"))}</span>`;
-    $("mnLeftN").textContent = left.length;
-    if(day === "thu") $("mnLeftNote").textContent = left.length ? "→ " + t("mnToCM") : ""; else $("mnLeftNote").textContent = "";
-    // players table
-    const F = FIELDS[day], ro = day === "cm", placedSet = new Set(r.slot.filter(Boolean));
-    const cnt = {}; list.forEach(p=>{ const a = nk(p.n), b = p.pid ? "#" + p.pid : ""; cnt[a] = (cnt[a] || 0) + 1; if(b) cnt[b] = (cnt[b] || 0) + 1; });
-    const sorted = [...list].sort((a, b)=>(a.o ?? 0) - (b.o ?? 0));
-    $("mnHead").innerHTML = `<tr><th></th><th>${esc(t("mnId"))}</th><th>${esc(t("mnName"))}</th><th>${esc(t("mnS1"))}</th><th>${esc(t("mnE1"))}</th><th>${esc(t("mnS2"))}</th><th>${esc(t("mnE2"))}</th><th>${esc(t("mnDur"))}</th><th>${esc(t("mnSp"))}</th>${F.map(f=>`<th>${esc(t(f[1]))}</th>`).join("")}<th>${esc(t("mnPts"))}</th><th></th></tr>`;
-    const inp = (p, k, v, cls, ph2)=>ro ? `<span class="mn-ro">${esc(v ?? "")}</span>` : `<input data-id="${esc(p.id)}" data-k="${k}" value="${esc(v ?? "")}" class="${cls || ""}" placeholder="${ph2 || ""}" autocomplete="off" spellcheck="false">`;
-    $("mnBody").innerHTML = sorted.length ? sorted.map(p=>{
-      const dup = cnt[nk(p.n)] > 1 || (p.pid && cnt["#" + p.pid] > 1), d = MINE.dur(p);
-      return `<tr class="${dup ? "mn-dup" : ""}"${dup ? ` title="${esc(t("mnDup"))}"` : ""}><td class="mn-st">${placedSet.has(p.id) ? "✔" : "❌"}</td>
-        <td>${inp(p, "pid", p.pid, "mn-w9")}</td><td>${inp(p, "n", p.n, "mn-wn")}</td>
-        ${["s1", "e1", "s2", "e2"].map(k=>`<td>${inp(p, k, hhmm(p[k]), "mn-w5 mn-time", "--:--")}</td>`).join("")}
-        <td class="n mn-mut">${d > 0 ? hhmm(d) : ""}</td><td>${inp(p, "sp", p.sp, "mn-w5 mn-num")}</td>
-        ${F.map(([k, , type])=>`<td>${type === "chk" ? (ro ? (p[k] ? "✔" : "") : `<input type="checkbox" data-id="${esc(p.id)}" data-k="${k}"${p[k] ? " checked" : ""}>`) : inp(p, k, p[k], "mn-w7 mn-num")}</td>`).join("")}
-        <td class="n">${fmtN(r.pts[p.id])}</td><td>${ro ? "" : `<button type="button" class="mn-del" data-del="${esc(p.id)}" title="${esc(t("mnDel"))}">✕</button>`}</td></tr>`;
-    }).join("") : `<tr><td colspan="20" class="mn-mut" style="text-align:center;padding:18px">${esc(t(ro ? "mnNoLeftNA" : "mnNone"))}</td></tr>`;
-    $("mnPlayersNote").textContent = ro ? t("mnFromNA") : "";
-    ["mnAdd", "mnPaste", "mnClear"].forEach(id=>{ $(id).hidden = ro; });
-    $("mnCfgBtn").hidden = !(day === "thu" || day === "cm");
-    if(!$("mnCfg").hidden) paintCfg();
-    $("mnDot").className = "cdot2" + (RAW === local ? " off" : "");
-    $("mnLocal").hidden = RAW !== local;
-  }
-  function paintCfg(){
-    const c = cfg(), th = day === "cm" ? c.cm : c.thu;
-    const labels = day === "cm" ? ["T9 → T10", "T10"] : ["T9 → T10", "T10", "T9 → T11", "T10 → T11", "T11"];
-    $("mnCfg").innerHTML = `<b>⚙️ ${esc(t("mnCfgT"))}</b><table class="mn-cfgt"><tr><th></th>${labels.map(l=>`<th>${l}</th>`).join("")}</tr>
-      <tr><td>${esc(t("mnSecTroop"))}</td>${th.sec.map((v, i)=>`<td><input class="mn-num mn-w5" data-cfg="sec" data-i="${i}" value="${esc(v)}"></td>`).join("")}</tr>
-      <tr><td>${esc(t("mnPtsTroop"))}</td>${th.pts.map((v, i)=>`<td><input class="mn-num mn-w5" data-cfg="pts" data-i="${i}" value="${esc(v)}"></td>`).join("")}</tr></table>`;
-  }
-  // ---------- actions
-  root.addEventListener("click", e=>{
-    const b = e.target.closest("button"); if(!b) return;
-    if(b.dataset.day){ day = b.dataset.day; try{ localStorage.setItem("rallysync.min.day", day); }catch(_){} $("mnCfg").hidden = true; paint(); return; }
-    if(b.dataset.del){ const id = b.dataset.del, lk = locksOf(day), u = {[`d/${day}/p/${id}`]:null}; for(const s in lk) if(lk[s] === id) u[`d/${day}/lk/${s}`] = null; write(u); return; }
-    switch(b.id){
-      case "mnBack": leave(); break;
-      case "mnLock": leave(true); adminLock(); break;
-      case "mnModeOpt": write({"cfg/mode":"opt"}); break;
-      case "mnModeSheet": write({"cfg/mode":"sheet"}); break;
-      case "mnAdd": { const l = playersOf(day), o = l.reduce((a, p)=>Math.max(a, +p.o || 0), -1) + 1, id = day + Date.now().toString(36);
-        write({[`d/${day}/p/${id}`]:{o, n:t("mnNew") + " " + (l.length + 1)}});
-        setTimeout(()=>{ const el = root.querySelector(`input[data-id="${id}"][data-k="n"]`); if(el){ el.focus(); el.select(); } }, 300); break; }
-      case "mnClear": if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "🗑 " + t("mnClearSure"); setTimeout(()=>{ delete b.dataset.sure; b.textContent = "🗑 " + t("mnClear"); }, 3500); break; }
-        write({[`d/${day}`]:{p:null, lk:null}}); toast("✔ " + t("mnCleared")); break;
-      case "mnCopy": copyText(); break;
-      case "mnCsv": csv(); break;
-      case "mnPaste": openPaste(); break;
-      case "mnCfgBtn": $("mnCfg").hidden = !$("mnCfg").hidden; if(!$("mnCfg").hidden) paintCfg(); break;
-    }
-  });
-  root.addEventListener("change", e=>{
-    const el = e.target;
-    if(el.dataset.slot !== undefined){ write({[`d/${day}/lk/${el.dataset.slot}`]:el.value || null}); return; }
-    if(el.dataset.cfg){ const v = parseFloat(String(el.value).replace(",", ".")); if(!isFinite(v)) { toast(t("mnBadNum")); return; }
-      write({[`cfg/${day === "cm" ? "cm" : "thu"}/${el.dataset.cfg}/${el.dataset.i}`]:v, ...(day === "thu" && el.dataset.cfg === "sec" && el.dataset.i === "0" ? {"cfg/thu/d0":null} : {})}); return; }
-    if(!el.dataset.id || !el.dataset.k) return;
-    const k = el.dataset.k, path = `d/${day}/p/${el.dataset.id}/${k}`;
-    if(el.type === "checkbox"){ write({[path]:el.checked ? 1 : null}); return; }
-    let v = el.value.trim();
-    if(/^[se][12]$/.test(k)){ const m = parseHM(v); if(m === undefined){ toast(t("mnBadTime")); el.value = ""; el.focus(); return; } write({[path]:m}); el.value = hhmm(m); return; }
-    if(k === "n"){ if(!v){ toast(t("mnNameNeeded")); return; } write({[path]:v.slice(0, 40)}); return; }
-    if(k === "pid"){ write({[path]:v.slice(0, 20) || null}); return; }
-    const n = parseFloat(v.replace(/\s/g, "").replace(",", ".")); write({[path]:v === "" ? null : isFinite(n) ? n : null});
-  });
-  root.addEventListener("keydown", e=>{ if(e.key === "Enter" && e.target.matches("#mnBody input")){ e.target.blur(); } if(e.key === "Escape" && !$("mnPasteDlg").hidden){ $("mnPasteDlg").hidden = true; } });
-  // ---------- copy / CSV
-  function rows(){ const c = cfg(), R = compute(c.mode), r = R[day], list = day === "cm" ? R.cm.list : playersOf(day), byId = Object.fromEntries(list.map(p=>[p.id, p]));
-    return r.slot.map((id, i)=>({t:hhmm(i * 30), p:byId[id], pts:r.pts[id]})).filter(x=>x.p); }
-  function copyText(){
-    const L = rows(); if(!L.length){ toast(t("mnNone")); return; }
-    const txt = `👑 ${t("mnD_" + day)} (UTC)\n` + L.map(x=>`${x.t} — ${x.p.n}${x.p.sp ? ` (${x.p.sp} ${t("mnDays")})` : ""}`).join("\n");
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast("✔ " + t("mnCopied"))).catch(()=>{ prompt("", txt); });
-  }
-  function csv(){
-    const q = v=>'"' + String(v ?? "").replace(/"/g, '""') + '"';
-    const L = rows(), txt = ["UTC;" + [t("mnName"), t("mnSp"), t("mnPts")].join(";"), ...L.map(x=>[x.t, q(x.p.n), x.p.sp ?? "", Math.round(x.pts || 0)].join(";"))].join("\r\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + txt], {type:"text/csv"})); a.download = `minister-${day}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
-  }
-  // ---------- paste lines copied from Google Sheets
-  const PASTE_COLS = {mon:["pid", "n", "s1", "e1", "s2", "e2", "sp", "tg", "ttg"], tue:["pid", "n", "s1", "e1", "s2", "e2", "sp", "dust", "pri"], thu:["pid", "n", "s1", "e1", "s2", "e2", "sp", "t9", "t10", "t11"], fri:["n", "s1", "e1", "s2", "e2", "sp", "tg", "dust"]};
-  const COL_LBL = {pid:"mnId", n:"mnName", s1:"mnS1", e1:"mnE1", s2:"mnS2", e2:"mnE2", sp:"mnSp", tg:"mnTg", ttg:"mnTtg", dust:"mnDust", pri:"mnPri", t9:"mnT9", t10:"mnT10", t11:"mnT11"};
-  function openPaste(){
-    pasteDay = day; $("mnPasteCols").textContent = PASTE_COLS[day].map(k=>t(COL_LBL[k])).join(" | ");
-    $("mnPasteTa").value = ""; $("mnPasteDlg").hidden = false; $("mnPasteTa").focus();
-  }
-  $("mnPasteX").onclick = ()=>{ $("mnPasteDlg").hidden = true; };
-  $("mnPasteGo").onclick = ()=>{
-    const cols = PASTE_COLS[pasteDay], lines = $("mnPasteTa").value.split(/\r?\n/).map(l=>l.replace(/\s+$/, "")).filter(Boolean), u = {};
-    let o = playersOf(pasteDay).reduce((a, p)=>Math.max(a, +p.o || 0), -1) + 1, n = 0, bad = 0;
-    const have = new Set(playersOf(pasteDay).map(p=>nk(p.n)));
-    for(const line of lines){
-      const c = line.split(line.includes("\t") ? "\t" : line.includes(";") ? ";" : ","), p = {o};
-      cols.forEach((k, i)=>{ const v = (c[i] ?? "").trim(); if(!v) return;
-        if(/^[se][12]$/.test(k)){ const m = parseHM(v); if(m === undefined) bad++; else if(m !== null) p[k] = m; }
-        else if(k === "n") p.n = v.slice(0, 40); else if(k === "pid") p.pid = v.replace(/\D/g, "").slice(0, 20);
-        else if(k === "pri" || k === "t11") p[k] = /^(1|true|vrai|yes|oui|x|✔|☑)$/i.test(v) ? 1 : undefined;
-        else { const x = parseFloat(v.replace(/\s/g, "").replace(",", ".")); if(isFinite(x)) p[k] = x; } });
-      if(!p.n || /^(name|nom|pseudo|players? id)$/i.test(p.n) || have.has(nk(p.n))) continue;
-      Object.keys(p).forEach(k=>p[k] === undefined && delete p[k]);
-      u[`d/${pasteDay}/p/${pasteDay}${Date.now().toString(36)}${n}`] = p; have.add(nk(p.n)); o++; n++;
-    }
-    if(!n){ toast(t("mnPasteNone")); return; }
-    write(u); $("mnPasteDlg").hidden = true; toast("✔ " + t("mnPasted").replace("{n}", n) + (bad ? " ; ⚠ " + t("mnBadTime") : ""));
-  };
-  const _r = render; render = function(){ _r.apply(this, arguments); if(active) paint(); };
-  return {enter, leave, isActive:()=>active, close:()=>leave(true)};
-})();
-document.getElementById("hubMin").addEventListener("click", ()=>{ sSet(localStorage, LAST_KEY, "min"); MIN.enter(); });
 
 /* ================= Flamedragon Tyrant (752 ADMIN) =================
    A map with 5 buildings + a "Crystal collection" group. Each one has its team.
