@@ -568,6 +568,86 @@ html.fdtv .toast{z-index:480}
 #fdt #fdNotesVis.off{opacity:.55}
 #fdt{position:fixed}
 
+/* ---------- TP arrows ---------- */
+.fd-atools{display:flex;align-items:center;gap:4px;margin-bottom:5px;flex-wrap:wrap}
+#fdt .fd-atools button{padding:3px 9px;font-size:12.5px}
+#fdt .fd-atools button.on{background:#ff8a3a;color:#1a0800;border-color:#ffb35a}
+.fd-ahint{font-size:12px;color:#ffb35a;font-weight:700}
+#fdt.fd-ms-h .fd-atools,#fdt.fd-ms-h .fd-aedit{display:none}
+.fd-aedit{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:5px;padding:5px;border:1px solid #4a3a30;border-radius:10px;background:#1c1512}
+.fd-aedit[hidden]{display:none}
+#fdt .fd-sw{width:22px;height:22px;padding:0;border-radius:50%;background:var(--c);border:2px solid #0008}
+#fdt .fd-sw.on{outline:2px solid #fff;outline-offset:1px}
+.fd-aedit input{flex:1;min-width:100px;font:inherit;font-size:13px;background:#0b0807;color:#f3e7da;border:1px solid #4a3a30;border-radius:7px;padding:4px 6px}
+.fd-arrow{cursor:pointer}
+.fd-arrow .fd-hit{pointer-events:stroke}
+.fd-hd{fill:#fff;stroke:#000;stroke-width:3;cursor:grab}
+.fd-flow{animation:fdFlow 1.1s linear infinite;pointer-events:none}
+@keyframes fdFlow{to{stroke-dashoffset:-34}}
+.fd-pulse{animation:fdPulse2 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fdPulse2{50%{transform:scale(1.3);opacity:.4}}
+#fdt.fd-drawing .fd-mapbox{cursor:crosshair;outline:2px dashed #ff8a3a;outline-offset:-2px}
+#fdt.fd-drawing .fd-b{pointer-events:none}
+#fdt.fd-dragging .fd-arrow{pointer-events:none}
+/* ---------- Leads window ---------- */
+.fd-lwlayer{z-index:60}
+.fd-lw{position:absolute;pointer-events:auto;display:flex;flex-direction:column;background:#0b0f16;border:2px solid #ff7a2a;border-radius:14px;box-shadow:0 14px 40px #000c;color:#e8e2d8;min-width:0}
+.fd-lw[hidden]{display:none}
+.fd-lwh{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #2a3142;cursor:move;touch-action:none;flex:none}
+.fd-lwic{font-size:16px}
+.fd-lwt{flex:1;min-width:60px;font:800 18px/1 Arial,sans-serif;letter-spacing:3px;color:#ff7a2a;background:transparent;border:0;outline:none;text-transform:uppercase}
+.fd-lwbtns{display:flex;gap:4px}
+#fdt .fd-lwbtns button{padding:3px 8px;font-size:12.5px;background:#192030;border-color:#2a3142}
+.fd-lw.mini{left:50%!important;top:56px!important;transform:translateX(-50%);width:auto!important;height:auto!important;max-width:min(420px,90vw);cursor:pointer;border-width:1.5px}
+.fd-lw.mini .fd-lwh{border-bottom:0;cursor:pointer;padding:3px 8px}
+.fd-lw.mini .fd-lwt{font-size:13px;letter-spacing:1.5px;pointer-events:none;width:200px}
+.fd-lw.mini .fd-lwb,.fd-lw.mini .fd-lrs,.fd-lw.mini .fd-lwfull,.fd-lw.mini .fd-grip{display:none}
+.fd-lwb{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;min-height:0;scrollbar-width:thin}
+.fd-lrs{position:absolute;right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#ff7a2a 50%);border-radius:0 0 12px 0}
+.fd-lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:12px;align-items:start}
+.fd-lblock{border:2px solid var(--lc);border-radius:16px;padding:10px 12px 12px;background:#121722}
+.fd-lbh{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.fd-li{font:inherit;background:transparent;color:inherit;border:1px solid transparent;border-radius:6px;padding:2px 4px;min-width:0;outline:none}
+.fd-li:hover,.fd-li:focus{border-color:#3a4458;background:#0b0f16}
+.fd-li[readonly]{pointer-events:none}
+.fd-lic{width:2.1em;font-size:20px;text-align:center;padding:0}
+.fd-lbt{flex:1;font:800 22px Arial,sans-serif;letter-spacing:3px;color:var(--lc);text-transform:uppercase;min-width:120px}
+.fd-lsub{flex:2;font-size:14px;color:#9aa3b5;min-width:140px}
+.fd-lteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fd-lt{background:#192030;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.fd-lth{display:flex;align-items:center;gap:2px;color:#9aa3b5;font:800 12.5px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.fd-lth1{width:5.5em}.fd-lth2{flex:1;min-width:6em}
+.fd-ldash{opacity:.6}
+.fd-lr{display:flex;align-items:center;gap:6px;min-height:34px;flex-wrap:wrap;row-gap:3px}
+.fd-lnum{flex:none;width:24px;height:24px;border-radius:50%;background:var(--lc);color:#111;font:800 13px/24px Arial,sans-serif;text-align:center}
+.fd-lname{flex:0 1 auto;width:auto;field-sizing:content;font:800 17px Arial,sans-serif;color:#fff;min-width:4ch;max-width:100%}
+#fdt .fd-lpill,#fdt .fd-lrole{flex:none;font:800 11.5px Arial,sans-serif;padding:4px 9px;border-radius:999px;border:0;white-space:nowrap}
+#fdt .fd-lrole{border-radius:7px;border:1.5px solid}
+#fdt .fd-lpill.g{background:#173d2a;color:#4ee08a}#fdt .fd-lpill.y{background:#3d3311;color:#ffd25a}#fdt .fd-lpill.r{background:#3d1518;color:#ff6b6b}
+#fdt .fd-lrole.p{background:#2a1d45;color:#c9a2ff;border-color:#c9a2ff}#fdt .fd-lrole.b{background:#132c45;color:#7cc4ff;border-color:#7cc4ff}
+#fdt .fd-lpill.none,#fdt .fd-lrole.none{background:transparent;color:#5b6477;border:1px dashed #3a4458}
+#fdt .fd-lw.ro .fd-lpill.none,#fdt .fd-lw.ro .fd-lrole.none{visibility:hidden}
+.fd-lctl{display:flex;gap:1px;opacity:0;transition:opacity .15s}
+.fd-lr:hover .fd-lctl,.fd-lr:focus-within .fd-lctl{opacity:1}
+@media (hover:none){ .fd-lctl{opacity:.8} }
+#fdt .fd-lb{padding:1px 6px;font-size:11.5px;background:transparent;border-color:#2a3142;color:#9aa3b5}
+#fdt .fd-lb.on{background:#2a3142;color:#fff}
+#fdt .fd-lb.sure{background:#7a1f1f;color:#fff;border-color:#ff5a5a}
+#fdt .fd-ladd{align-self:flex-start;margin-top:2px;border-style:dashed}
+#fdt .fd-laddb{align-self:center;justify-self:start;padding:8px 14px}
+.fd-lcards{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+.fd-lcard{flex:1 1 240px;background:#192030;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.fd-lch{display:flex;align-items:center;gap:2px}
+.fd-lct{flex:1;font:800 12.5px Arial,sans-serif;letter-spacing:2px;color:var(--cc,#9aa3b5);text-transform:uppercase}
+.fd-lratio{font:800 28px Arial,sans-serif;color:#fff}
+.fd-lkv{display:flex;align-items:center;gap:6px;font-size:15px}
+.fd-lkv span{font:700 11.5px Arial,sans-serif;letter-spacing:1.5px;color:#9aa3b5;flex:none}
+.fd-lkv .fd-li{flex:1}
+.fd-lor{display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 18px Arial,sans-serif;color:#ff8c1a;gap:2px}
+#fdt #fdLeadsBtn.on{background:#3a2412;border-color:#ff8a3a}
+@media (max-width:700px){ .fd-lname{font-size:15px} .fd-lbt{font-size:18px} .fd-lwb{padding:8px} }
+@media (max-width:700px){ .fd-lwbtns button span{display:none} .fd-lwt{font-size:15px;letter-spacing:1.5px} }
+
 /* ================= KvK plan (code-protected area) ================= */
 #plan{display:none}
 html.planning{overflow:hidden}
@@ -1147,6 +1227,7 @@ html.kp-resizing,html.kp-resizing *{cursor:ew-resize!important;user-select:none!
     <span style="flex:1"></span>
     <button type="button" id="fdNote">📝 <span data-i="fdNoteBtn"></span></button>
     <button type="button" id="fdNotesVis">👁</button>
+    <button type="button" id="fdLeadsBtn">🎯 <span data-i="fdLeadsBtn"></span></button>
     <button type="button" id="fdUndo">↶</button>
     <button type="button" id="fdCopy">📋 <span data-i="fdCopy"></span></button>
     <button type="button" id="fdPng">🖼 PNG</button>
@@ -1162,7 +1243,7 @@ html.kp-resizing,html.kp-resizing *{cursor:ew-resize!important;user-select:none!
     <div class="fd-board" id="fdBoard">
       <div class="fd-grid">
         <div class="fd-col" id="fdLeft"></div>
-        <div class="fd-center"><div class="fd-mapbox" id="fdMapBox"></div><p class="fd-hint" id="fdHint"></p><div id="fdCry"></div></div>
+        <div class="fd-center"><div class="fd-atools" id="fdATools"><button type="button" data-am="a">➶ <span data-i="fdArrow"></span></button><button type="button" data-am="p">📍 <span data-i="fdPin"></span></button><button type="button" id="fdArrVis">👁</button><span class="fd-ahint" id="fdAHint"></span></div><div class="fd-mapbox" id="fdMapBox"></div><div class="fd-aedit" id="fdAEdit" hidden></div><p class="fd-hint" id="fdHint"></p><div id="fdCry"></div></div>
         <div class="fd-col" id="fdRight"></div>
       </div>
     </div>
@@ -1176,6 +1257,10 @@ html.kp-resizing,html.kp-resizing *{cursor:ew-resize!important;user-select:none!
     </aside>
   </div>
   <div class="fd-notes" id="fdNotes"></div>
+  <div class="fd-notes fd-lwlayer" id="fdLWLayer"><div class="fd-lw mini" id="fdLW" hidden>
+    <div class="fd-lwh"><span class="fd-grip">⠿</span><span class="fd-lwic">🎯</span><input id="fdLTitle" class="fd-lwt" maxlength="60" autocomplete="off" spellcheck="false">
+      <span class="fd-lwbtns"><button type="button" data-lwa="imp" class="fd-lwfull">👑 <span data-i="fdLImp"></span></button><button type="button" data-lwa="copy" class="fd-lwfull">📋</button><button type="button" data-lwa="png" class="fd-lwfull">🖼</button><button type="button" data-lwa="min" class="fd-lmin">▢</button></span></div>
+    <div class="fd-lwb"></div><span class="fd-lrs"></span></div><datalist id="fdLPseud"></datalist></div>
   <div class="fd-ghost" id="fdGhost" hidden></div>
 </div>
 <div id="plan" aria-label="KvK plan">
@@ -1355,10 +1440,10 @@ Object.assign(I18N.fr, {"sessLockOnT": "La nouvelle session sera protégée par 
 Object.assign(I18N.en, {"sessLockOnT": "The new session will be protected by a code", "sessLockOffT": "Protect the new session with a code", "sessCodeNew": "Session code (at least 4 characters). Only people who know it can open it.", "sessCodeAgain": "Type the code again", "sessCodeShort": "Code too short (4 characters minimum)", "sessCodeMismatch": "The two codes are different", "sessCodeAsk": "This session is protected. Type its code:", "sessCodeWrong": "Wrong code", "sessLocked": "Protected", "sessLock": "Protect with a code", "sessUnlock": "Remove the code", "sessUnlockQ": "Remove the code of this session? Every leader will be able to open it.", "sessLockedOk": "Session protected", "sessUnlockedOk": "Code removed", "superOn": "Super admin","bkBtn": "Backups", "bkTitle": "Backups", "bkIntro": "To put the data back if it is erased or damaged by mistake (RallySync sessions, KvK PLAN maps, Battle Roster players).", "bkNowT": "In the database now", "bkDl": "Download a backup", "bkFileT": "Restore a backup", "bkUp": "Choose a backup file", "bkAutoT": "Automatic copies on this device", "bkAutoP": "One copy per day is kept in this browser (last 7 days), each time a leader opens 752 ADMIN.", "bkUse": "Restore", "bkRestT": "Restore this backup", "bkRestP": "The ticked parts will replace what is there now. To be safe, the current state is downloaded first.", "bkGo": "Restore", "bkRestored": "Backup restored", "bkDone": "Backup downloaded", "bkBad": "This file is not a 752 HOME backup", "bkEmptyNow": "The database is empty", "bkSess": "sessions", "bkMaps": "maps", "bkPlayers": "players","admCode": "Code for the 752 leaders (asked once, then remembered 30 days on this device).", "admWrong": "Wrong code", "hubAdmLock": "Lock", "hubAdmUntil": "Unlocked on this device until {d}", "admMoved": "Data moved to the new secure place","hubAdminSub": "Rally timing, KvK plan and roster", "hubAdminTag": "752 leaders", "hubFunTag": "Whole server", "hubBack": "Back", "hubLast": "Last used", "hubAdminNote": "Each tool keeps its own code.", "hubUnlocked": "Already unlocked on this device","kpBrLvl": "Level", "kpBrAvail": "Avail.", "kpBrAvailL": "Availability", "kpBrClr": "Clear filters", "kpBrGrip": "Drag to widen · double-click = default size",kpOnMap:"On the map",kpBrLoading:"Connecting to Battle Roster…",kpBrErr:"Battle Roster can't be reached right now",kpBrEmpty:"No players here",kpBrPool:"No alliance",kpBrAll:"All",kpBrFree:"Not placed",kpBrAllTg:"All",kpBrArm:"Tap a city to place {n}",kpBrDrag:"Drag a player onto the map, or tap them then tap a city. ✓ = on the map · ☑ = ticked by hand.",kpBrMove:"{n} is already placed ({k}). Move here?",kpBrReplace:"This city already holds {n}. Replace?",kpBrRemove:"Remove from the map",kpBrDone:"On the map",kpBrManual:"Tick / untick by hand",kpBrEdit:"Edit player",kpBrSaved:"Saved in Battle Roster",kpBrSum:"Summary",kpBrStarFree:"Starred players not placed yet",kpBrByTg:"Placed by level",kpBrMiss:"On the map but not in Battle Roster (deleted or different name)",kpBrWrong:"City clan differs from the Battle Roster alliance",kpBrOpen:"Open Battle Roster",kpBrNone:"None",kpBrPseudo:"Name",kpBrAlly:"Alliance",kpBrStar:"Star",kpBrGold:"Yellow",kpBrRed:"Red",kpBrBlue:"Blue",kpBrCity:"City",kpBrRow:"Row",kpBrCol:"Col.",kpBrGone:"This player was just changed or deleted in Battle Roster, try again",kpBrCancel:"Cancel",kpBrSaveBtn:"Save"});
 Object.assign(I18N.ko, {"sessLockOnT": "새 세션은 코드로 보호됩니다", "sessLockOffT": "새 세션을 코드로 보호", "sessCodeNew": "세션 코드 (4자 이상). 코드를 아는 사람만 열 수 있습니다.", "sessCodeAgain": "코드를 한 번 더 입력하세요", "sessCodeShort": "코드가 너무 짧습니다 (최소 4자)", "sessCodeMismatch": "두 코드가 다릅니다", "sessCodeAsk": "보호된 세션입니다. 코드를 입력하세요:", "sessCodeWrong": "코드가 틀렸습니다", "sessLocked": "보호됨", "sessLock": "코드로 보호", "sessUnlock": "코드 제거", "sessUnlockQ": "이 세션의 코드를 제거할까요? 모든 리더가 열 수 있게 됩니다.", "sessLockedOk": "세션이 보호되었습니다", "sessUnlockedOk": "코드가 제거되었습니다", "superOn": "슈퍼 관리자","bkBtn": "백업", "bkTitle": "백업", "bkIntro": "데이터가 실수로 지워지거나 손상되었을 때 되돌리기 위한 기능입니다 (RallySync 세션, KvK PLAN 지도, 배틀 로스터 플레이어).", "bkNowT": "현재 데이터베이스", "bkDl": "백업 다운로드", "bkFileT": "백업 복원", "bkUp": "백업 파일 선택", "bkAutoT": "이 기기의 자동 사본", "bkAutoP": "리더가 752 ADMIN을 열 때마다 하루에 한 개의 사본이 이 브라우저에 보관됩니다 (최근 7일).", "bkUse": "복원", "bkRestT": "이 백업 복원", "bkRestP": "선택한 부분이 현재 내용을 대체합니다. 안전을 위해 현재 상태를 먼저 다운로드합니다.", "bkGo": "복원", "bkRestored": "백업이 복원되었습니다", "bkDone": "백업이 다운로드되었습니다", "bkBad": "752 HOME 백업 파일이 아닙니다", "bkEmptyNow": "데이터베이스가 비어 있습니다", "bkSess": "세션", "bkMaps": "지도", "bkPlayers": "플레이어","admCode": "752 리더 코드 (한 번 입력하면 이 기기에서 30일 동안 기억됩니다).", "admWrong": "코드가 틀렸습니다", "hubAdmLock": "잠그기", "hubAdmUntil": "이 기기에서 {d}까지 잠금 해제됨", "admMoved": "데이터를 새 보안 공간으로 옮겼습니다","hubAdminSub": "집결 타이밍, KvK 계획, 로스터", "hubAdminTag": "752 리더 전용", "hubFunTag": "서버 전체", "hubBack": "뒤로", "hubLast": "최근 사용", "hubAdminNote": "각 도구는 자체 코드가 있습니다.", "hubUnlocked": "이 기기에서 이미 잠금 해제됨","kpBrLvl": "레벨", "kpBrAvail": "참여", "kpBrAvailL": "참여 시간", "kpBrClr": "필터 지우기", "kpBrGrip": "끌어서 넓히기 · 더블클릭 = 기본 크기",kpOnMap:"맵 위",kpBrLoading:"배틀 로스터 연결 중…",kpBrErr:"지금은 배틀 로스터에 연결할 수 없습니다",kpBrEmpty:"플레이어 없음",kpBrPool:"연맹 없음",kpBrAll:"전체",kpBrFree:"미배치",kpBrAllTg:"전체",kpBrArm:"{n}을(를) 놓을 칸을 누르세요",kpBrDrag:"플레이어를 맵으로 끌어다 놓거나, 누른 뒤 칸을 누르세요. ✓ = 맵 위 · ☑ = 직접 체크.",kpBrMove:"{n}은(는) 이미 배치됨 ({k}). 여기로 옮길까요?",kpBrReplace:"이 칸에 이미 {n}이(가) 있습니다. 바꿀까요?",kpBrRemove:"맵에서 빼기",kpBrDone:"맵 위",kpBrManual:"직접 체크 / 해제",kpBrEdit:"플레이어 수정",kpBrSaved:"배틀 로스터에 저장됨",kpBrSum:"요약",kpBrStarFree:"아직 배치되지 않은 별표 플레이어",kpBrByTg:"레벨별 배치",kpBrMiss:"맵에는 있지만 배틀 로스터에 없음 (삭제 또는 다른 이름)",kpBrWrong:"칸의 클랜이 배틀 로스터 연맹과 다름",kpBrOpen:"배틀 로스터 열기",kpBrNone:"없음",kpBrPseudo:"닉네임",kpBrAlly:"연맹",kpBrStar:"별",kpBrGold:"노랑",kpBrRed:"빨강",kpBrBlue:"파랑",kpBrCity:"칸",kpBrRow:"행",kpBrCol:"열",kpBrGone:"이 플레이어가 배틀 로스터에서 방금 수정 또는 삭제되었습니다. 다시 시도하세요",kpBrCancel:"취소",kpBrSaveBtn:"저장"});
 Object.assign(I18N.tr, {"sessLockOnT": "Yeni oturum bir kodla korunacak", "sessLockOffT": "Yeni oturumu bir kodla koru", "sessCodeNew": "Oturum kodu (en az 4 karakter). Sadece kodu bilenler açabilir.", "sessCodeAgain": "Kodu bir kez daha yaz", "sessCodeShort": "Kod çok kısa (en az 4 karakter)", "sessCodeMismatch": "İki kod farklı", "sessCodeAsk": "Bu oturum korumalı. Kodunu yaz:", "sessCodeWrong": "Yanlış kod", "sessLocked": "Korumalı", "sessLock": "Kodla koru", "sessUnlock": "Kodu kaldır", "sessUnlockQ": "Bu oturumun kodu kaldırılsın mı? Tüm liderler açabilecek.", "sessLockedOk": "Oturum korundu", "sessUnlockedOk": "Kod kaldırıldı", "superOn": "Süper yönetici","bkBtn": "Yedekler", "bkTitle": "Yedekler", "bkIntro": "Veriler yanlışlıkla silinir veya bozulursa geri koymak için (RallySync oturumları, KvK PLAN haritaları, Battle Roster oyuncuları).", "bkNowT": "Şu an veritabanında", "bkDl": "Yedek indir", "bkFileT": "Yedeği geri yükle", "bkUp": "Yedek dosyası seç", "bkAutoT": "Bu cihazdaki otomatik kopyalar", "bkAutoP": "Bir lider 752 ADMIN'i her açtığında bu tarayıcıda günde bir kopya tutulur (son 7 gün).", "bkUse": "Geri yükle", "bkRestT": "Bu yedeği geri yükle", "bkRestP": "İşaretli kısımlar şu ankilerin yerine geçer. Güvenlik için önce mevcut durum indirilir.", "bkGo": "Geri yükle", "bkRestored": "Yedek geri yüklendi", "bkDone": "Yedek indirildi", "bkBad": "Bu dosya bir 752 HOME yedeği değil", "bkEmptyNow": "Veritabanı boş", "bkSess": "oturum", "bkMaps": "harita", "bkPlayers": "oyuncu","admCode": "752 liderleri kodu (bir kez sorulur, sonra bu cihazda 30 gün hatırlanır).", "admWrong": "Yanlış kod", "hubAdmLock": "Kilitle", "hubAdmUntil": "Bu cihazda {d} tarihine kadar açık", "admMoved": "Veriler yeni güvenli alana taşındı","hubAdminSub": "Ralli zamanlaması, KvK planı ve kadro", "hubAdminTag": "752 liderleri", "hubFunTag": "Tüm sunucu", "hubBack": "Geri", "hubLast": "Son kullanılan", "hubAdminNote": "Her aracın kendi kodu vardır.", "hubUnlocked": "Bu cihazda zaten açık","kpBrLvl": "Seviye", "kpBrAvail": "Katılım", "kpBrAvailL": "Katılım", "kpBrClr": "Filtreleri temizle", "kpBrGrip": "Genişletmek için sürükle · çift tık = varsayılan boyut",kpOnMap:"Haritada",kpBrLoading:"Battle Roster'a bağlanılıyor…",kpBrErr:"Battle Roster'a şu an ulaşılamıyor",kpBrEmpty:"Burada oyuncu yok",kpBrPool:"İttifaksız",kpBrAll:"Tümü",kpBrFree:"Yerleşmemiş",kpBrAllTg:"Tümü",kpBrArm:"{n} için bir şehre dokun",kpBrDrag:"Bir oyuncuyu haritaya sürükle ya da ona dokunup bir şehre dokun. ✓ = haritada · ☑ = elle işaretli.",kpBrMove:"{n} zaten yerleşik ({k}). Buraya taşınsın mı?",kpBrReplace:"Bu şehirde zaten {n} var. Değiştirilsin mi?",kpBrRemove:"Haritadan kaldır",kpBrDone:"Haritada",kpBrManual:"Elle işaretle / kaldır",kpBrEdit:"Oyuncuyu düzenle",kpBrSaved:"Battle Roster'a kaydedildi",kpBrSum:"Özet",kpBrStarFree:"Henüz yerleşmemiş yıldızlı oyuncular",kpBrByTg:"Seviyeye göre yerleşenler",kpBrMiss:"Haritada ama Battle Roster'da yok (silinmiş veya farklı ad)",kpBrWrong:"Şehrin klanı Battle Roster ittifakından farklı",kpBrOpen:"Battle Roster'ı aç",kpBrNone:"Yok",kpBrPseudo:"Ad",kpBrAlly:"İttifak",kpBrStar:"Yıldız",kpBrGold:"Sarı",kpBrRed:"Kırmızı",kpBrBlue:"Mavi",kpBrCity:"Şehir",kpBrRow:"Satır",kpBrCol:"Süt.",kpBrGone:"Bu oyuncu Battle Roster'da az önce değişti veya silindi, tekrar dene",kpBrCancel:"İptal",kpBrSaveBtn:"Kaydet"});
-Object.assign(I18N.fr, {"hubFdtSub": "Équipes des 5 bâtiments", "fdErr": "Enregistrement impossible, réessaie", "fdNoUndo": "Rien à annuler", "fdUndone": "Annulé", "fdGone": "Ce joueur a été supprimé ou renommé dans le Battle Roster", "fdOut": "Ce joueur n'est plus dans l'alliance 752", "fdLeadT": "Leader (autant que tu veux)", "fdSubT": "Remplaçant", "fdRmT": "Retirer de l'équipe", "fdC_pal": "(OR)", "fdC_def": "(BLEU)", "fdC_atk": "(VIOLET)", "fdC_let": "(ROUGE)", "fdC_hea": "(VERT)", "fdC_cry": "(ORANGE)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Nombre de joueurs dans l'équipe", "fdLeads": "Leads", "fdNoLead": "Pas encore de leader (👑)", "fdEmpty": "Glisse des joueurs ici", "fdEmptyRo": "Personne", "fdNewT": "Nouveau plan", "fdLockT": "Verrouiller ce plan (plus personne ne peut le modifier)", "fdUnlockT": "Déverrouiller ce plan", "fdPlaced": "placés", "fdFree": "non placés", "fdS_red": "Rouge", "fdS_blue": "Bleue", "fdS_gold": "Jaune", "fdAv_full": "Full", "fdAv_h1": "1re moitié", "fdAv_h2": "2e moitié", "fdOnlyFree": "Non placés", "fdClr": "Effacer", "fdNoBr": "Battle Roster indisponible sans partage en ligne.", "fdLoading": "Connexion au Battle Roster…", "fdNoAlly": "Aucune alliance « 752 » trouvée dans le Battle Roster : choisis-la juste au-dessus.", "fdNoMatch": "Aucun joueur avec ces filtres", "fdNoPlayers": "Aucun joueur dans l'alliance 752 du Battle Roster", "fdArmed": "{n} sélectionné : touche une équipe ou un bâtiment (Échap = annuler)", "fdHint": "Glisse un joueur dans une équipe ou sur un bâtiment ; ou touche-le, puis touche l'équipe. Sur téléphone : appui long pour glisser.", "fdRoHint": "Ce plan est verrouillé", "fdRoBar": "🔒 Ce plan est verrouillé : clique sur 🔒 en haut pour le déverrouiller.", "fdNoteBtn": "Note", "fdNoteT": "Ajouter un bloc-notes sur la carte", "fdNoteCol": "Changer la couleur", "fdNoteDel": "Supprimer la note", "fdNotePh": "Écris ici…", "fdNoteGone": "Note supprimée (↶ pour annuler)", "fdPlanName": "Nom du plan :", "fdRen": "Renommer", "fdDup": "Dupliquer", "fdDel": "Supprimer", "fdDelQ": "Supprimer ce plan pour tout le monde ?", "fdSub": "Remplaçant", "fdCopy": "Discord", "fdCopyT": "Copier les équipes pour Discord", "fdCopied": "Équipes copiées, prêtes à coller", "fdCopyFail": "Copie bloquée : sélectionne le texte et copie-le", "fdDl": "Fichier téléchargé", "fdSearch": "Chercher un joueur", "fdUndoT": "Annuler la dernière action", "fdPanel": "Joueurs", "fdPanelT": "Afficher / cacher la liste des joueurs", "fdLocal": "Partage en ligne indisponible : les changements restent sur cet appareil.", "fdAllyL": "Alliance 752 :", "fdOpenAll": "Tout ouvrir", "fdCloseAll": "Tout fermer", "fdTogT": "Ouvrir / fermer cette équipe (seulement sur ton écran)", "fdSortT": "Trier : leaders, puis les plus forts", "fdSorted": "Équipe triée", "fdClrT": "Vider l'équipe", "fdClrSure": "Sûr ?", "fdCleared": "Équipe vidée (↶ pour annuler)", "fdEmptyCry": "Glisse des joueurs ici (ils restent aussi dans leur bâtiment)", "fdMapT": "Taille de la carte", "fdMs_s": "petite", "fdMs_m": "moyenne", "fdMs_l": "grande", "fdMs_h": "masquée", "fdCompact": "Compact", "fdComfort": "Confort", "fdDenseT": "Lignes compactes / confort (seulement sur ton écran)", "fdG_lead": "👑 Leaders", "fdG_star": "★ Étoiles", "fdG_t3": "TG8 ; 3 T11", "fdG_t2": "TG8 ; 2 T11", "fdG_t1": "TG8 ; 1 T11", "fdG_t0": "TG8", "fdG_oth": "Autres", "fdG_sub": "🔁 Remplaçants", "fdNoteMin": "Réduire la note (seulement sur ton écran)", "fdNoteOpen": "Ouvrir la note", "fdNotesHide": "Masquer toutes les notes (seulement sur ton écran)", "fdNotesShow": "Afficher les notes", "fdSortStar": "Tri : étoile", "fdSortPow": "Tri : puissance"});
-Object.assign(I18N.en, {"hubFdtSub": "Teams for the 5 buildings", "fdErr": "Could not save, try again", "fdNoUndo": "Nothing to undo", "fdUndone": "Undone", "fdGone": "This player was deleted or renamed in Battle Roster", "fdOut": "This player is no longer in alliance 752", "fdLeadT": "Leader (as many as you want)", "fdSubT": "Substitute", "fdRmT": "Remove from the team", "fdC_pal": "(GOLD)", "fdC_def": "(BLUE)", "fdC_atk": "(PURPLE)", "fdC_let": "(RED)", "fdC_hea": "(GREEN)", "fdC_cry": "(ORANGE)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Number of players in the team", "fdLeads": "Leads", "fdNoLead": "No leader yet (👑)", "fdEmpty": "Drag players here", "fdEmptyRo": "Nobody", "fdNewT": "New plan", "fdLockT": "Lock this plan (nobody can change it)", "fdUnlockT": "Unlock this plan", "fdPlaced": "placed", "fdFree": "not placed", "fdS_red": "Red", "fdS_blue": "Blue", "fdS_gold": "Yellow", "fdAv_full": "Full", "fdAv_h1": "1st half", "fdAv_h2": "2nd half", "fdOnlyFree": "Not placed", "fdClr": "Clear", "fdNoBr": "Battle Roster needs online sharing.", "fdLoading": "Connecting to Battle Roster…", "fdNoAlly": "No “752” alliance found in Battle Roster: pick it just above.", "fdNoMatch": "No player with these filters", "fdNoPlayers": "No player in alliance 752 of Battle Roster", "fdArmed": "{n} selected: tap a team or a building (Esc = cancel)", "fdHint": "Drag a player into a team or onto a building; or tap them, then tap the team. On phone: long press to drag.", "fdRoHint": "This plan is locked", "fdRoBar": "🔒 This plan is locked: click 🔒 at the top to unlock it.", "fdNoteBtn": "Note", "fdNoteT": "Add a note on the map", "fdNoteCol": "Change the colour", "fdNoteDel": "Delete the note", "fdNotePh": "Write here…", "fdNoteGone": "Note deleted (↶ to undo)", "fdPlanName": "Plan name:", "fdRen": "Rename", "fdDup": "Duplicate", "fdDel": "Delete", "fdDelQ": "Delete this plan for everyone?", "fdSub": "Substitute", "fdCopy": "Discord", "fdCopyT": "Copy the teams for Discord", "fdCopied": "Teams copied, ready to paste", "fdCopyFail": "Copy blocked: select the text and copy it", "fdDl": "File downloaded", "fdSearch": "Find a player", "fdUndoT": "Undo the last action", "fdPanel": "Players", "fdPanelT": "Show / hide the player list", "fdLocal": "Online sharing unavailable: changes stay on this device.", "fdAllyL": "Alliance 752:", "fdOpenAll": "Open all", "fdCloseAll": "Close all", "fdTogT": "Open / close this team (only on your screen)", "fdSortT": "Sort: leaders, then the strongest", "fdSorted": "Team sorted", "fdClrT": "Clear the team", "fdClrSure": "Sure?", "fdCleared": "Team cleared (↶ to undo)", "fdEmptyCry": "Drag players here (they also stay in their building)", "fdMapT": "Map size", "fdMs_s": "small", "fdMs_m": "medium", "fdMs_l": "large", "fdMs_h": "hidden", "fdCompact": "Compact", "fdComfort": "Comfort", "fdDenseT": "Compact / comfort rows (only on your screen)", "fdG_lead": "👑 Leaders", "fdG_star": "★ Stars", "fdG_t3": "TG8 ; 3 T11", "fdG_t2": "TG8 ; 2 T11", "fdG_t1": "TG8 ; 1 T11", "fdG_t0": "TG8", "fdG_oth": "Others", "fdG_sub": "🔁 Substitutes", "fdNoteMin": "Reduce the note (only on your screen)", "fdNoteOpen": "Open the note", "fdNotesHide": "Hide all notes (only on your screen)", "fdNotesShow": "Show the notes", "fdSortStar": "Sort: star", "fdSortPow": "Sort: power"});
-Object.assign(I18N.ko, {"hubFdtSub": "5개 건물 팀 구성", "fdErr": "저장 실패, 다시 시도하세요", "fdNoUndo": "되돌릴 것이 없습니다", "fdUndone": "되돌림", "fdGone": "이 플레이어는 배틀 로스터에서 삭제되었거나 이름이 바뀌었습니다", "fdOut": "이 플레이어는 더 이상 752 연맹에 없습니다", "fdLeadT": "리더 (원하는 만큼)", "fdSubT": "교체 선수", "fdRmT": "팀에서 빼기", "fdC_pal": "(금색)", "fdC_def": "(파랑)", "fdC_atk": "(보라)", "fdC_let": "(빨강)", "fdC_hea": "(초록)", "fdC_cry": "(주황)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "팀 인원 수", "fdLeads": "리더", "fdNoLead": "아직 리더 없음 (👑)", "fdEmpty": "여기로 플레이어를 끌어오세요", "fdEmptyRo": "없음", "fdNewT": "새 계획", "fdLockT": "이 계획 잠그기 (아무도 수정 불가)", "fdUnlockT": "이 계획 잠금 해제", "fdPlaced": "배치됨", "fdFree": "미배치", "fdS_red": "빨강", "fdS_blue": "파랑", "fdS_gold": "노랑", "fdAv_full": "전체", "fdAv_h1": "전반", "fdAv_h2": "후반", "fdOnlyFree": "미배치", "fdClr": "지우기", "fdNoBr": "배틀 로스터는 온라인 공유가 필요합니다.", "fdLoading": "배틀 로스터 연결 중…", "fdNoAlly": "배틀 로스터에서 “752” 연맹을 찾지 못했습니다: 위에서 선택하세요.", "fdNoMatch": "이 필터에 맞는 플레이어 없음", "fdNoPlayers": "배틀 로스터 752 연맹에 플레이어 없음", "fdArmed": "{n} 선택됨: 팀이나 건물을 누르세요 (Esc = 취소)", "fdHint": "플레이어를 팀이나 건물로 끌어오거나, 누른 뒤 팀을 누르세요. 휴대폰: 길게 눌러 끌기.", "fdRoHint": "이 계획은 잠겨 있습니다", "fdRoBar": "🔒 이 계획은 잠겨 있습니다: 위의 🔒를 눌러 해제하세요.", "fdNoteBtn": "메모", "fdNoteT": "지도에 메모 추가", "fdNoteCol": "색 바꾸기", "fdNoteDel": "메모 삭제", "fdNotePh": "여기에 쓰세요…", "fdNoteGone": "메모 삭제됨 (↶ 되돌리기)", "fdPlanName": "계획 이름:", "fdRen": "이름 바꾸기", "fdDup": "복제", "fdDel": "삭제", "fdDelQ": "모두에게서 이 계획을 삭제할까요?", "fdSub": "교체", "fdCopy": "Discord", "fdCopyT": "Discord용 팀 복사", "fdCopied": "팀 복사됨, 붙여넣기 준비 완료", "fdCopyFail": "복사 차단됨: 텍스트를 선택해 복사하세요", "fdDl": "파일 다운로드됨", "fdSearch": "플레이어 찾기", "fdUndoT": "마지막 작업 되돌리기", "fdPanel": "플레이어", "fdPanelT": "플레이어 목록 보이기 / 숨기기", "fdLocal": "온라인 공유를 사용할 수 없음: 변경 사항은 이 기기에만 남습니다.", "fdAllyL": "752 연맹:", "fdOpenAll": "모두 열기", "fdCloseAll": "모두 닫기", "fdTogT": "이 팀 열기 / 닫기 (내 화면에서만)", "fdSortT": "정렬: 리더, 그다음 강한 순", "fdSorted": "팀 정렬됨", "fdClrT": "팀 비우기", "fdClrSure": "확실?", "fdCleared": "팀 비움 (↶ 되돌리기)", "fdEmptyCry": "여기로 끌어오세요 (건물에도 그대로 남습니다)", "fdMapT": "지도 크기", "fdMs_s": "작게", "fdMs_m": "중간", "fdMs_l": "크게", "fdMs_h": "숨김", "fdCompact": "촘촘히", "fdComfort": "넓게", "fdDenseT": "촘촘한 / 넓은 줄 (내 화면에서만)", "fdG_lead": "👑 리더", "fdG_star": "★ 별", "fdG_t3": "TG8 ; T11 3개", "fdG_t2": "TG8 ; T11 2개", "fdG_t1": "TG8 ; T11 1개", "fdG_t0": "TG8", "fdG_oth": "기타", "fdG_sub": "🔁 교체", "fdNoteMin": "메모 줄이기 (내 화면에서만)", "fdNoteOpen": "메모 열기", "fdNotesHide": "모든 메모 숨기기 (내 화면에서만)", "fdNotesShow": "메모 보이기", "fdSortStar": "정렬: 별", "fdSortPow": "정렬: 전투력"});
-Object.assign(I18N.tr, {"hubFdtSub": "5 bina için takımlar", "fdErr": "Kaydedilemedi, tekrar dene", "fdNoUndo": "Geri alınacak bir şey yok", "fdUndone": "Geri alındı", "fdGone": "Bu oyuncu Battle Roster'da silindi veya adı değişti", "fdOut": "Bu oyuncu artık 752 ittifakında değil", "fdLeadT": "Lider (istediğin kadar)", "fdSubT": "Yedek", "fdRmT": "Takımdan çıkar", "fdC_pal": "(ALTIN)", "fdC_def": "(MAVİ)", "fdC_atk": "(MOR)", "fdC_let": "(KIRMIZI)", "fdC_hea": "(YEŞİL)", "fdC_cry": "(TURUNCU)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Takımdaki oyuncu sayısı", "fdLeads": "Liderler", "fdNoLead": "Henüz lider yok (👑)", "fdEmpty": "Oyuncuları buraya sürükle", "fdEmptyRo": "Kimse yok", "fdNewT": "Yeni plan", "fdLockT": "Bu planı kilitle (kimse değiştiremez)", "fdUnlockT": "Bu planın kilidini aç", "fdPlaced": "yerleşti", "fdFree": "yerleşmedi", "fdS_red": "Kırmızı", "fdS_blue": "Mavi", "fdS_gold": "Sarı", "fdAv_full": "Tam", "fdAv_h1": "1. yarı", "fdAv_h2": "2. yarı", "fdOnlyFree": "Yerleşmeyenler", "fdClr": "Temizle", "fdNoBr": "Battle Roster için çevrimiçi paylaşım gerekli.", "fdLoading": "Battle Roster'a bağlanılıyor…", "fdNoAlly": "Battle Roster'da “752” ittifakı bulunamadı: hemen yukarıdan seç.", "fdNoMatch": "Bu filtrelerle oyuncu yok", "fdNoPlayers": "Battle Roster'ın 752 ittifakında oyuncu yok", "fdArmed": "{n} seçildi: bir takıma veya binaya dokun (Esc = iptal)", "fdHint": "Bir oyuncuyu takıma veya binaya sürükle; ya da ona, sonra takıma dokun. Telefonda: sürüklemek için uzun bas.", "fdRoHint": "Bu plan kilitli", "fdRoBar": "🔒 Bu plan kilitli: açmak için üstteki 🔒'a tıkla.", "fdNoteBtn": "Not", "fdNoteT": "Haritaya not ekle", "fdNoteCol": "Rengi değiştir", "fdNoteDel": "Notu sil", "fdNotePh": "Buraya yaz…", "fdNoteGone": "Not silindi (↶ geri al)", "fdPlanName": "Plan adı:", "fdRen": "Yeniden adlandır", "fdDup": "Çoğalt", "fdDel": "Sil", "fdDelQ": "Bu plan herkes için silinsin mi?", "fdSub": "Yedek", "fdCopy": "Discord", "fdCopyT": "Takımları Discord için kopyala", "fdCopied": "Takımlar kopyalandı, yapıştırmaya hazır", "fdCopyFail": "Kopyalama engellendi: metni seçip kopyala", "fdDl": "Dosya indirildi", "fdSearch": "Oyuncu ara", "fdUndoT": "Son işlemi geri al", "fdPanel": "Oyuncular", "fdPanelT": "Oyuncu listesini göster / gizle", "fdLocal": "Çevrimiçi paylaşım yok: değişiklikler bu cihazda kalır.", "fdAllyL": "752 ittifakı:", "fdOpenAll": "Tümünü aç", "fdCloseAll": "Tümünü kapat", "fdTogT": "Bu takımı aç / kapat (sadece senin ekranında)", "fdSortT": "Sırala: liderler, sonra en güçlüler", "fdSorted": "Takım sıralandı", "fdClrT": "Takımı boşalt", "fdClrSure": "Emin?", "fdCleared": "Takım boşaltıldı (↶ geri al)", "fdEmptyCry": "Oyuncuları buraya sürükle (binalarında da kalırlar)", "fdMapT": "Harita boyutu", "fdMs_s": "küçük", "fdMs_m": "orta", "fdMs_l": "büyük", "fdMs_h": "gizli", "fdCompact": "Sıkı", "fdComfort": "Rahat", "fdDenseT": "Sıkı / rahat satırlar (sadece senin ekranında)", "fdG_lead": "👑 Liderler", "fdG_star": "★ Yıldızlar", "fdG_t3": "TG8 ; 3 T11", "fdG_t2": "TG8 ; 2 T11", "fdG_t1": "TG8 ; 1 T11", "fdG_t0": "TG8", "fdG_oth": "Diğerleri", "fdG_sub": "🔁 Yedekler", "fdNoteMin": "Notu küçült (sadece senin ekranında)", "fdNoteOpen": "Notu aç", "fdNotesHide": "Tüm notları gizle (sadece senin ekranında)", "fdNotesShow": "Notları göster", "fdSortStar": "Sırala: yıldız", "fdSortPow": "Sırala: güç"});
+Object.assign(I18N.fr, {"hubFdtSub": "Équipes des 5 bâtiments", "fdErr": "Enregistrement impossible, réessaie", "fdNoUndo": "Rien à annuler", "fdUndone": "Annulé", "fdGone": "Ce joueur a été supprimé ou renommé dans le Battle Roster", "fdOut": "Ce joueur n'est plus dans l'alliance 752", "fdLeadT": "Leader (autant que tu veux)", "fdSubT": "Remplaçant", "fdRmT": "Retirer de l'équipe", "fdC_pal": "(OR)", "fdC_def": "(BLEU)", "fdC_atk": "(VIOLET)", "fdC_let": "(ROUGE)", "fdC_hea": "(VERT)", "fdC_cry": "(ORANGE)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Nombre de joueurs dans l'équipe", "fdLeads": "Leads", "fdNoLead": "Pas encore de leader (👑)", "fdEmpty": "Glisse des joueurs ici", "fdEmptyRo": "Personne", "fdNewT": "Nouveau plan", "fdLockT": "Verrouiller ce plan (plus personne ne peut le modifier)", "fdUnlockT": "Déverrouiller ce plan", "fdPlaced": "placés", "fdFree": "non placés", "fdS_red": "Rouge", "fdS_blue": "Bleue", "fdS_gold": "Jaune", "fdAv_full": "Full", "fdAv_h1": "1re moitié", "fdAv_h2": "2e moitié", "fdOnlyFree": "Non placés", "fdClr": "Effacer", "fdNoBr": "Battle Roster indisponible sans partage en ligne.", "fdLoading": "Connexion au Battle Roster…", "fdNoAlly": "Aucune alliance « 752 » trouvée dans le Battle Roster : choisis-la juste au-dessus.", "fdNoMatch": "Aucun joueur avec ces filtres", "fdNoPlayers": "Aucun joueur dans l'alliance 752 du Battle Roster", "fdArmed": "{n} sélectionné : touche une équipe ou un bâtiment (Échap = annuler)", "fdHint": "Glisse un joueur dans une équipe ou sur un bâtiment ; ou touche-le, puis touche l'équipe. Sur téléphone : appui long pour glisser.", "fdRoHint": "Ce plan est verrouillé", "fdRoBar": "🔒 Ce plan est verrouillé : clique sur 🔒 en haut pour le déverrouiller.", "fdNoteBtn": "Note", "fdNoteT": "Ajouter un bloc-notes sur la carte", "fdNoteCol": "Changer la couleur", "fdNoteDel": "Supprimer la note", "fdNotePh": "Écris ici…", "fdNoteGone": "Note supprimée (↶ pour annuler)", "fdPlanName": "Nom du plan :", "fdRen": "Renommer", "fdDup": "Dupliquer", "fdDel": "Supprimer", "fdDelQ": "Supprimer ce plan pour tout le monde ?", "fdSub": "Remplaçant", "fdCopy": "Discord", "fdCopyT": "Copier les équipes pour Discord", "fdCopied": "Équipes copiées, prêtes à coller", "fdCopyFail": "Copie bloquée : sélectionne le texte et copie-le", "fdDl": "Fichier téléchargé", "fdSearch": "Chercher un joueur", "fdUndoT": "Annuler la dernière action", "fdPanel": "Joueurs", "fdPanelT": "Afficher / cacher la liste des joueurs", "fdLocal": "Partage en ligne indisponible : les changements restent sur cet appareil.", "fdAllyL": "Alliance 752 :", "fdOpenAll": "Tout ouvrir", "fdCloseAll": "Tout fermer", "fdTogT": "Ouvrir / fermer cette équipe (seulement sur ton écran)", "fdSortT": "Trier : leaders, puis les plus forts", "fdSorted": "Équipe triée", "fdClrT": "Vider l'équipe", "fdClrSure": "Sûr ?", "fdCleared": "Équipe vidée (↶ pour annuler)", "fdEmptyCry": "Glisse des joueurs ici (ils restent aussi dans leur bâtiment)", "fdMapT": "Taille de la carte", "fdMs_s": "petite", "fdMs_m": "moyenne", "fdMs_l": "grande", "fdMs_h": "masquée", "fdCompact": "Compact", "fdComfort": "Confort", "fdDenseT": "Lignes compactes / confort (seulement sur ton écran)", "fdG_lead": "👑 Leaders", "fdG_star": "★ Étoiles", "fdG_t3": "TG8 ; 3 T11", "fdG_t2": "TG8 ; 2 T11", "fdG_t1": "TG8 ; 1 T11", "fdG_t0": "TG8", "fdG_oth": "Autres", "fdG_sub": "🔁 Remplaçants", "fdNoteMin": "Réduire la note (seulement sur ton écran)", "fdNoteOpen": "Ouvrir la note", "fdNotesHide": "Masquer toutes les notes (seulement sur ton écran)", "fdNotesShow": "Afficher les notes", "fdArrow": "Flèche", "fdPin": "Point", "fdArrHide": "Masquer les flèches (seulement sur ton écran)", "fdArrShow": "Afficher les flèches", "fdDrawHint": "Glisse sur la carte, du départ jusqu'au point de TP", "fdPinHint": "Touche la carte pour poser le point", "fdArrTxt": "Texte (ex. TP Palace)", "fdArrDel": "Supprimer", "fdArrGone": "Supprimé (↶ pour annuler)", "fdLeadsBtn": "Leads", "fdLImp": "Importer les 👑", "fdLImpDone": "{n} leader(s) ajouté(s)", "fdLImpNone": "Aucun nouveau leader 👑 à ajouter", "fdLAddRow": "Joueur", "fdLAddBlock": "Bloc", "fdLAddCard": "Carte", "fdLNum": "Numéroter (ordre d'attaque)", "fdLPetsT": "Pets : 1st 2H / 2nd / LAST", "fdLRoleT": "Rôle : RALLY / DEF", "fdLOr": "Ajouter « OR » avant cette carte", "fdLDelTeam": "Supprimer la team", "fdLDelBlock": "Supprimer le bloc", "fdLGone": "Bloc supprimé (↶ pour annuler)", "fdLPh": "Pseudo", "fdLMin": "Réduire en haut", "fdLOpen": "Ouvrir en grand", "fdSortStar": "Tri : étoile", "fdSortPow": "Tri : puissance"});
+Object.assign(I18N.en, {"hubFdtSub": "Teams for the 5 buildings", "fdErr": "Could not save, try again", "fdNoUndo": "Nothing to undo", "fdUndone": "Undone", "fdGone": "This player was deleted or renamed in Battle Roster", "fdOut": "This player is no longer in alliance 752", "fdLeadT": "Leader (as many as you want)", "fdSubT": "Substitute", "fdRmT": "Remove from the team", "fdC_pal": "(GOLD)", "fdC_def": "(BLUE)", "fdC_atk": "(PURPLE)", "fdC_let": "(RED)", "fdC_hea": "(GREEN)", "fdC_cry": "(ORANGE)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Number of players in the team", "fdLeads": "Leads", "fdNoLead": "No leader yet (👑)", "fdEmpty": "Drag players here", "fdEmptyRo": "Nobody", "fdNewT": "New plan", "fdLockT": "Lock this plan (nobody can change it)", "fdUnlockT": "Unlock this plan", "fdPlaced": "placed", "fdFree": "not placed", "fdS_red": "Red", "fdS_blue": "Blue", "fdS_gold": "Yellow", "fdAv_full": "Full", "fdAv_h1": "1st half", "fdAv_h2": "2nd half", "fdOnlyFree": "Not placed", "fdClr": "Clear", "fdNoBr": "Battle Roster needs online sharing.", "fdLoading": "Connecting to Battle Roster…", "fdNoAlly": "No “752” alliance found in Battle Roster: pick it just above.", "fdNoMatch": "No player with these filters", "fdNoPlayers": "No player in alliance 752 of Battle Roster", "fdArmed": "{n} selected: tap a team or a building (Esc = cancel)", "fdHint": "Drag a player into a team or onto a building; or tap them, then tap the team. On phone: long press to drag.", "fdRoHint": "This plan is locked", "fdRoBar": "🔒 This plan is locked: click 🔒 at the top to unlock it.", "fdNoteBtn": "Note", "fdNoteT": "Add a note on the map", "fdNoteCol": "Change the colour", "fdNoteDel": "Delete the note", "fdNotePh": "Write here…", "fdNoteGone": "Note deleted (↶ to undo)", "fdPlanName": "Plan name:", "fdRen": "Rename", "fdDup": "Duplicate", "fdDel": "Delete", "fdDelQ": "Delete this plan for everyone?", "fdSub": "Substitute", "fdCopy": "Discord", "fdCopyT": "Copy the teams for Discord", "fdCopied": "Teams copied, ready to paste", "fdCopyFail": "Copy blocked: select the text and copy it", "fdDl": "File downloaded", "fdSearch": "Find a player", "fdUndoT": "Undo the last action", "fdPanel": "Players", "fdPanelT": "Show / hide the player list", "fdLocal": "Online sharing unavailable: changes stay on this device.", "fdAllyL": "Alliance 752:", "fdOpenAll": "Open all", "fdCloseAll": "Close all", "fdTogT": "Open / close this team (only on your screen)", "fdSortT": "Sort: leaders, then the strongest", "fdSorted": "Team sorted", "fdClrT": "Clear the team", "fdClrSure": "Sure?", "fdCleared": "Team cleared (↶ to undo)", "fdEmptyCry": "Drag players here (they also stay in their building)", "fdMapT": "Map size", "fdMs_s": "small", "fdMs_m": "medium", "fdMs_l": "large", "fdMs_h": "hidden", "fdCompact": "Compact", "fdComfort": "Comfort", "fdDenseT": "Compact / comfort rows (only on your screen)", "fdG_lead": "👑 Leaders", "fdG_star": "★ Stars", "fdG_t3": "TG8 ; 3 T11", "fdG_t2": "TG8 ; 2 T11", "fdG_t1": "TG8 ; 1 T11", "fdG_t0": "TG8", "fdG_oth": "Others", "fdG_sub": "🔁 Substitutes", "fdNoteMin": "Reduce the note (only on your screen)", "fdNoteOpen": "Open the note", "fdNotesHide": "Hide all notes (only on your screen)", "fdNotesShow": "Show the notes", "fdArrow": "Arrow", "fdPin": "Point", "fdArrHide": "Hide the arrows (only on your screen)", "fdArrShow": "Show the arrows", "fdDrawHint": "Drag on the map, from the start to the TP spot", "fdPinHint": "Tap the map to place the point", "fdArrTxt": "Text (e.g. TP Palace)", "fdArrDel": "Delete", "fdArrGone": "Deleted (↶ to undo)", "fdLeadsBtn": "Leads", "fdLImp": "Import the 👑", "fdLImpDone": "{n} leader(s) added", "fdLImpNone": "No new 👑 leader to add", "fdLAddRow": "Player", "fdLAddBlock": "Block", "fdLAddCard": "Card", "fdLNum": "Number them (attack order)", "fdLPetsT": "Pets: 1st 2H / 2nd / LAST", "fdLRoleT": "Role: RALLY / DEF", "fdLOr": "Add “OR” before this card", "fdLDelTeam": "Delete the team", "fdLDelBlock": "Delete the block", "fdLGone": "Block deleted (↶ to undo)", "fdLPh": "Name", "fdLMin": "Reduce to the top", "fdLOpen": "Open big", "fdSortStar": "Sort: star", "fdSortPow": "Sort: power"});
+Object.assign(I18N.ko, {"hubFdtSub": "5개 건물 팀 구성", "fdErr": "저장 실패, 다시 시도하세요", "fdNoUndo": "되돌릴 것이 없습니다", "fdUndone": "되돌림", "fdGone": "이 플레이어는 배틀 로스터에서 삭제되었거나 이름이 바뀌었습니다", "fdOut": "이 플레이어는 더 이상 752 연맹에 없습니다", "fdLeadT": "리더 (원하는 만큼)", "fdSubT": "교체 선수", "fdRmT": "팀에서 빼기", "fdC_pal": "(금색)", "fdC_def": "(파랑)", "fdC_atk": "(보라)", "fdC_let": "(빨강)", "fdC_hea": "(초록)", "fdC_cry": "(주황)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "팀 인원 수", "fdLeads": "리더", "fdNoLead": "아직 리더 없음 (👑)", "fdEmpty": "여기로 플레이어를 끌어오세요", "fdEmptyRo": "없음", "fdNewT": "새 계획", "fdLockT": "이 계획 잠그기 (아무도 수정 불가)", "fdUnlockT": "이 계획 잠금 해제", "fdPlaced": "배치됨", "fdFree": "미배치", "fdS_red": "빨강", "fdS_blue": "파랑", "fdS_gold": "노랑", "fdAv_full": "전체", "fdAv_h1": "전반", "fdAv_h2": "후반", "fdOnlyFree": "미배치", "fdClr": "지우기", "fdNoBr": "배틀 로스터는 온라인 공유가 필요합니다.", "fdLoading": "배틀 로스터 연결 중…", "fdNoAlly": "배틀 로스터에서 “752” 연맹을 찾지 못했습니다: 위에서 선택하세요.", "fdNoMatch": "이 필터에 맞는 플레이어 없음", "fdNoPlayers": "배틀 로스터 752 연맹에 플레이어 없음", "fdArmed": "{n} 선택됨: 팀이나 건물을 누르세요 (Esc = 취소)", "fdHint": "플레이어를 팀이나 건물로 끌어오거나, 누른 뒤 팀을 누르세요. 휴대폰: 길게 눌러 끌기.", "fdRoHint": "이 계획은 잠겨 있습니다", "fdRoBar": "🔒 이 계획은 잠겨 있습니다: 위의 🔒를 눌러 해제하세요.", "fdNoteBtn": "메모", "fdNoteT": "지도에 메모 추가", "fdNoteCol": "색 바꾸기", "fdNoteDel": "메모 삭제", "fdNotePh": "여기에 쓰세요…", "fdNoteGone": "메모 삭제됨 (↶ 되돌리기)", "fdPlanName": "계획 이름:", "fdRen": "이름 바꾸기", "fdDup": "복제", "fdDel": "삭제", "fdDelQ": "모두에게서 이 계획을 삭제할까요?", "fdSub": "교체", "fdCopy": "Discord", "fdCopyT": "Discord용 팀 복사", "fdCopied": "팀 복사됨, 붙여넣기 준비 완료", "fdCopyFail": "복사 차단됨: 텍스트를 선택해 복사하세요", "fdDl": "파일 다운로드됨", "fdSearch": "플레이어 찾기", "fdUndoT": "마지막 작업 되돌리기", "fdPanel": "플레이어", "fdPanelT": "플레이어 목록 보이기 / 숨기기", "fdLocal": "온라인 공유를 사용할 수 없음: 변경 사항은 이 기기에만 남습니다.", "fdAllyL": "752 연맹:", "fdOpenAll": "모두 열기", "fdCloseAll": "모두 닫기", "fdTogT": "이 팀 열기 / 닫기 (내 화면에서만)", "fdSortT": "정렬: 리더, 그다음 강한 순", "fdSorted": "팀 정렬됨", "fdClrT": "팀 비우기", "fdClrSure": "확실?", "fdCleared": "팀 비움 (↶ 되돌리기)", "fdEmptyCry": "여기로 끌어오세요 (건물에도 그대로 남습니다)", "fdMapT": "지도 크기", "fdMs_s": "작게", "fdMs_m": "중간", "fdMs_l": "크게", "fdMs_h": "숨김", "fdCompact": "촘촘히", "fdComfort": "넓게", "fdDenseT": "촘촘한 / 넓은 줄 (내 화면에서만)", "fdG_lead": "👑 리더", "fdG_star": "★ 별", "fdG_t3": "TG8 ; T11 3개", "fdG_t2": "TG8 ; T11 2개", "fdG_t1": "TG8 ; T11 1개", "fdG_t0": "TG8", "fdG_oth": "기타", "fdG_sub": "🔁 교체", "fdNoteMin": "메모 줄이기 (내 화면에서만)", "fdNoteOpen": "메모 열기", "fdNotesHide": "모든 메모 숨기기 (내 화면에서만)", "fdNotesShow": "메모 보이기", "fdArrow": "화살표", "fdPin": "지점", "fdArrHide": "화살표 숨기기 (내 화면에서만)", "fdArrShow": "화살표 보이기", "fdDrawHint": "지도에서 출발점부터 TP 지점까지 끌어주세요", "fdPinHint": "지도를 눌러 지점을 놓으세요", "fdArrTxt": "텍스트 (예: TP Palace)", "fdArrDel": "삭제", "fdArrGone": "삭제됨 (↶ 되돌리기)", "fdLeadsBtn": "리더", "fdLImp": "👑 가져오기", "fdLImpDone": "리더 {n}명 추가됨", "fdLImpNone": "추가할 새 👑 리더 없음", "fdLAddRow": "플레이어", "fdLAddBlock": "블록", "fdLAddCard": "카드", "fdLNum": "번호 매기기 (공격 순서)", "fdLPetsT": "펫: 1st 2H / 2nd / LAST", "fdLRoleT": "역할: RALLY / DEF", "fdLOr": "이 카드 앞에 “OR” 추가", "fdLDelTeam": "팀 삭제", "fdLDelBlock": "블록 삭제", "fdLGone": "블록 삭제됨 (↶ 되돌리기)", "fdLPh": "닉네임", "fdLMin": "위로 줄이기", "fdLOpen": "크게 열기", "fdSortStar": "정렬: 별", "fdSortPow": "정렬: 전투력"});
+Object.assign(I18N.tr, {"hubFdtSub": "5 bina için takımlar", "fdErr": "Kaydedilemedi, tekrar dene", "fdNoUndo": "Geri alınacak bir şey yok", "fdUndone": "Geri alındı", "fdGone": "Bu oyuncu Battle Roster'da silindi veya adı değişti", "fdOut": "Bu oyuncu artık 752 ittifakında değil", "fdLeadT": "Lider (istediğin kadar)", "fdSubT": "Yedek", "fdRmT": "Takımdan çıkar", "fdC_pal": "(ALTIN)", "fdC_def": "(MAVİ)", "fdC_atk": "(MOR)", "fdC_let": "(KIRMIZI)", "fdC_hea": "(YEŞİL)", "fdC_cry": "(TURUNCU)", "fdShort_pal": "Palace", "fdShort_def": "Defense", "fdShort_atk": "Attack", "fdShort_let": "Lethality", "fdShort_hea": "Health", "fdShort_cry": "Crystal", "fdCntT": "Takımdaki oyuncu sayısı", "fdLeads": "Liderler", "fdNoLead": "Henüz lider yok (👑)", "fdEmpty": "Oyuncuları buraya sürükle", "fdEmptyRo": "Kimse yok", "fdNewT": "Yeni plan", "fdLockT": "Bu planı kilitle (kimse değiştiremez)", "fdUnlockT": "Bu planın kilidini aç", "fdPlaced": "yerleşti", "fdFree": "yerleşmedi", "fdS_red": "Kırmızı", "fdS_blue": "Mavi", "fdS_gold": "Sarı", "fdAv_full": "Tam", "fdAv_h1": "1. yarı", "fdAv_h2": "2. yarı", "fdOnlyFree": "Yerleşmeyenler", "fdClr": "Temizle", "fdNoBr": "Battle Roster için çevrimiçi paylaşım gerekli.", "fdLoading": "Battle Roster'a bağlanılıyor…", "fdNoAlly": "Battle Roster'da “752” ittifakı bulunamadı: hemen yukarıdan seç.", "fdNoMatch": "Bu filtrelerle oyuncu yok", "fdNoPlayers": "Battle Roster'ın 752 ittifakında oyuncu yok", "fdArmed": "{n} seçildi: bir takıma veya binaya dokun (Esc = iptal)", "fdHint": "Bir oyuncuyu takıma veya binaya sürükle; ya da ona, sonra takıma dokun. Telefonda: sürüklemek için uzun bas.", "fdRoHint": "Bu plan kilitli", "fdRoBar": "🔒 Bu plan kilitli: açmak için üstteki 🔒'a tıkla.", "fdNoteBtn": "Not", "fdNoteT": "Haritaya not ekle", "fdNoteCol": "Rengi değiştir", "fdNoteDel": "Notu sil", "fdNotePh": "Buraya yaz…", "fdNoteGone": "Not silindi (↶ geri al)", "fdPlanName": "Plan adı:", "fdRen": "Yeniden adlandır", "fdDup": "Çoğalt", "fdDel": "Sil", "fdDelQ": "Bu plan herkes için silinsin mi?", "fdSub": "Yedek", "fdCopy": "Discord", "fdCopyT": "Takımları Discord için kopyala", "fdCopied": "Takımlar kopyalandı, yapıştırmaya hazır", "fdCopyFail": "Kopyalama engellendi: metni seçip kopyala", "fdDl": "Dosya indirildi", "fdSearch": "Oyuncu ara", "fdUndoT": "Son işlemi geri al", "fdPanel": "Oyuncular", "fdPanelT": "Oyuncu listesini göster / gizle", "fdLocal": "Çevrimiçi paylaşım yok: değişiklikler bu cihazda kalır.", "fdAllyL": "752 ittifakı:", "fdOpenAll": "Tümünü aç", "fdCloseAll": "Tümünü kapat", "fdTogT": "Bu takımı aç / kapat (sadece senin ekranında)", "fdSortT": "Sırala: liderler, sonra en güçlüler", "fdSorted": "Takım sıralandı", "fdClrT": "Takımı boşalt", "fdClrSure": "Emin?", "fdCleared": "Takım boşaltıldı (↶ geri al)", "fdEmptyCry": "Oyuncuları buraya sürükle (binalarında da kalırlar)", "fdMapT": "Harita boyutu", "fdMs_s": "küçük", "fdMs_m": "orta", "fdMs_l": "büyük", "fdMs_h": "gizli", "fdCompact": "Sıkı", "fdComfort": "Rahat", "fdDenseT": "Sıkı / rahat satırlar (sadece senin ekranında)", "fdG_lead": "👑 Liderler", "fdG_star": "★ Yıldızlar", "fdG_t3": "TG8 ; 3 T11", "fdG_t2": "TG8 ; 2 T11", "fdG_t1": "TG8 ; 1 T11", "fdG_t0": "TG8", "fdG_oth": "Diğerleri", "fdG_sub": "🔁 Yedekler", "fdNoteMin": "Notu küçült (sadece senin ekranında)", "fdNoteOpen": "Notu aç", "fdNotesHide": "Tüm notları gizle (sadece senin ekranında)", "fdNotesShow": "Notları göster", "fdArrow": "Ok", "fdPin": "Nokta", "fdArrHide": "Okları gizle (sadece senin ekranında)", "fdArrShow": "Okları göster", "fdDrawHint": "Haritada başlangıçtan TP noktasına sürükle", "fdPinHint": "Noktayı koymak için haritaya dokun", "fdArrTxt": "Metin (ör. TP Palace)", "fdArrDel": "Sil", "fdArrGone": "Silindi (↶ geri al)", "fdLeadsBtn": "Liderler", "fdLImp": "👑 içe aktar", "fdLImpDone": "{n} lider eklendi", "fdLImpNone": "Eklenecek yeni 👑 lider yok", "fdLAddRow": "Oyuncu", "fdLAddBlock": "Blok", "fdLAddCard": "Kart", "fdLNum": "Numarala (saldırı sırası)", "fdLPetsT": "Pets: 1st 2H / 2nd / LAST", "fdLRoleT": "Rol: RALLY / DEF", "fdLOr": "Bu karttan önce “OR” ekle", "fdLDelTeam": "Takımı sil", "fdLDelBlock": "Bloğu sil", "fdLGone": "Blok silindi (↶ geri al)", "fdLPh": "Ad", "fdLMin": "Üste küçült", "fdLOpen": "Büyük aç", "fdSortStar": "Sırala: yıldız", "fdSortPow": "Sırala: güç"});
 const COLORS = ["#f5b83d","#4aa3ff","#ff6b6b","#2ecc71","#b57bff","#ff9f43","#1dd1a1","#ff6bcb","#a3cb38","#48dbfb"];
 const KEY = "rallysync.v1", PREFS_KEY = "rallysync.prefs", LAYOUT_KEY = "rallysync.layout.";
 /* =====================================================================================
@@ -4286,7 +4371,7 @@ const FDT = (()=>{
     base = "a/" + key + "/fdt"; brBase = "a/" + key + "/br";
     active = true; html.classList.remove("picking", "hub"); html.classList.add("fdtv");
     try{ history.replaceState(null, "", "#fdt"); }catch(e){}
-    $("fdMapBox").innerHTML = mapSvg();
+    $("fdMapBox").innerHTML = mapSvg(); $("fdMap").insertAdjacentHTML("beforeend", `<g id="fdArrows"></g>`); selA = ""; drawMode = "";
     subs.forEach(u=>u()); subs = [];
     let seeding = false;
     subs.push(RAW.on(base + "/index", v=>{
@@ -4426,7 +4511,7 @@ const FDT = (()=>{
     $("fdHint").textContent = armed ? t("fdArmed").replace("{n}", (map.get(armed) || {}).pseudo || (m[armed] || cr[armed] || {}).n || "?") : t(ro ? "fdRoHint" : "fdHint");
     $("fdHint").classList.toggle("armed", !!armed);
     root.querySelectorAll(".fd-b").forEach(g=>g.classList.toggle("target", !!armed));
-    paintNotes();
+    paintNotes(); paintArrows(); paintLeads();
   }
   /* notes float over the whole screen: x, y = place in 1/1000 of the screen ; w, h = size in pixels */
   const noteMin = new Set((()=>{ try{ return JSON.parse(localStorage.getItem("rallysync.fdt.nmin") || "[]"); }catch(e){ return []; } })());   // reduced notes, per device
@@ -4572,6 +4657,7 @@ const FDT = (()=>{
 
   /* ---------- clicks ---------- */
   root.addEventListener("click", e=>{
+    if(eatClick){ eatClick = false; if(e.target.closest("#fdMapBox")) return; }
     const b = e.target.closest("button");
     if(b && b.dataset.role){ const r = b.closest("[data-pk]"); setRole(r.dataset.pk, b.dataset.role, r.dataset.from); return; }
     if(b && b.dataset.rm){ const r = b.closest("[data-pk]"); place(r.dataset.pk, "pool", "", r.dataset.from); return; }
@@ -4621,7 +4707,7 @@ const FDT = (()=>{
   $("fdAlly").addEventListener("change", e=>write({"cfg/ally":e.target.value || null}, false));
   addEventListener("keydown", e=>{
     if(!active) return;
-    if(e.key === "Escape"){ if(D) dragEnd(); if(armed){ armed = ""; paint(); } closeMenu(); }
+    if(e.key === "Escape"){ if(drawMode || selA){ drawMode = ""; selA = ""; paintArrows(); } if(D) dragEnd(); if(armed){ armed = ""; paint(); } closeMenu(); }
     if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.target.closest("input,textarea")){ e.preventDefault(); undo(); }
   });
 
@@ -4683,6 +4769,354 @@ const FDT = (()=>{
   });
   NL.addEventListener("focusout", e=>{ const ta = e.target.closest && e.target.closest(".fd-note textarea"); if(!ta) return; const id = ta.closest("[data-note]").dataset.note; if(noteT[id]){ clearTimeout(noteT[id]); delete noteT[id]; write({[`plans/${pid}/notes/${id}/t`]:clip(ta.value, 2000)}, false); } });
 
+  /* ================= TP arrows and points on the map (map units 0..1000) ================= */
+  const ARC = ["#ffffff", "#f5b82e", "#3fa9ff", "#b36bff", "#ff4545", "#2bd46a", "#ff8c1a"];
+  let drawMode = "", selA = "", AD = null, eatClick = false, lastC = 0;
+  const arrowsOf = ()=>P().arrows || {};
+  function svgPt(e){
+    const svg = $("fdMap"), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    return {x:Math.round(Math.max(0, Math.min(1000, q.x))), y:Math.round(Math.max(0, Math.min(1000, q.y)))};
+  }
+  function arrowSvg(id, a, sel){
+    const c = ARC[a.c || 0] || "#fff", lbl = (x, y)=>a.t ? `<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="${c}" stroke="#000" stroke-width="6" paint-order="stroke" stroke-linejoin="round">${esc(clip(a.t, 30))}</text>` : "";
+    if(a.k === "p") return `<g class="fd-arrow fd-pin${sel ? " sel" : ""}" data-arrow="${esc(id)}">
+      <circle cx="${a.x1}" cy="${a.y1}" r="30" fill="${c}" fill-opacity=".25" class="fd-pulse"/>
+      <circle cx="${a.x1}" cy="${a.y1}" r="20" fill="${c}" stroke="#000" stroke-width="4"/>
+      <text x="${a.x1}" y="${a.y1 + 8}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="22" fill="#111">${+a.n || ""}</text>
+      ${lbl(a.x1, a.y1 + 52)}${sel ? `<circle cx="${a.x1}" cy="${a.y1}" r="27" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>` : ""}</g>`;
+    const dx = a.x2 - a.x1, dy = a.y2 - a.y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hl = Math.min(36, L * .45), hw = hl * .62;
+    const bx = a.x2 - ux * hl, by = a.y2 - uy * hl, f = v=>v.toFixed(1);
+    const head = `${f(a.x2)},${f(a.y2)} ${f(bx - uy * hw)},${f(by + ux * hw)} ${f(bx + uy * hw)},${f(by - ux * hw)}`;
+    const ln = (x2, y2, extra)=>`<line x1="${a.x1}" y1="${a.y1}" x2="${f(x2)}" y2="${f(y2)}" ${extra}/>`;
+    return `<g class="fd-arrow${sel ? " sel" : ""}" data-arrow="${esc(id)}">
+      ${ln(bx, by, `stroke="#000" stroke-opacity=".6" stroke-width="14" stroke-linecap="round"`)}
+      ${ln(bx, by, `stroke="${c}" stroke-width="8" stroke-linecap="round"`)}
+      ${ln(bx, by, `class="fd-flow" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-dasharray="10 24" stroke-linecap="round"`)}
+      <polygon points="${head}" fill="${c}" stroke="#000" stroke-opacity=".6" stroke-width="3" stroke-linejoin="round"/>
+      ${ln(a.x2, a.y2, `class="fd-hit" stroke="#000" stroke-opacity="0" stroke-width="34"`)}
+      ${lbl((a.x1 + a.x2) / 2, (a.y1 + a.y2) / 2 - 16)}
+      ${sel ? `<circle class="fd-hd" data-h="1" cx="${a.x1}" cy="${a.y1}" r="15"/><circle class="fd-hd" data-h="2" cx="${a.x2}" cy="${a.y2}" r="15"/>` : ""}</g>`;
+  }
+  function paintArrows(){
+    const g = $("fdArrows"); if(!g) return;
+    const A = arrowsOf(), ro = locked();
+    if(selA && !A[selA]) selA = "";
+    if(!AD) g.innerHTML = Object.keys(A).filter(k=>A[k]).map(k=>arrowSvg(k, A[k], k === selA && !ro)).join("");
+    g.style.display = VIEW.ah ? "none" : "";
+    root.classList.toggle("fd-drawing", !!drawMode);
+    root.querySelectorAll("[data-am]").forEach(b=>b.classList.toggle("on", b.dataset.am === drawMode));
+    $("fdArrVis").textContent = VIEW.ah ? "🙈" : "👁"; $("fdArrVis").title = t(VIEW.ah ? "fdArrShow" : "fdArrHide");
+    $("fdAHint").textContent = drawMode === "a" ? t("fdDrawHint") : drawMode === "p" ? t("fdPinHint") : "";
+    const ed = $("fdAEdit"), a = selA && A[selA];
+    ed.hidden = !a || ro || !!VIEW.ah;
+    if(a && !ed.hidden && !ed.contains(document.activeElement)){
+      ed.innerHTML = ARC.map((c, i)=>`<button type="button" class="fd-sw${(a.c || 0) === i ? " on" : ""}" data-ac="${i}" style="--c:${c}" title="${c}"></button>`).join("")
+        + `<input id="fdATxt" maxlength="30" placeholder="${esc(t("fdArrTxt"))}" value="${esc(a.t || "")}" autocomplete="off">`
+        + `<button type="button" data-adel="1" title="${esc(t("fdArrDel"))}">🗑</button>`;
+    }
+  }
+  function redrawOne(id, a){
+    const g = $("fdArrows"), el = g.querySelector(`[data-arrow="${CSS.escape(id)}"]`), html = arrowSvg(id, a, true);
+    if(el){ el.insertAdjacentHTML("afterend", html); el.remove(); } else g.insertAdjacentHTML("beforeend", html);
+  }
+  $("fdMapBox").addEventListener("pointerdown", e=>{
+    if(e.button > 0 || locked() || !$("fdMap") || !e.target.closest("svg")) return;
+    const hd = e.target.closest(".fd-hd"), ar = e.target.closest(".fd-arrow");
+    if(drawMode){
+      const p = svgPt(e); e.preventDefault(); eatClick = true;
+      if(drawMode === "p"){
+        const n = Object.values(arrowsOf()).filter(x=>x && x.k === "p").reduce((m, x)=>Math.max(m, +x.n || 0), 0) + 1, id = "a" + Date.now().toString(36);
+        write({[`plans/${pid}/arrows/${id}`]:{k:"p", x1:p.x, y1:p.y, n, c:lastC}}); drawMode = ""; selA = id; return;
+      }
+      AD = {mode:"new", id:"__new", a:{x1:p.x, y1:p.y, x2:p.x, y2:p.y, c:lastC}, pid:e.pointerId};
+      try{ $("fdMapBox").setPointerCapture(e.pointerId); }catch(_){} return;
+    }
+    if(hd && selA && arrowsOf()[selA]){ AD = {mode:"h", h:hd.dataset.h, id:selA, a:Object.assign({}, arrowsOf()[selA]), pid:e.pointerId}; }
+    else if(ar){ const id = ar.dataset.arrow; selA = id; AD = {mode:"move", id, a:Object.assign({}, arrowsOf()[id]), p0:svgPt(e), pid:e.pointerId, moved:false}; AD.o = Object.assign({}, AD.a); paintArrows(); }
+    else { if(selA){ selA = ""; paintArrows(); } return; }
+    eatClick = true; e.preventDefault(); try{ $("fdMapBox").setPointerCapture(e.pointerId); }catch(_){}
+  });
+  $("fdMapBox").addEventListener("pointermove", e=>{
+    if(!AD || e.pointerId !== AD.pid) return;
+    const p = svgPt(e), a = AD.a;
+    if(AD.mode === "new"){ a.x2 = p.x; a.y2 = p.y; }
+    else if(AD.mode === "h"){ if(AD.h === "1"){ a.x1 = p.x; a.y1 = p.y; } else { a.x2 = p.x; a.y2 = p.y; } }
+    else { const dx = p.x - AD.p0.x, dy = p.y - AD.p0.y; if(Math.abs(dx) + Math.abs(dy) > 4) AD.moved = true;
+      a.x1 = AD.o.x1 + dx; a.y1 = AD.o.y1 + dy; if(a.k !== "p"){ a.x2 = AD.o.x2 + dx; a.y2 = AD.o.y2 + dy; } }
+    redrawOne(AD.id, a);
+  });
+  const adEnd = e=>{
+    if(!AD || e.pointerId !== AD.pid) return;
+    const d = AD; AD = null; const a = d.a, r = v=>Math.round(Math.max(0, Math.min(1000, v)));
+    if(d.mode === "new"){
+      const g = $("fdArrows").querySelector('[data-arrow="__new"]'); if(g) g.remove();
+      if(Math.hypot(a.x2 - a.x1, a.y2 - a.y1) > 25){ const id = "a" + Date.now().toString(36); selA = id; drawMode = "";
+        write({[`plans/${pid}/arrows/${id}`]:{x1:r(a.x1), y1:r(a.y1), x2:r(a.x2), y2:r(a.y2), c:lastC}}); }
+      else paintArrows();
+      return;
+    }
+    if(d.mode === "move" && !d.moved){ paintArrows(); return; }
+    const u = {[`plans/${pid}/arrows/${d.id}/x1`]:r(a.x1), [`plans/${pid}/arrows/${d.id}/y1`]:r(a.y1)};
+    if(a.k !== "p"){ u[`plans/${pid}/arrows/${d.id}/x2`] = r(a.x2); u[`plans/${pid}/arrows/${d.id}/y2`] = r(a.y2); }
+    write(u);
+  };
+  $("fdMapBox").addEventListener("pointerup", adEnd); $("fdMapBox").addEventListener("pointercancel", adEnd);
+  $("fdATools").addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.am){ if(locked()){ toast("🔒 " + t("fdRoHint")); return; } drawMode = drawMode === b.dataset.am ? "" : b.dataset.am; selA = ""; if(VIEW.ah){ VIEW.ah = 0; saveView(); } paintArrows(); return; }
+    if(b.id === "fdArrVis"){ VIEW.ah = VIEW.ah ? 0 : 1; saveView(); drawMode = ""; paintArrows(); }
+  });
+  $("fdAEdit").addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b || !selA) return;
+    if(b.dataset.ac !== undefined){ lastC = +b.dataset.ac; write({[`plans/${pid}/arrows/${selA}/c`]:lastC}); }
+    if(b.dataset.adel){ const id = selA; selA = ""; write({[`plans/${pid}/arrows/${id}`]:null}); toast(t("fdArrGone")); }
+  });
+  $("fdAEdit").addEventListener("change", e=>{ if(e.target.id === "fdATxt" && selA) write({[`plans/${pid}/arrows/${selA}/t`]:clip(e.target.value.trim(), 30) || null}); });
+  $("fdAEdit").addEventListener("keydown", e=>{ if(e.key === "Enter") e.target.blur(); });
+
+  /* ================= the "Leads" window (shared content, size and place per device) ================= */
+  const LC = ["#f5b82e", "#3fa9ff", "#b36bff", "#ff4545", "#2bd46a", "#ff8c1a", "#e8e2d8"];
+  const PETS = {"1":["PETS 1st 2H", "g"], "2":["PETS 2nd", "y"], "L":["PETS LAST", "r"]}, ROLE = {R:["RALLY", "p"], D:["DEF", "b"]};
+  const LB = ()=>`plans/${pid}/leads`, LD = ()=>P().leads || {};
+  const srt = o=>Object.keys(o || {}).filter(k=>o[k]).sort((a, b)=>(o[a].o || 0) - (o[b].o || 0) || a.localeCompare(b));
+  const nid = p=>p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  let lwPend = false;
+  const LW = ()=>Object.assign({o:0}, VIEW.lw || {});
+  function leadsSeed(){
+    const row = (o, n, pets, role)=>Object.assign({o, n}, pets ? {pets} : {}, role ? {role} : {});
+    return {t:"FLAMEDRAGON — LEADS",
+      b:{b1:{o:0, t:"PALACE", ic:"🏰", c:0, tm:{t1:{o:0, t:"TEAM 1", s:"ATTACK ORDER", num:1, r:{r1:row(0, "R4ppi", "1", "R"), r2:row(1, "Brand", "2", "R"), r3:row(2, "Yordan", "L", "R"), r4:row(3, "Jimmy", "1", "D")}},
+                                                         t2:{o:1, t:"TEAM 2", r:{r1:row(0, "Vvay", "2"), r2:row(1, "SLEIGH", "L")}}}},
+         b2:{o:1, t:"DEFENSE", ic:"🛡️", c:1, tm:{t1:{o:0, t:"TEAM 1", r:{r1:row(0, "ABS", "1"), r2:row(1, "Bloom", "2"), r3:row(2, "Charles", "L")}},
+                                                          t2:{o:1, t:"TEAM 2", r:{r1:row(0, "NEOM", "1"), r2:row(1, "Robin", "2")}}}}},
+      f:{t:"FORMATIONS", ic:"⚔️", s:"same for Team 1 and Team 2", c:{
+        c1:{o:0, t:"RALLY — OPTION 1", ratio:"45/10/45", h:"Amadeus ; Ava ; Yang", j:"Petra ; Saul ; Thrud ; Gordon or Hilde"},
+        c2:{o:1, t:"RALLY — OPTION 2", ratio:"50/20/30", h:"Charles ; Ava ; Yang", j:"2 Triton ; Gordon ; Amane", or:1},
+        c3:{o:2, t:"DEFENSE", ratio:"50/20/30", h:"Charles ; Sophia ; Weewoo or (Triton/Vivian)", j:"Chenko ; Amane ; Saul ; Petra", c:1}}}};
+  }
+  function leadsHtml(){
+    const D = LD(), ro = locked(), inp = (path, v, cls, ph)=>`<input class="fd-li ${cls || ""}" data-lp="${path}" value="${esc(v == null ? "" : v)}" placeholder="${esc(ph || "")}" ${ro ? "readonly" : ""} autocomplete="off" spellcheck="false">`;
+    const btn = (act, label, title, extra)=>{ if(ro) return ""; extra = extra || ""; const m = /class="([^"]*)"/.exec(extra), cls = ("fd-lb " + (m ? m[1].replace(/\bfd-lb\b/, "") : "")).trim();
+      return `<button type="button" class="${cls}" data-la="${act}" ${extra.replace(/class="[^"]*"/, "")} title="${esc(title || "")}">${label}</button>`; };
+    const blocks = srt(D.b).map(bid=>{
+      const B = D.b[bid], col = LC[B.c || 0] || LC[0], bp = `b/${bid}`;
+      const teams = srt(B.tm).map(tid=>{
+        const T = B.tm[tid], tp = `${bp}/tm/${tid}`, rows = srt(T.r);
+        return `<div class="fd-lt"><div class="fd-lth">${inp(tp + "/t", T.t, "fd-lth1", "TEAM")}<span class="fd-ldash">—</span>${inp(tp + "/s", T.s, "fd-lth2", "…")}
+            ${btn("num", "#", t("fdLNum"), `data-tp="${tp}" class="fd-lb${T.num ? " on" : ""}"`)}${btn("delTeam", "✕", t("fdLDelTeam"), `data-tp="${tp}"`)}</div>
+          ${rows.map((rid, i)=>{ const R = T.r[rid], rp = `${tp}/r/${rid}`, pe = PETS[R.pets], rl = ROLE[R.role];
+            return `<div class="fd-lr">${T.num ? `<span class="fd-lnum">${i + 1}</span>` : ""}${inp(rp + "/n", R.n, "fd-lname", t("fdLPh")).replace("<input ", `<input size="${Math.max(4, String(R.n || "").length + 1)}" list="fdLPseud" `)}
+              <button type="button" class="fd-lpill ${pe ? pe[1] : "none"}" data-la="pets" data-rp="${rp}" ${ro ? "disabled" : ""} title="${esc(t("fdLPetsT"))}">${pe ? pe[0] : "PETS ·"}</button>
+              <button type="button" class="fd-lrole ${rl ? rl[1] : "none"}" data-la="role" data-rp="${rp}" ${ro ? "disabled" : ""} title="${esc(t("fdLRoleT"))}">${rl ? rl[0] : "—"}</button>
+              <span class="fd-lctl">${btn("up", "▲", "", `data-rp="${rp}"`)}${btn("down", "▼", "", `data-rp="${rp}"`)}${btn("delRow", "✕", "", `data-rp="${rp}"`)}</span></div>`; }).join("")}
+          ${btn("addRow", "＋ " + esc(t("fdLAddRow")), "", `data-tp="${tp}" class="fd-lb fd-ladd"`)}</div>`;
+      }).join("");
+      return `<section class="fd-lblock" style="--lc:${col}"><div class="fd-lbh">${inp(bp + "/ic", B.ic, "fd-lic", "🏰")}${inp(bp + "/t", B.t, "fd-lbt", "PALACE")}
+          ${btn("bcol", "🎨", t("fdNoteCol"), `data-bp="${bp}"`)}${btn("addTeam", "＋ Team", "", `data-bp="${bp}"`)}${btn("delBlock", "✕", t("fdLDelBlock"), `data-bp="${bp}"`)}</div>
+        <div class="fd-lteams">${teams}</div></section>`;
+    }).join("");
+    const F = D.f || {}, cards = srt(F.c).map(cid=>{
+      const C = F.c[cid], cp = `f/c/${cid}`, col = C.c ? LC[C.c] : "";
+      return `${C.or ? `<div class="fd-lor">OR${ro ? "" : `<button type="button" class="fd-lb" data-la="or" data-cp="${cp}" title="OR">✕</button>`}</div>` : ""}
+        <div class="fd-lcard"${col ? ` style="--cc:${col}"` : ""}>
+          <div class="fd-lch">${inp(cp + "/t", C.t, "fd-lct", "RALLY — OPTION")}${btn("ccol", "🎨", t("fdNoteCol"), `data-cp="${cp}"`)}${C.or || ro ? "" : btn("or", "OR", t("fdLOr"), `data-cp="${cp}"`)}${btn("delCard", "✕", "", `data-cp="${cp}"`)}</div>
+          ${inp(cp + "/ratio", C.ratio, "fd-lratio", "50/20/30")}
+          <label class="fd-lkv"><span>HEROES</span>${inp(cp + "/h", C.h, "", "…")}</label>
+          <label class="fd-lkv"><span>JOINERS</span>${inp(cp + "/j", C.j, "", "…")}</label></div>`;
+    }).join("");
+    return `<div class="fd-lgrid">${blocks}${btn("addBlock", "＋ " + esc(t("fdLAddBlock")), "", `class="fd-lb fd-ladd fd-laddb"`)}</div>
+      <section class="fd-lblock fd-lform" style="--lc:${LC[2]}"><div class="fd-lbh">${inp("f/ic", F.ic, "fd-lic", "⚔️")}${inp("f/t", F.t, "fd-lbt", "FORMATIONS")}${inp("f/s", F.s, "fd-lsub", "…")}</div>
+        <div class="fd-lcards">${cards}${btn("addCard", "＋ " + esc(t("fdLAddCard")), "", `class="fd-lb fd-ladd"`)}</div></section>`;
+  }
+  function placeLW(){
+    const w = $("fdLW"), box = $("fdLWLayer"), W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight, v = LW();
+    if(!v.o){ w.style.left = w.style.top = w.style.width = w.style.height = ""; return; }
+    const ww = Math.min(Math.max(320, v.w || Math.min(1150, W - 40)), W - 8), hh = Math.min(Math.max(200, v.h || Math.min(760, H - 90)), H - 8);
+    w.style.width = ww + "px"; w.style.height = hh + "px";
+    w.style.left = Math.max(0, Math.min(W - ww, v.x != null ? v.x / 1000 * W : (W - ww) / 2)) + "px";
+    w.style.top = Math.max(0, Math.min(H - hh, v.y != null ? v.y / 1000 * H : 60)) + "px";
+  }
+  function paintLeads(){
+    const w = $("fdLW"); if(!w || !pid) return;
+    const v = LW(); w.classList.toggle("mini", !v.o); w.hidden = false;
+    $("fdLeadsBtn").classList.toggle("on", !!v.o);
+    $("fdLPseud").innerHTML = team752().map(p=>`<option value="${esc(p.pseudo)}"></option>`).join("");
+    const fa = document.activeElement; if(fa && fa.matches("input") && w.querySelector(".fd-lwb").contains(fa)){ lwPend = true; placeLW(); return; }
+    const ttl = w.querySelector("#fdLTitle"); if(document.activeElement !== ttl) ttl.value = LD().t || "FLAMEDRAGON — LEADS";
+    ttl.readOnly = locked();
+    w.classList.toggle("ro", locked()); w.querySelector(".fd-lwb").innerHTML = v.o ? leadsHtml() : "";
+    w.querySelectorAll("[data-lwa]").forEach(b=>{ b.hidden = locked() && b.dataset.lwa === "imp"; });
+    const mn = w.querySelector(".fd-lmin"); mn.textContent = v.o ? "–" : "▢"; mn.title = t(v.o ? "fdLMin" : "fdLOpen");
+    placeLW();
+  }
+  function openLeads(open){
+    VIEW.lw = Object.assign(LW(), {o:open ? 1 : 0}); saveView();
+    if(open && !LD().b && !LD().f && !locked()) write({[LB()]:leadsSeed()}, false);
+    paintLeads();
+  }
+  const lwEl = $("fdLW");
+  lwEl.addEventListener("focusout", ()=>setTimeout(()=>{ const fa = document.activeElement; if(lwPend && !(fa && fa.matches("input") && lwEl.querySelector(".fd-lwb").contains(fa))){ lwPend = false; paintLeads(); } }, 0));
+  const lT = {};
+  lwEl.addEventListener("input", e=>{
+    const el = e.target; if(locked()) return;
+    const path = el.id === "fdLTitle" ? "t" : el.dataset.lp; if(!path) return;
+    if(el.classList.contains("fd-lname")) el.size = Math.max(4, el.value.length + 1);
+    clearTimeout(lT[path]); lT[path] = setTimeout(()=>{ delete lT[path]; write({[`${LB()}/${path}`]:clip(el.value, 120)}, false); }, 400);
+  });
+  lwEl.addEventListener("keydown", e=>{ if(e.key === "Enter" && e.target.matches("input")) e.target.blur(); });
+  function ordered(path){ const o = getL(`plans/${pid}/leads/${path}`) || {}; return srt(o); }
+  function nextO(path){ const o = getL(`plans/${pid}/leads/${path}`) || {}; return Object.values(o).reduce((m, x)=>Math.max(m, x && x.o != null ? +x.o : -1), -1) + 1; }
+  lwEl.addEventListener("click", e=>{
+    const b = e.target.closest("button");
+    if(!b){ if(lwEl.classList.contains("mini") && !e.target.closest("input")) openLeads(true); return; }
+    const d = b.dataset, L0 = LB(), cyc = (v, list)=>list[(list.indexOf(v || "") + 1) % list.length] || null;
+    if(d.lwa){
+      if(d.lwa === "min") openLeads(!LW().o);
+      if(d.lwa === "imp") importLeads();
+      if(d.lwa === "copy") copyLeads();
+      if(d.lwa === "png") exportLeads();
+      return;
+    }
+    if(!d.la || locked()) return;
+    const get = p=>getL(`plans/${pid}/leads/${p}`);
+    switch(d.la){
+      case "pets": write({[`${L0}/${d.rp}/pets`]:cyc(get(d.rp).pets, ["", "1", "2", "L"])}); break;
+      case "role": write({[`${L0}/${d.rp}/role`]:cyc(get(d.rp).role, ["", "R", "D"])}); break;
+      case "num": write({[`${L0}/${d.tp}/num`]:get(d.tp).num ? null : 1}); break;
+      case "addRow": { const id = nid("r"); write({[`${L0}/${d.tp}/r/${id}`]:{o:nextO(d.tp + "/r"), n:""}}); setTimeout(()=>{ const el = lwEl.querySelector(`[data-lp="${d.tp}/r/${id}/n"]`); if(el) el.focus(); }, 250); break; }
+      case "delRow": write({[`${L0}/${d.rp}`]:null}); break;
+      case "up": case "down": { const tp = d.rp.replace(/\/r\/[^/]+$/, ""), ids = ordered(tp + "/r"), rid = d.rp.split("/").pop(), i = ids.indexOf(rid), j = d.la === "up" ? i - 1 : i + 1;
+        if(j < 0 || j >= ids.length) break; [ids[i], ids[j]] = [ids[j], ids[i]]; const u = {}; ids.forEach((k, n)=>{ u[`${L0}/${tp}/r/${k}/o`] = n; }); write(u); break; }
+      case "addTeam": { const n = ordered(d.bp + "/tm").length + 1; write({[`${L0}/${d.bp}/tm/${nid("t")}`]:{o:nextO(d.bp + "/tm"), t:"TEAM " + n, r:{[nid("r")]:{o:0, n:""}}}}); break; }
+      case "delTeam": if(!d.sure){ b.dataset.sure = 1; b.textContent = t("fdClrSure"); b.classList.add("sure"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent = "✕"; b.classList.remove("sure"); } }, 3000); break; }
+        write({[`${L0}/${d.tp}`]:null}); break;
+      case "bcol": write({[`${L0}/${d.bp}/c`]:((get(d.bp).c || 0) + 1) % LC.length}); break;
+      case "addBlock": write({[`${L0}/b/${nid("b")}`]:{o:nextO("b"), t:"BUILDING", ic:"🏰", c:ordered("b").length % LC.length, tm:{[nid("t")]:{o:0, t:"TEAM 1", r:{[nid("r")]:{o:0, n:""}}}}}}); break;
+      case "delBlock": if(!d.sure){ b.dataset.sure = 1; b.textContent = t("fdClrSure"); b.classList.add("sure"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent = "✕"; b.classList.remove("sure"); } }, 3000); break; }
+        write({[`${L0}/${d.bp}`]:null}); toast(t("fdLGone")); break;
+      case "addCard": write({[`${L0}/f/c/${nid("c")}`]:{o:nextO("f/c"), t:"RALLY — OPTION", ratio:"", h:"", j:""}}); break;
+      case "delCard": write({[`${L0}/${d.cp}`]:null}); break;
+      case "ccol": write({[`${L0}/${d.cp}/c`]:((get(d.cp).c || 0) + 1) % LC.length || null}); break;
+      case "or": write({[`${L0}/${d.cp}/or`]:get(d.cp).or ? null : 1}); break;
+    }
+  });
+  // move / resize the window (per device)
+  let LWD = null;
+  lwEl.addEventListener("pointerdown", e=>{
+    if(e.button > 0 || e.target.closest("button,input,textarea,select") || !LW().o) return;
+    const rs = e.target.closest(".fd-lrs"), head = e.target.closest(".fd-lwh"); if(!rs && !head) return;
+    const r = lwEl.getBoundingClientRect(), box = $("fdLWLayer").getBoundingClientRect();
+    LWD = {rs:!!rs, x0:e.clientX, y0:e.clientY, l:r.left - box.left, t:r.top - box.top, w:r.width, h:r.height, W:box.width, H:box.height, pid:e.pointerId};
+    lwEl.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  lwEl.addEventListener("pointermove", e=>{
+    if(!LWD || e.pointerId !== LWD.pid) return; const d = LWD, dx = e.clientX - d.x0, dy = e.clientY - d.y0, s = lwEl.style;
+    if(d.rs){ d.nw = Math.max(320, Math.min(d.W - d.l, d.w + dx)); d.nh = Math.max(200, Math.min(d.H - d.t, d.h + dy)); s.width = d.nw + "px"; s.height = d.nh + "px"; }
+    else { d.nl = Math.max(0, Math.min(d.W - d.w, d.l + dx)); d.nt = Math.max(0, Math.min(d.H - d.h, d.t + dy)); s.left = d.nl + "px"; s.top = d.nt + "px"; }
+  });
+  const lwEnd = e=>{
+    if(!LWD || e.pointerId !== LWD.pid) return; const d = LWD, v = LW(); LWD = null;
+    if(d.nw !== undefined){ v.w = Math.round(d.nw); v.h = Math.round(d.nh); }
+    if(d.nl !== undefined){ v.x = Math.round(d.nl / d.W * 1000); v.y = Math.round(d.nt / d.H * 1000); }
+    VIEW.lw = v; saveView();
+  };
+  lwEl.addEventListener("pointerup", lwEnd); lwEl.addEventListener("pointercancel", lwEnd);
+  $("fdLeadsBtn").addEventListener("click", ()=>openLeads(!LW().o));
+  addEventListener("resize", ()=>{ if(active) placeLW(); });
+  // import the 👑 leaders of each building
+  function importLeads(){
+    if(locked()) return;
+    const D = LD(), u = {}, L0 = LB(), map = byKey(); let added = 0, bo = nextO("b");
+    const IC = {pal:"🏰", def:"🛡️", atk:"⚔️", let:"🗡️", hea:"💚", cry:"💎"}, CI = {pal:0, def:1, atk:2, let:3, hea:4, cry:5};
+    for(const b of ["pal", "def", "atk", "let", "hea", "cry"]){
+      const leads = members(b).filter(m=>m.r === "lead").map(m=>(map.get(m.k) || {}).pseudo || m.n).filter(Boolean); if(!leads.length) continue;
+      const bid = srt(D.b).find(k=>nk(D.b[k].t).includes(nk(NAME[b]).split(" ")[0])), have = new Set();
+      if(bid) Object.values(D.b[bid].tm || {}).forEach(T=>Object.values((T && T.r) || {}).forEach(R=>R && have.add(nk(R.n))));
+      const tid = bid ? srt(D.b[bid].tm)[0] : null; let ro = tid ? nextO(`b/${bid}/tm/${tid}/r`) : 0;
+      const rows = {}; leads.forEach(n=>{ if(have.has(nk(n))) return; have.add(nk(n)); rows[nid("r") + added] = {o:ro++, n:clip(n, 40)}; added++; });
+      if(!Object.keys(rows).length) continue;
+      if(!bid) u[`${L0}/b/${nid("b")}`] = {o:bo++, t:NAME[b], ic:IC[b], c:CI[b], tm:{[nid("t")]:{o:0, t:"TEAM 1", r:rows}}};
+      else if(!tid) u[`${L0}/b/${bid}/tm/${nid("t")}`] = {o:0, t:"TEAM 1", r:rows};
+      else for(const k in rows) u[`${L0}/b/${bid}/tm/${tid}/r/${k}`] = rows[k];
+    }
+    if(!added){ toast(t("fdLImpNone")); return; }
+    write(u); toast("👑 " + t("fdLImpDone").replace("{n}", added));
+  }
+  function leadsText(){
+    const D = LD(); let s = `🎯 ${D.t || "FLAMEDRAGON — LEADS"}\n`;
+    srt(D.b).forEach(bid=>{ const B = D.b[bid]; s += `\n${B.ic || ""} **${B.t || ""}**\n`;
+      srt(B.tm).forEach(tid=>{ const T = B.tm[tid]; s += `${T.t || ""}${T.s ? " — " + T.s : ""}\n`;
+        srt(T.r).forEach((rid, i)=>{ const R = T.r[rid]; if(!R.n) return; s += `${T.num ? (i + 1) + ". " : "• "}${R.n}${R.pets ? " ; " + PETS[R.pets][0] : ""}${R.role ? " ; " + ROLE[R.role][0] : ""}\n`; }); }); });
+    const F = D.f; if(F){ s += `\n${F.ic || ""} **${F.t || ""}**${F.s ? " (" + F.s + ")" : ""}\n`;
+      srt(F.c).forEach(cid=>{ const C = F.c[cid]; s += `${C.or ? "OR\n" : ""}${C.t || ""} : ${C.ratio || ""}\n  Heroes : ${C.h || ""}\n  Joiners : ${C.j || ""}\n`; }); }
+    return s;
+  }
+  function copyLeads(){ const s = leadsText(); (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(()=>toast("📋 " + t("fdCopied"))).catch(()=>ask(t("fdCopyFail"), s, "text")); }
+  async function exportLeads(){
+    const D = LD(), W = 1640, pad = 26, cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+    const PC = {g:["#173d2a", "#4ee08a"], y:["#3d3311", "#ffd25a"], r:["#3d1518", "#ff6b6b"], p:["#2a1d45", "#c9a2ff"], b:["#132c45", "#7cc4ff"]};
+    const blocks = srt(D.b).map(k=>D.b[k]), F = D.f || {}, cards = srt(F.c).map(k=>F.c[k]);
+    const bw = (W - pad * 3) / 2;
+    const pillW = (txt)=>{ ctx.font = "800 22px Arial,sans-serif"; return ctx.measureText(txt).width + 26; };
+    const rowLines = (T, R, tw)=>{ ctx.font = "800 30px Arial,sans-serif"; const need = 36 + (T.num ? 42 : 0) + ctx.measureText(R.n || "").width + 14 + (R.pets ? pillW(PETS[R.pets][0]) + 12 : 0) + (R.role ? pillW(ROLE[R.role][0]) + 8 : 0); return need > tw ? 2 : 1; };
+    const twOf = B=>{ const n = Math.max(1, srt(B.tm).length); return (bw - 52 - (n - 1) * 14) / n; };
+    const teamH = (T, tw)=>70 + Math.max(1, srt(T.r).reduce((a, k)=>a + (rowLines(T, T.r[k], tw) === 2 ? 1.8 : 1), 0)) * 50 + 14;
+    const blockH = B=>90 + Math.max(60, ...srt(B.tm).map(k=>teamH(B.tm[k], twOf(B)))) + 22;
+    const rowsB = []; for(let i = 0; i < blocks.length; i += 2) rowsB.push(blocks.slice(i, i + 2));
+    ctx.font = "26px Arial,sans-serif";
+    const cw = cards.length ? (W - pad * 2 - 40 - cards.filter(c=>c.or).length * 50 - (cards.length - 1) * 16) / cards.length : 0;
+    const cardH = C=>{ ctx.font = "26px Arial,sans-serif"; return 120 + wrap(ctx, "HEROES " + (C.h || ""), cw - 36).length * 34 + wrap(ctx, "JOINERS " + (C.j || ""), cw - 36).length * 34 + 22; };
+    const formH = cards.length ? 100 + Math.max(...cards.map(cardH)) + 24 : 0;
+    const H = 110 + rowsB.reduce((a, r)=>a + Math.max(...r.map(blockH)) + pad, 0) + (formH ? formH + pad : 0);
+    cv.width = W; cv.height = H; ctx.fillStyle = "#0b0f16"; ctx.fillRect(0, 0, W, H);
+    const rr = (x, y, w, h, r, fill, stroke, lw)=>{ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); if(fill){ ctx.fillStyle = fill; ctx.fill(); } if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw || 4; ctx.stroke(); } };
+    const spaced = (txt, x, y, sp)=>{ for(const ch of txt){ ctx.fillText(ch, x, y); x += ctx.measureText(ch).width + sp; } return x; };
+    const spW = (txt, sp)=>[...txt].reduce((a, ch)=>a + ctx.measureText(ch).width + sp, 0);
+    ctx.fillStyle = "#ff7a2a"; ctx.font = "800 52px Arial,sans-serif"; const tt = D.t || "FLAMEDRAGON — LEADS"; spaced(tt, (W - spW(tt, 8)) / 2, 70, 8);
+    const pill = (x, y, txt, k)=>{ ctx.font = "800 22px Arial,sans-serif"; const w = ctx.measureText(txt).width + 26; rr(x, y - 26, w, 36, 18, PC[k][0]); ctx.fillStyle = PC[k][1]; ctx.fillText(txt, x + 13, y); return w; };
+    let y = 100;
+    for(const row of rowsB){
+      const h = Math.max(...row.map(blockH));
+      row.forEach((B, i)=>{
+        const x = pad + i * (bw + pad), col = LC[B.c || 0] || LC[0];
+        rr(x, y, bw, h, 22, "#121722", col, 4);
+        ctx.fillStyle = col; ctx.font = "800 36px Arial,sans-serif"; spaced(`${B.ic ? B.ic + " " : ""}${B.t || ""}`, x + 26, y + 52, 4);
+        const ts = srt(B.tm).map(k=>B.tm[k]), tw = (bw - 52 - (ts.length - 1) * 14) / Math.max(1, ts.length);
+        ts.forEach((T, j)=>{ const tx = x + 26 + j * (tw + 14), ty = y + 80; rr(tx, ty, tw, h - 102, 16, "#192030");
+          ctx.fillStyle = "#9aa3b5"; ctx.font = "800 22px Arial,sans-serif"; spaced(fit(ctx, `${T.t || ""}${T.s ? " — " + T.s : ""}`, tw - 40), tx + 18, ty + 36, 3);
+          let ry = ty + 84 - 50;
+          srt(T.r).forEach((rid, k)=>{ const R = T.r[rid], two = rowLines(T, R, tw) === 2; ry += 50; let rx = tx + 18;
+            if(T.num){ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(rx + 16, ry - 9, 17, 0, 7); ctx.fill(); ctx.fillStyle = "#111"; ctx.font = "800 20px Arial,sans-serif"; ctx.textAlign = "center"; ctx.fillText(k + 1, rx + 16, ry - 2); ctx.textAlign = "left"; rx += 42; }
+            ctx.fillStyle = "#fff"; ctx.font = "800 30px Arial,sans-serif"; const nm = fit(ctx, R.n || "", tw - 36 - (T.num ? 42 : 0)); ctx.fillText(nm, rx, ry);
+            if(two){ ry += 40; } else rx += ctx.measureText(nm).width + 14;
+            if(R.pets) pill(rx, ry, PETS[R.pets][0], PETS[R.pets][1]);
+            if(R.role){ ctx.font = "800 22px Arial,sans-serif"; const rt = ROLE[R.role][0], w = ctx.measureText(rt).width + 26, k2 = ROLE[R.role][1]; rr(tx + tw - 18 - w, ry - 26, w, 36, 8, PC[k2][0], PC[k2][1], 2); ctx.fillStyle = PC[k2][1]; ctx.fillText(rt, tx + tw - 18 - w + 13, ry); }
+          }); });
+      });
+      y += h + pad;
+    }
+    if(formH){
+      const col = LC[2]; rr(pad, y, W - pad * 2, formH, 22, "#121722", col, 4);
+      ctx.fillStyle = col; ctx.font = "800 36px Arial,sans-serif"; const ex = spaced(`${F.ic ? F.ic + " " : ""}${F.t || ""}`, pad + 26, y + 52, 4);
+      ctx.fillStyle = "#9aa3b5"; ctx.font = "24px Arial,sans-serif"; ctx.fillText(F.s || "", ex + 20, y + 50);
+      let cx = pad + 20; const ch = Math.max(...cards.map(cardH));
+      cards.forEach(C=>{
+        if(C.or){ ctx.fillStyle = "#ff8c1a"; ctx.font = "800 26px Arial,sans-serif"; ctx.fillText("OR", cx + 8, y + 80 + ch / 2); cx += 50; }
+        rr(cx, y + 80, cw, ch, 16, "#192030"); const cc = C.c ? LC[C.c] : "#9aa3b5";
+        ctx.fillStyle = cc; ctx.font = "800 22px Arial,sans-serif"; spaced(fit(ctx, C.t || "", cw - 60), cx + 18, y + 116, 3);
+        ctx.fillStyle = "#fff"; ctx.font = "800 38px Arial,sans-serif"; ctx.fillText(C.ratio || "", cx + 18, y + 166);
+        let yy = y + 208; ctx.font = "26px Arial,sans-serif";
+        for(const [lab, v] of [["HEROES", C.h], ["JOINERS", C.j]]){ wrap(ctx, lab + " " + (v || ""), cw - 36).forEach((l, i)=>{ if(i === 0 && l.startsWith(lab)){ ctx.fillStyle = "#9aa3b5"; ctx.font = "700 22px Arial,sans-serif"; ctx.fillText(lab, cx + 18, yy); const w = ctx.measureText(lab + " ").width; ctx.font = "26px Arial,sans-serif"; ctx.fillStyle = "#e8e2d8"; ctx.fillText(l.slice(lab.length + 1), cx + 18 + w, yy); } else { ctx.fillStyle = "#e8e2d8"; ctx.fillText(l, cx + 18, yy); } yy += 34; }); }
+        cx += cw + 16;
+      });
+    }
+    const blob = await new Promise(r=>cv.toBlob(r, "image/png"));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Flamedragon-leads.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 60000);
+    toast("✔ " + t("fdDl"));
+  }
+
+
   /* ---------- copy for Discord ---------- */
   function copyText(){
     const map = byKey(), dot = {pal:"🟡", def:"🔵", atk:"🟣", let:"🔴", hea:"🟢", cry:"🟠"};
@@ -4725,6 +5159,7 @@ const FDT = (()=>{
     cv.width = W; cv.height = H;
     ctx.fillStyle = "#0a0707"; ctx.fillRect(0, 0, W, H);
     const svg = $("fdMap").cloneNode(true); svg.setAttribute("width", MAP); svg.setAttribute("height", MAP);
+    svg.querySelectorAll(".fd-hd,.fd-hit").forEach(e=>e.remove()); const ag = svg.querySelector("#fdArrows"); if(ag) ag.removeAttribute("style");
     const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
     await new Promise((res, rej)=>{ img.onload = res; img.onerror = rej; });
     const my = top; ctx.drawImage(img, mx, my, MAP, MAP);
